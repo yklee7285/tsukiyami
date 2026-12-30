@@ -25,6 +25,8 @@ export const SPREADS = {
   three: { name: 'Past, present, future', option: 'Past, present, future', positions: [['Past', 'What led here'], ['Present', 'What is happening now'], ['Future', 'Where this is heading if nothing changes']] },
   love: { name: 'Relationship', option: 'Relationship, 5 cards', positions: [['You', 'What you bring'], ['Them', 'What they seem to bring'], ['Between you', 'What holds you together'], ['The strain', 'What gets in the way'], ['Next', 'What would help from here']] },
   celtic: { name: 'Celtic Cross', option: 'Celtic Cross, 10 cards', positions: [['Present', 'The heart of the matter'], ['Challenge', 'What crosses you'], ['Foundation', 'What lies underneath'], ['Recent past', 'What is fading'], ['Aim', 'What you are reaching for'], ['Near future', 'What is approaching'], ['You', 'How you see yourself here'], ['Around you', 'Other people and surroundings'], ['Hopes and fears', 'What you want or dread'], ['Outcome', 'Where this tends to lead']] },
+  newmoon: { name: 'New moon', option: 'New moon, 4 cards', positions: [['Where you are', 'What this new start grows from'], ['Make room', 'What to clear out of the way'], ['Begin', 'What to start now'], ['Look after', 'What will help it grow']] },
+  fullmoon: { name: 'Full moon', option: 'Full moon, 4 cards', positions: [['In the light', 'What is clear now'], ['In the shadow', 'What you have not wanted to see'], ['Let go', 'What has run its course'], ['Keep', 'What is worth holding on to']] },
   free: { name: 'No set spread', option: 'No set spread', positions: null },
 };
 export const position = (spread, i) => spread.positions?.[i] ?? ['Card ' + (i + 1), ''];

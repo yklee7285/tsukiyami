@@ -1,11 +1,16 @@
 import { DECK, SUITS, RANKS, SPREADS, LOOKS, byId, position, shuffle, randomBelow, summarise, readLine } from './deck.js';
 import * as store from './store.js';
+import { moonOn, nextMoon, moonPath } from './moon.js';
 
 const $ = (id) => document.getElementById(id), main = $('main');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const say = (text) => { $('live').textContent = ''; requestAnimationFrame(() => { $('live').textContent = text; }); };
 const showDate = (d) => new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+
+const moonIcon = (m) => `<svg class="moon" viewBox="-1.08 -1.08 2.16 2.16" aria-hidden="true"><circle r="1"/><path d="${moonPath(m.angle)}"/></svg>`;
+const moonName = (m) => (m.name.endsWith('moon') ? m.name : m.name + ' moon');
+const dayAndMoon = (date) => `${showDate(date)}, ${lower(moonName(moonOn(date)))}`;
 
 let INFO = new Map(); // card id -> its meanings, once data/cards.json has loaded
 const info = (id) => INFO.get(id) ?? {};
@@ -38,7 +43,13 @@ const fan = (n, card) => Array.from({ length: n }, (_, i) => card(i, `--f:${(i /
 
 const friendField = () => `<label class="field" for="who">Who is it for?</label><input class="in round" id="who" maxlength="60" autocomplete="off" placeholder="Their name" value="${esc(ask.who)}">`;
 
-const spreadLinks = () => (spreadOf(ask.spread).mine ? '<button type="button" class="link" data-act="editspread">Edit this spread</button>' : '') + '<button type="button" class="link" data-act="newspread">Make your own spread</button>';
+const spreadLinks = () => (ask.who || $('who') ? '' : '<button type="button" class="link" data-act="friend">Reading for a friend?</button>') + (spreadOf(ask.spread).mine ? '<button type="button" class="link" data-act="editspread">Edit this spread</button>' : '') + '<button type="button" class="link" data-act="newspread">Make your own spread</button>';
+
+function tonight() {
+  const now = store.today(), m = moonOn(now), next = nextMoon(now);
+  return `<p class="tonight">${moonIcon(m)}<span><span class="serif">${moonName(m)} tonight</span><span class="sub small">${m.lit}% lit${next ? `. ${next.name} on ${new Date(next.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}` : ''}</span></span></p>`;
+}
+const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
 function home() {
   ask.spread = spreadOf(ask.spread).key;
@@ -46,13 +57,13 @@ function home() {
   const day = store.cardOfTheDay(() => pool[randomBelow(pool.length)].id);
   main.innerHTML = `<div class="home stack" style="gap:0">
 <div class="fan" aria-hidden="true">${fan(FAN, (i, s) => `<div class="back" style="${s}"></div>`)}</div>
-<form class="ask" id="ask"><h1 tabindex="-1">Ask, then choose your cards</h1>
+<form class="ask" id="ask">${tonight()}<h1 tabindex="-1">Ask, then choose your cards</h1>
 <div><label class="field" for="q">Your question (optional)</label><input class="in round" id="q" maxlength="300" autocomplete="off" placeholder="What needs my attention?" value="${esc(ask.q)}"></div>
-<div id="friend">${ask.who ? friendField() : '<button type="button" class="link" data-act="friend">Reading for a friend?</button>'}</div>
+<div id="friend">${ask.who ? friendField() : ''}</div>
 <div class="spreads" role="group" aria-label="Spread">${allSpreads().filter((s) => s.positions).map((s) => `<button type="button" data-act="spread" data-v="${s.key}" aria-pressed="${s.key === ask.spread}">${esc(s.name)}</button>`).join('')}</div>
-<div class="pair" id="spreadlinks" style="margin-top:-12px;gap:0 24px">${spreadLinks()}</div>
-<div class="pair"><button class="btn" type="submit">Shuffle the deck</button><button class="btn quiet" type="button" data-act="own">I drew my own cards</button></div></form>
-<a class="day rule" href="#/card/${day}">${face(day, { alt: '' })}<span><span class="sub small">Card of the day</span><span class="serif">${byId.get(day).name}</span><span class="accent">${esc(side(day).short)}</span></span></a><a class="past" href="#/days">Add a note, or see past cards</a></div>`;
+<div class="pair"><button class="btn" type="submit">Shuffle the deck</button><button class="btn quiet" type="button" data-act="own">I drew my own cards</button></div>
+<div class="pair" id="spreadlinks" style="gap:0 24px">${spreadLinks()}</div></form>
+<a class="day rule" href="#/card/${day}">${face(day, { alt: '' })}<span><span class="sub small">Card of the day</span><span class="serif">${byId.get(day).name}</span><span class="accent">${esc(side(day).short)}</span></span></a><a class="past" href="#/days">Add a note, or see past cards</a>${installed() ? '' : '<a class="past" href="#/install">Put Tsukiyami on your phone</a>'}</div>`;
 }
 
 // ---- Read: draw ----
@@ -194,7 +205,7 @@ function reading(id, link) {
   const inJournal = !!store.findReading(r.id), n = r.cards.length, cross = r.spread === 'celtic';
   sel = Math.min(sel, everyCard(r).length - 1);
   const pick = (c, i, cls = '', style = '') => `<button type="button" class="pick ${cls}" id="pick-${i}" data-act="sel" data-v="${i}" aria-pressed="${i === sel}"${style}>${face(c.id, { r: c.r, big: n < 4 && i < n })}<span>${esc(place(r, i)[0])}</span></button>`;
-  const under = [r.who && `For ${esc(r.who)}`, (id || r.own) && showDate(r.date)].filter(Boolean).join(', ');
+  const under = [r.who && `For ${esc(r.who)}`, dayAndMoon(r.date)].filter(Boolean).join(', ');
   main.innerHTML = `<div class="pad stack reading"><h1 tabindex="-1">${esc(r.question) || esc(layoutOf(r).name)}</h1>${under ? `<p class="sub small" style="margin-top:-24px">${under}</p>` : ''}
 <div class="${cross ? 'cross' : `strip ${n < 4 ? 'big' : ''} ${n === 1 ? 'one' : ''}`}" role="group" aria-label="Choose a card to read">${r.cards.map((c, i) => pick(c, i, cross && i === 1 ? 'over' : '', cross ? ` style="grid-column:${CROSS[i][0]};grid-row-start:${CROSS[i][1]}"` : '')).join('')}</div>
 ${r.extras.length ? `<div class="strip extras" role="group" aria-label="Extra cards">${r.extras.map((c, i) => pick(c, n + i)).join('')}</div>` : ''}
@@ -202,7 +213,7 @@ ${link ? '' : `<div class="add" id="add">${addPanel()}</div>`}
 <div class="cols"><section class="mean" id="mean">${meaning(r)}</section>
 ${link ? '' : `<div class="stack"><div><label class="field" for="note">Your notes</label><textarea class="in" id="note" rows="6" maxlength="20000" placeholder="What does this bring up for you?">${esc(r.notes)}</textarea></div><div id="after">${inJournal ? outcomeField(r) : ''}</div></div>`}</div>
 <div class="foot rule"><div><h2>All together</h2><p>${summarise(everyCard(r))}</p></div><div class="pair" id="acts">${readingActs(inJournal, link)}</div></div>
-${link ? '' : '<p class="small sub" id="shared" style="width:min(1000px,100%)">A shared link shows the name, question and cards. Your notes stay private.</p>'}</div>`;
+<p class="small sub" id="shared" style="width:min(1000px,100%)">${link ? '' : 'A shared link or picture shows the name, question and cards. Your notes stay private.'}</p></div>`;
 }
 const outcomeField = (r) => `<label class="field" for="outcome">How it turned out</label><textarea class="in" id="outcome" rows="4" maxlength="20000" placeholder="Come back later and write what happened.">${esc(r.outcome)}</textarea>`;
 const addPanel = () => shown.extras.length >= store.MAX_EXTRAS ? ''
@@ -227,13 +238,13 @@ function meaning(r) {
   const mine = store.cardNote(c.id), extra = sel >= r.cards.length && !location.hash.startsWith('#/shared');
   return `<p class="sub">${esc(name)}${about ? ': ' + lower(about) : ''}</p><h2>${byId.get(c.id).name}${c.r ? ', reversed' : ''}</h2>${d.short ? `<p class="accent">${esc(d.short)}</p>` : ''}${d.core ? `<p>${esc(d.core)}</p>` : '<p class="sub">The full meaning for this card is coming soon.</p>'}${mine ? `<div class="mine"><h3>What it means to you</h3><p>${esc(mine)}</p></div>` : ''}<a href="#/card/${c.id}${c.r ? '/reversed' : ''}">Open the card page</a>${extra ? '<button type="button" class="link" data-act="dropextra">Take this card out</button>' : ''}`;
 }
-const readingActs = (inJournal, link) => link ? '<button type="button" class="btn" data-act="savelink">Save to my journal</button><a class="btn quiet" href="#/">Do my own reading</a>'
-  : `${!inJournal ? '<button type="button" class="btn" data-act="save">Save to journal</button>' : savedNow ? '<a class="btn" id="see" href="#/journal">Saved. See your journal</a>' : ''}<button type="button" class="btn quiet" data-act="share">Share</button>${inJournal ? '<button type="button" class="btn quiet" data-act="delete">Delete</button>' : ''}`;
+const readingActs = (inJournal, link) => link ? '<button type="button" class="btn" data-act="savelink">Save to my journal</button><button type="button" class="btn quiet" data-act="picture">Save as picture</button><a class="btn quiet" href="#/">Do my own reading</a>'
+  : `${!inJournal ? '<button type="button" class="btn" data-act="save">Save to journal</button>' : savedNow ? '<a class="btn" id="see" href="#/journal">Saved. See your journal</a>' : ''}<button type="button" class="btn quiet" data-act="share">Share a link</button><button type="button" class="btn quiet" data-act="picture">Save as picture</button>${inJournal ? '<button type="button" class="btn quiet" data-act="delete">Delete</button>' : ''}`;
 
 // ---- Learn ----
 let lib = { q: '', suit: 'All' };
 function learn() {
-  main.innerHTML = `<div class="pad stack"><div class="head"><h1 tabindex="-1">All 78 cards</h1><div class="search"><label class="field" for="find">Search by name or meaning</label><input class="in round" id="find" type="search" autocomplete="off" placeholder="Try hope" value="${esc(lib.q)}"></div></div>
+  main.innerHTML = `<div class="pad stack"><div class="head"><div><h1 tabindex="-1">All 78 cards</h1><a href="#/practice" style="display:inline-block;padding:10px 0">Learn them with flashcards or a quiz</a></div><div class="search"><label class="field" for="find">Search by name or meaning</label><input class="in round" id="find" type="search" autocomplete="off" placeholder="Try hope" value="${esc(lib.q)}"></div></div>
 <div class="chips" role="group" aria-label="Suit">${['All', 'Major', ...SUITS].map((s) => `<button type="button" class="chip" data-act="libsuit" data-v="${s}" aria-pressed="${s === lib.suit}">${s}</button>`).join('')}</div><div id="lib"></div></div>`;
   listCards();
 }
@@ -282,7 +293,7 @@ function journal() {
   const all = store.loadJournal(), n = all.length, seen = new Map();
   all.forEach((r) => everyCard(r).forEach((c) => seen.set(c.id, (seen.get(c.id) ?? 0) + 1)));
   const often = [...seen].filter((x) => x[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 5);
-  main.innerHTML = `<div class="pad journal"><section>${journalTabs()}<div class="head"><h1 tabindex="-1">Your readings</h1>${n ? `<div class="search"><label class="field" for="js">Search questions and notes</label><input class="in round" id="js" type="search" autocomplete="off" value="${esc(jq)}"></div>` : ''}</div><div id="entries"></div></section>
+  main.innerHTML = `<div class="pad journal"><section>${journalTabs()}<div class="head"><h1 tabindex="-1">Your readings</h1>${n ? `<div class="search"><label class="field" for="js">Search questions, notes or moon</label><input class="in round" id="js" type="search" autocomplete="off" value="${esc(jq)}"></div>` : ''}</div><div id="entries"></div></section>
 <aside>${often.length ? `<h2>Cards that keep appearing</h2>${often.map(([id, k]) => `<a class="often" href="#/card/${id}">${face(id, { alt: '' })}<span><span class="serif">${byId.get(id).name}</span><br><span class="sub">In ${k} of your ${n} readings</span></span></a>`).join('')}` : ''}
 <div class="stack ${often.length ? 'rule' : ''}" style="gap:12px"><h2>Backup</h2><p class="sub">Your readings, notes and spreads stay in this browser. Clearing the browser’s data deletes it, so save a copy now and then, or use one to move to another device.</p>
 <div class="pair" style="justify-content:start"><button type="button" class="btn quiet" data-act="export">Save a copy</button><button type="button" class="btn quiet" data-act="import">Add from a copy</button><input type="file" id="file" accept=".json,application/json" hidden></div><p class="small" id="backup"></p></div></aside></div>`;
@@ -290,10 +301,10 @@ function journal() {
 }
 function listEntries(all = store.loadJournal()) {
   const q = jq.trim().toLowerCase();
-  const hits = all.map((r, i) => [r, i]).filter(([r]) => [r.question, layoutOf(r).name, r.who, r.notes, r.outcome, ...everyCard(r).map((c) => byId.get(c.id).name)].join(' ').toLowerCase().includes(q))
+  const hits = all.map((r, i) => [r, i]).filter(([r]) => [r.question, moonName(moonOn(r.date)), layoutOf(r).name, r.who, r.notes, r.outcome, ...everyCard(r).map((c) => byId.get(c.id).name)].join(' ').toLowerCase().includes(q))
     .sort((a, b) => b[0].date.localeCompare(a[0].date) || b[1] - a[1]).map((x) => x[0]);
   $('entries').innerHTML = !all.length ? '<div class="empty rule"><p>Readings you save will appear here.</p><a class="btn" href="#/">Start a reading</a></div>'
-    : hits.length ? hits.map((r) => `<a class="entry" href="#/journal/${r.id}"><span class="faces">${r.cards.slice(0, 3).map((c) => face(c.id, { r: c.r })).join('')}</span><span class="words"><span class="sub small">${showDate(r.date)}${r.who ? `, for ${esc(r.who)}` : ''}${everyCard(r).length > 3 ? `, ${everyCard(r).length} cards` : ''}</span><span class="serif">${esc(r.question) || esc(layoutOf(r).name)}</span>${r.notes ? `<span class="clip">${esc(r.notes)}</span>` : ''}${r.outcome ? `<span class="clip sub">How it turned out: ${esc(r.outcome)}</span>` : ''}</span></a>`).join('') : '<p>No reading matches. Try a shorter word.</p>';
+    : hits.length ? hits.map((r) => `<a class="entry" href="#/journal/${r.id}"><span class="faces">${r.cards.slice(0, 3).map((c) => face(c.id, { r: c.r })).join('')}</span><span class="words"><span class="sub small">${dayAndMoon(r.date)}${r.who ? `, for ${esc(r.who)}` : ''}${everyCard(r).length > 3 ? `, ${everyCard(r).length} cards` : ''}</span><span class="serif">${esc(r.question) || esc(layoutOf(r).name)}</span>${r.notes ? `<span class="clip">${esc(r.notes)}</span>` : ''}${r.outcome ? `<span class="clip sub">How it turned out: ${esc(r.outcome)}</span>` : ''}</span></a>`).join('') : '<p>No reading matches. Try a shorter word.</p>';
 }
 
 // ---- Decks ----
@@ -304,6 +315,84 @@ ${Object.entries(LOOKS).map(([k, d]) => `<article><div class="trio">${d.show.map
 // Returns false when the choice can't be remembered. It still applies until the page is closed.
 function setLook(k) { look = k; document.documentElement.dataset.look = k; return store.saveLook(k); }
 function missing(text, href, label) { main.innerHTML = `<div class="pad stack" style="align-items:start"><h1 tabindex="-1">${text}</h1><a class="btn" href="${href}">${label}</a></div>`; }
+
+function saveFile(file) {
+  const url = URL.createObjectURL(file), a = document.createElement('a');
+  a.href = url; a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+// ---- Practice: flashcards and quiz ----
+let prac = { mode: 'flash', suit: 'All', rev: false, run: null };
+const MODES = { flash: 'Flashcards', quiz: 'Quiz' };
+const mix = (list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = randomBelow(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function startPractice() {
+  const known = store.loadPractice(), pool = DECK.filter((c) => (prac.suit === 'All' || c.suit === prac.suit) && side(c.id).short);
+  // The cards known least come first, in a random order.
+  const cards = mix(pool).sort((a, b) => (known[a.id] ?? 0) - (known[b.id] ?? 0)).slice(0, 10).map((c) => ({ id: c.id, r: prac.rev && !!randomBelow(2) }));
+  prac.run = { left: mix(cards), total: cards.length, right: 0, missed: [], open: false, saved: true };
+  nextQuestion();
+}
+function nextQuestion() {
+  const run = prac.run, c = run.left[0]; run.open = false; run.picked = null;
+  if (c && prac.mode === 'quiz') run.choices = mix([c.id, ...mix(DECK.filter((x) => x.id !== c.id && side(x.id, c.r).short)).slice(0, 3).map((x) => x.id)]);
+}
+function answer(right) {
+  const run = prac.run, c = run.left[0], first = !run.missed.some((x) => x.id === c.id);
+  // A flashcard that comes round again after "Not yet" doesn't count as known this time.
+  if (first) { run.saved = store.scoreCard(c.id, right) && run.saved; if (right) run.right++; else run.missed.push(c); }
+}
+function practice() {
+  const run = prac.run, chips = (act, list, now, group) => `<div class="chips" role="group" aria-label="${group}">${list.map(([k, name]) => `<button type="button" class="chip" id="${act}-${k}" data-act="${act}" data-v="${k}" aria-pressed="${k === now}">${name}</button>`).join('')}</div>`;
+  if (!run) {
+    const known = Object.values(store.loadPractice()).filter((n) => n > 1).length;
+    main.innerHTML = `<div class="pad stack plan"><h1 tabindex="-1">Learn the cards</h1><p>${known ? `You know ${known} of the 78 cards. ` : ''}Each round has 10 cards, starting with the ones you know least. Get a card right twice in a row and it counts as known.</p>
+${chips('mode', Object.entries(MODES), prac.mode, 'Kind of practice')}${chips('pracsuit', ['All', 'Major', ...SUITS].map((s) => [s, s === 'All' ? 'All cards' : s]), prac.suit, 'Cards')}
+<button type="button" class="switch" id="pracrev" data-act="pracrev" aria-pressed="${prac.rev}"><span>Reversed cards too</span><b>${prac.rev ? 'On' : 'Off'}</b></button>
+<button type="button" class="btn" id="start" style="align-self:start" data-act="start">Start</button></div>`;
+    return;
+  }
+  const c = run.left[0], note = run.saved ? '' : `<p class="small">${NOSAVE}</p>`;
+  if (!c) {
+    main.innerHTML = `<div class="pad stack plan"><h1 tabindex="-1">${run.right} of ${run.total} right</h1><p>${run.missed.length ? 'These are worth another look:' : 'You knew every card.'}</p>
+${run.missed.length ? `<div class="lib">${run.missed.map((x) => `<a href="#/card/${x.id}${x.r ? '/reversed' : ''}">${face(x.id, { r: x.r, alt: '' })}<span class="serif">${byId.get(x.id).name}${x.r ? ', reversed' : ''}</span><span class="small sub">${esc(side(x.id, x.r).short)}</span></a>`).join('')}</div>` : ''}${note}
+<div class="pair" style="justify-content:start"><button type="button" class="btn" id="start" data-act="start">Another round</button><button type="button" class="btn quiet" data-act="stop">Change cards</button></div></div>`;
+    return;
+  }
+  const d = side(c.id, c.r), quiz = prac.mode === 'quiz', mine = store.cardNote(c.id);
+  const more = `${d.core ? `<p>${esc(d.core)}</p>` : ''}${mine ? `<div class="mine"><h3>What it means to you</h3><p>${esc(mine)}</p></div>` : ''}`;
+  main.innerHTML = `<div class="pad practice">${face(c.id, { r: c.r, big: true })}<section class="stack"><p class="sub">${quiz ? `Question ${run.total - run.left.length + 1} of ${run.total}` : `${run.left.length} ${run.left.length === 1 ? 'card' : 'cards'} left`}</p><h1 tabindex="-1">${byId.get(c.id).name}${c.r ? ', reversed' : ''}</h1>
+${quiz ? `<div class="choices" role="group" aria-label="What does it mean?">${run.choices.map((id) => { const hit = id === c.id, mark = run.open && (hit ? 'right' : id === run.picked ? 'wrong' : ''); return `<button type="button" class="tile ${mark || ''}" id="choice-${id}" data-act="choose" data-v="${id}"${run.open ? ' disabled' : ''}>${esc(side(id, c.r).short)}${mark ? `<b>${mark === 'right' ? 'Right answer' : 'Your answer'}</b>` : ''}</button>`; }).join('')}</div>
+${run.open ? `${more}<button type="button" class="btn" id="next" data-act="next">${run.left.length > 1 ? 'Next card' : 'See how you did'}</button>` : ''}`
+    : run.open ? `<p class="accent lead">${esc(d.short)}</p>${more}<div class="two"><button type="button" class="btn" id="knew" data-act="knew" data-v="1">I knew it</button><button type="button" class="btn quiet" data-act="knew" data-v="">Not yet</button></div>`
+      : '<p>What does it mean? Say it to yourself, then check.</p><button type="button" class="btn" id="reveal" data-act="reveal">Show the meaning</button>'}
+${note}<button type="button" class="link" data-act="stop">Stop</button></section></div>`;
+}
+const repractice = (focus) => { practice(); const f = focus && $(focus); (f || main.querySelector('h1')).focus(); if (!f) scrollTo(0, 0); };
+
+// ---- On your phone, and offline ----
+let askInstall = null; // Android and desktop browsers hand over their own install question
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); askInstall = e; if ($('getapp')) $('getapp').hidden = false; });
+const within = (ms, job) => Promise.race([job, new Promise((_, no) => setTimeout(() => no(new Error('Too slow')), ms))]);
+const worker = 'serviceWorker' in navigator ? navigator.serviceWorker.register('sw.js').catch(() => null) : Promise.resolve(null);
+// Fetches the small pictures of the deck in use once, and the service worker keeps them.
+async function keepOffline() {
+  if (!(await worker)) return false;
+  try {
+    if (!navigator.serviceWorker.controller) await within(15000, new Promise((done) => { navigator.serviceWorker.addEventListener('controllerchange', done, { once: true }); if (navigator.serviceWorker.controller) done(); }));
+    const dir = LOOKS[look].dir, wait = DECK.map((c) => c.id);
+    await Promise.all(Array.from({ length: 6 }, async () => { while (wait.length) { const res = await fetch(`${dir}thumbs/${wait.pop()}.jpg`); if (!res.ok) throw new Error(res.status); await res.blob(); } }));
+    return true;
+  } catch { return false; }
+}
+function install() {
+  main.innerHTML = `<div class="pad stack plan"><h1 tabindex="-1">Put Tsukiyami on your phone</h1><p>It opens like an app from your home screen and works without a connection.</p>
+<button type="button" class="btn" id="getapp" style="align-self:start" data-act="getapp"${askInstall ? '' : ' hidden'}>Install</button>
+<section class="rule"><h2>iPhone and iPad</h2><ol class="steps"><li>Open this page in Safari.</li><li>Tap the Share button. If you don’t see it, open the ••• menu first.</li><li>Choose Add to Home Screen, then Add.</li></ol>
+<p class="sub">The app on an iPhone keeps its own journal, apart from Safari’s. If you already have readings here, <a href="#/journal">save a copy in your journal</a> first, then add it from the app’s Journal page.</p></section>
+<section class="rule"><h2>Android</h2><ol class="steps"><li>Open this page in Chrome.</li><li>Open the ⋮ menu.</li><li>Choose Add to home screen or Install app.</li></ol></section>
+<p class="rule" id="offline" role="status">Saving the cards so they open offline.</p></div>`;
+  keepOffline().then((ok) => { if ($('offline')) $('offline').textContent = ok ? 'The cards are saved in this browser and open offline. The app saves its own copy the first time you open it, so do that with a connection.' : 'The cards couldn’t be saved for offline use. Check your connection and open this page again.'; });
+}
 
 // ---- What each button does ----
 const act = {
@@ -319,7 +408,7 @@ const act = {
     plan = null; location.hash = '#/';
   },
   moredays() { const next = store.loadDays()[dayCount]; dayCount += 60; days(); main.querySelector(`#day-${next.date} textarea`).focus(); },
-  friend() { $('friend').innerHTML = friendField(); $('who').focus(); },
+  friend() { $('friend').innerHTML = friendField(); $('spreadlinks').innerHTML = spreadLinks(); $('who').focus(); },
   own() { own = freshOwn(); location.hash = '#/enter'; },
   pick(v) { take([+v]); },
   auto() { const spots = [...main.querySelectorAll('.fan button')].map((_, i) => i); for (let i = spots.length - 1; i > 0; i--) { const j = randomBelow(i + 1); [spots[i], spots[j]] = [spots[j], spots[i]]; } take(spots); },
@@ -358,24 +447,52 @@ const act = {
     try { await navigator.clipboard.writeText(url); out.textContent = 'Link copied. It shows the name, question and cards. Your notes stay private.'; say(out.textContent); }
     catch { out.innerHTML = `<label class="field" for="url">Copy this link</label><input class="in" id="url" readonly value="${esc(url)}">`; $('url').select(); }
   },
+  async picture(_, b) {
+    const r = shown, out = $('shared'), css = getComputedStyle(document.documentElement), color = (k) => css.getPropertyValue('--' + k).trim(), all = everyCard(r);
+    b.disabled = true; out.textContent = 'Making the picture.';
+    try {
+      const { drawReading } = await import('./picture.js');
+      const blob = await drawReading({
+        title: r.question || layoutOf(r).name, under: [r.who && `For ${r.who}`, dayAndMoon(r.date)].filter(Boolean).join(', '), angle: moonOn(r.date).angle,
+        cards: all.map((c, i) => ({ src: `${LOOKS[look].dir}${all.length > 12 ? 'thumbs/' : ''}${c.id}.jpg`, name: byId.get(c.id).name, r: c.r, place: place(r, i)[0] })),
+        colors: Object.fromEntries(['bg', 'ink', 'sub', 'ac', 'panel', 'lit', 'dark', 'rim'].map((k) => [k, color(k)])),
+      });
+      const file = new File([blob], `tsukiyami-${r.date}.png`, { type: 'image/png' });
+      let done = false;
+      if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
+        try { await navigator.share({ files: [file] }); done = true; } catch (e) { done = e.name === 'AbortError'; }
+      }
+      if (!done) saveFile(file);
+      out.textContent = done ? '' : 'Picture saved to your downloads. Your notes aren’t in it.'; say(out.textContent);
+    } catch (e) { console.error(e); out.textContent = 'The picture couldn’t be made. Try again.'; say(out.textContent); }
+    b.disabled = false;
+  },
   savelink() { if (store.putReading(shown)) location.hash = '#/journal/' + shown.id; else $('acts').insertAdjacentHTML('beforeend', '<p class="small">This browser won’t let the site save.</p>'); },
   delete(_, b) {
     if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Delete for good?'; say('Press again to delete this reading for good.'); return; }
     if (store.loadCurrent()?.id === shown.id) store.saveCurrent(null);
     store.removeReading(shown.id); shown = null; location.hash = '#/journal';
   },
+  mode(v) { prac.mode = v; repractice('mode-' + v); },
+  pracsuit(v) { prac.suit = v; repractice('pracsuit-' + v); },
+  pracrev() { prac.rev = !prac.rev; repractice('pracrev'); },
+  start() { startPractice(); repractice(); },
+  stop() { prac.run = null; repractice(); },
+  reveal() { prac.run.open = true; repractice('knew'); say(side(prac.run.left[0].id, prac.run.left[0].r).short); },
+  knew(v) { answer(!!v); const c = prac.run.left.shift(); if (!v) prac.run.left.push(c); nextQuestion(); repractice(); },
+  choose(v) { const run = prac.run, right = v === run.left[0].id; run.picked = v; run.open = true; answer(right); repractice('next'); say(right ? 'Right.' : 'Not this one. It means: ' + side(run.left[0].id, run.left[0].r).short); },
+  next() { prac.run.left.shift(); nextQuestion(); repractice(); },
+  async getapp(_, b) { const q = askInstall; askInstall = null; b.hidden = true; await q?.prompt(); },
   libsuit(v) { lib.suit = v; main.querySelectorAll('[data-act=libsuit]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); say(listCards() + ' cards'); },
   look(v) {
     const ok = setLook(v), at = scrollY;
+    if (installed()) keepOffline();
     route(); scrollTo(0, at); $('look-' + v).focus({ preventScroll: true });
     if ($('savemsg')) $('savemsg').textContent = ok ? '' : NOSAVE;
     say(`${LOOKS[v].name} is in use.`);
   },
   side(v) { const id = location.hash.split('/')[2]; history.replaceState(null, '', `#/card/${id}${v}`); card(id, !!v); $(v ? 'down' : 'up').focus({ preventScroll: true }); },
-  export() {
-    const url = URL.createObjectURL(new Blob([store.exportJournal()], { type: 'application/json' })), a = document.createElement('a');
-    a.href = url; a.download = `tsukiyami-journal-${store.today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
-  },
+  export() { saveFile(new File([store.exportJournal()], `tsukiyami-journal-${store.today()}.json`, { type: 'application/json' })); },
   import() { $('file').click(); },
 };
 main.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) act[b.dataset.act](b.dataset.v, b); });
@@ -409,7 +526,7 @@ main.addEventListener('input', (e) => {
   if (day || id) $('savemsg').textContent = (day ? store.putDayNote(day, v) : store.putCardNote(id, v)) ? '' : NOSAVE;
   ({ pn: () => { plan.name = v; }, q: () => { ask.q = v; }, typ: () => { own.txt = v; }, eq: () => { own.q = v; }, ed: () => { if (v) own.date = v; }, who: () => { ask.who = v; }, ew: () => { own.who = v; }, note: () => { shown.notes = v; keep(); }, outcome: () => { shown.outcome = v; keep(); }, find: () => { lib.q = v; listCards(); }, js: () => { jq = v; listEntries(); } })[e.target.id]?.();
 });
-const addedText = (a) => [['readings', 'reading'], ['spreads', 'spread'], ['cardNotes', 'card note'], ['days', 'card of the day', 'cards of the day']]
+const addedText = (a) => [['readings', 'reading'], ['spreads', 'spread'], ['cardNotes', 'card note'], ['days', 'card of the day', 'cards of the day'], ['practice', 'practice result']]
   .filter(([k]) => a[k]).map(([k, one, many]) => `${a[k]} ${a[k] === 1 ? one : many ?? one + 's'}`).join(', ').replace(/$/, (_, at) => (at ? ' added' : 'Nothing new to add'));
 main.addEventListener('change', async (e) => {
   if (e.target.id === 'spr') {
@@ -447,9 +564,9 @@ function shared(code = '') {
 let first = true;
 function route() {
   const [page = '', a, b] = location.hash.replace(/^#\/?/, '').split('/');
-  const go = { '': home, draw, enter, reading: () => reading(), learn, card: () => card(a, b === 'reversed'), journal: () => (a ? reading(a) : journal()), shared: () => shared(a), spread: () => spread(a), days, decks };
+  const go = { '': home, draw, enter, reading: () => reading(), learn, card: () => card(a, b === 'reversed'), journal: () => (a ? reading(a) : journal()), shared: () => shared(a), spread: () => spread(a), days, practice, install, decks };
   (Object.hasOwn(go, page) ? go[page] : () => missing('There is no page at this address.', '#/', 'Go home'))();
-  const tab = { learn: 'learn', card: 'learn', journal: 'journal', days: 'journal', decks: 'decks' }[page] ?? 'read';
+  const tab = { learn: 'learn', card: 'learn', practice: 'learn', journal: 'journal', days: 'journal', decks: 'decks' }[page] ?? 'read';
   document.querySelectorAll('[data-nav]').forEach((x) => (x.dataset.nav === tab ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')));
   const h = main.querySelector('h1');
   document.title = page ? `${h.textContent}, Tsukiyami` : 'Tsukiyami';
@@ -457,6 +574,7 @@ function route() {
   first = false;
 }
 addEventListener('hashchange', route);
+if (installed()) keepOffline();
 paintTheme();
 try {
   const res = await fetch('data/cards.json', { cache: 'no-cache' });
