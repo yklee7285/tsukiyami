@@ -33,7 +33,7 @@
     "Being taken advantage of",
     "Not thinking of others",
     "Neglect",
-    "Fear of starting"
+    "Apathy"
    ],
    "core": "Either you are rushing in without looking, or fear is keeping you from starting at all.",
    "love": "Notice whether you are being careless with someone, or they with you.",
@@ -42,7 +42,7 @@
    "advice": "Look first, then decide whether to leap."
   },
   "traditional": "Waite, 1910. Upright: folly, extravagance and frenzy. Reversed: negligence, absence, carelessness and apathy.",
-  "modern": "Modern readers focus on new beginnings, innocence, spontaneity. Reversed, they focus on recklessness, holding back, carelessness.",
+  "modern": "Modern readers focus on new beginnings, innocence and spontaneity. Reversed, they focus on recklessness, holding back and carelessness.",
   "symbols": "A traveller at a cliff edge with a small bag on a stick, a white rose, a little dog, and a bright sun behind.",
   "sources": [
    {
@@ -57,7 +57,8 @@
     "label": "Labyrinthos, tarot card meanings",
     "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
    }
-  ]
+  ],
+  "image": true
  },
  {
   "id": "major-01",
@@ -102,7 +103,7 @@
    "advice": "Check that words and actions match."
   },
   "traditional": "Waite, 1910. Upright: skill, diplomacy, self-confidence and will, but also loss and the snares of enemies. Reversed: a physician or magus, disgrace and disquiet.",
-  "modern": "Modern readers focus on skill, willpower, creation. Reversed, they focus on manipulation, poor planning, unused talent.",
+  "modern": "Modern readers focus on skill, willpower and creation. Reversed, they focus on manipulation, poor planning and unused talent.",
   "symbols": "One hand raised with a wand and one pointing down, a cup, sword, pentacle and wand on the table, the sign of infinity overhead, and red roses and white lilies.",
   "sources": [
    {
@@ -163,7 +164,7 @@
    "advice": "Get quiet and ask yourself what you really know."
   },
   "traditional": "Waite, 1910. Upright: secrets, mystery, the future not yet revealed, silence and wisdom. Reversed: passion, conceit and surface knowledge.",
-  "modern": "Modern readers focus on intuition, secrets, inner voice. Reversed, they focus on ignored intuition, secrets, withdrawal.",
+  "modern": "Modern readers focus on intuition, secrets and inner voice. Reversed, they focus on ignored intuition, secrets and withdrawal.",
   "symbols": "A seated woman between a black and a white pillar, a crescent moon at her feet, a scroll in her lap, and a veil patterned with pomegranates.",
   "sources": [
    {
@@ -214,8 +215,8 @@
     "Emptiness",
     "Being nosy",
     "Indecision",
-    "Giving too much",
-    "Neglecting yourself"
+    "The truth coming out",
+    "Untangling a problem"
    ],
    "core": "Care is out of balance, with too much given to others or too much needed from them.",
    "love": "Leave room for each person to breathe.",
@@ -224,7 +225,7 @@
    "advice": "Give yourself what you keep giving away."
   },
   "traditional": "Waite, 1910. Upright: fruitfulness, action and long days, but also difficulty and doubt. Reversed: light, truth and the untangling of involved matters.",
-  "modern": "Modern readers focus on nurturing, abundance, nature. Reversed, they focus on dependence, smothering, creative block.",
+  "modern": "Modern readers focus on nurturing, abundance and nature. Reversed, they focus on dependence, smothering and creative block.",
   "symbols": "A crowned woman on cushions, a crown of stars, ripe wheat in front, trees and a stream behind, and a shield with the sign of Venus.",
   "sources": [
    {
@@ -285,7 +286,7 @@
    "advice": "Loosen your grip where it isn't helping."
   },
   "traditional": "Waite, 1910. Upright: stability, power, protection, reason and conviction. Reversed: benevolence and compassion, but also obstruction and immaturity.",
-  "modern": "Modern readers focus on authority, structure, stability. Reversed, they focus on domination, rigidity, lack of discipline.",
+  "modern": "Modern readers focus on authority, structure and stability. Reversed, they focus on domination, rigidity and lack of discipline.",
   "symbols": "A bearded ruler in armour under his robe, a stone throne with rams' heads, a sceptre and orb, and bare mountains.",
   "sources": [
    {
@@ -300,7 +301,8 @@
     "label": "Labyrinthos, tarot card meanings",
     "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
    }
-  ]
+  ],
+  "image": true
  },
  {
   "id": "major-05",
@@ -345,7 +347,7 @@
    "advice": "Keep what still makes sense and question the rest."
   },
   "traditional": "Waite, 1910. Upright: marriage, alliance, mercy and inspiration, but also servitude. Reversed: society, concord and too much kindness.",
-  "modern": "Modern readers focus on tradition, spiritual wisdom, shared beliefs. Reversed, they focus on personal beliefs, rebellion, new approaches.",
+  "modern": "Modern readers focus on tradition, spiritual wisdom and shared beliefs. Reversed, they focus on personal beliefs, rebellion and new approaches.",
   "symbols": "A robed teacher between two pillars, one hand raised in blessing, two followers kneeling, and crossed keys at his feet.",
   "sources": [
    {
@@ -360,7 +362,8 @@
     "label": "Labyrinthos, tarot card meanings",
     "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
    }
-  ]
+  ],
+  "image": true
  },
  {
   "id": "major-06",
@@ -405,7 +408,7 @@
    "advice": "Be honest about what no longer matches."
   },
   "traditional": "Waite, 1910. Upright: attraction, love, beauty and trials overcome. Reversed: failure and foolish plans.",
-  "modern": "Modern readers focus on love, harmony, choices. Reversed, they focus on disharmony, imbalance, clashing values.",
+  "modern": "Modern readers focus on love, harmony and choices. Reversed, they focus on disharmony, imbalance and clashing values.",
   "symbols": "A man and a woman beneath an angel and a bright sun, a fruit tree with a snake behind her, and a tree of flames behind him.",
   "sources": [
    {
@@ -420,7 +423,8 @@
     "label": "Labyrinthos, tarot card meanings",
     "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
    }
-  ]
+  ],
+  "image": true
  },
  {
   "id": "major-07",
@@ -465,7 +469,7 @@
    "advice": "Pause and reset your direction."
   },
   "traditional": "Waite, 1910. Upright: help and providence, but also war, triumph and vengeance. Reversed: quarrels, disputes, lawsuits and defeat.",
-  "modern": "Modern readers focus on control, willpower, victory. Reversed, they focus on lack of direction, aggression, opposition.",
+  "modern": "Modern readers focus on control, willpower and victory. Reversed, they focus on lack of direction, aggression and opposition.",
   "symbols": "A crowned driver under a canopy of stars, one black and one white sphinx, and a walled city behind.",
   "sources": [
    {
@@ -480,7 +484,8 @@
     "label": "Labyrinthos, tarot card meanings",
     "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
    }
-  ]
+  ],
+  "image": true
  },
  {
   "id": "major-08",
@@ -525,7 +530,7 @@
    "advice": "Rest, then remember what you have already handled."
   },
   "traditional": "Waite, 1910. Upright: power, energy, action, courage and success. Reversed: abuse of power, weakness and discord.",
-  "modern": "Modern readers focus on courage, compassion, inner strength. Reversed, they focus on self-doubt, weakness, raw emotion.",
+  "modern": "Modern readers focus on courage, compassion and inner strength. Reversed, they focus on self-doubt, weakness and raw emotion.",
   "symbols": "A woman in white calmly closing a lion's mouth, flowers in her hair and around her waist, and the sign of infinity overhead.",
   "sources": [
    {
@@ -540,7 +545,8 @@
     "label": "Labyrinthos, tarot card meanings",
     "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
    }
-  ]
+  ],
+  "image": true
  },
  {
   "id": "major-09",
@@ -576,7 +582,7 @@
     "Hiding",
     "Too much caution",
     "Fear",
-    "Shutting people out"
+    "Disguise"
    ],
    "core": "Time alone has turned into being cut off.",
    "love": "Let someone back in.",
@@ -585,7 +591,7 @@
    "advice": "Reach out to one person you trust."
   },
   "traditional": "Waite, 1910. Upright: prudence, but also treason and deceit. Reversed: concealment, disguise and unreasoned caution.",
-  "modern": "Modern readers focus on solitude, reflection, inner guidance. Reversed, they focus on isolation, loneliness, withdrawal.",
+  "modern": "Modern readers focus on solitude, reflection and inner guidance. Reversed, they focus on isolation, loneliness and withdrawal.",
   "symbols": "An old man in a grey cloak on a snowy peak, a lantern with a star inside, and a long staff.",
   "sources": [
    {
@@ -637,7 +643,7 @@
     "No control",
     "An unwelcome turn",
     "A repeating pattern",
-    "Waiting for it to pass"
+    "Excess"
    ],
    "core": "A rough patch or an old pattern is showing itself.",
    "love": "Look for the pattern you keep repeating.",
@@ -646,7 +652,7 @@
    "advice": "Find the pattern and change one part of it."
   },
   "traditional": "Waite, 1910. Upright: destiny, fortune, success and luck. Reversed: increase, abundance and excess.",
-  "modern": "Modern readers focus on change, cycles, turning point. Reversed, they focus on bad luck, resisting change, breaking cycles.",
+  "modern": "Modern readers focus on change, cycles and turning point. Reversed, they focus on bad luck, resisting change and breaking cycles.",
   "symbols": "A great wheel marked with letters, a sphinx on top, a snake and a jackal-headed figure on the rim, and four winged creatures reading in the corners.",
   "sources": [
    {
@@ -661,7 +667,8 @@
     "label": "Labyrinthos, tarot card meanings",
     "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
    }
-  ]
+  ],
+  "image": true
  },
  {
   "id": "major-11",
@@ -706,7 +713,7 @@
    "advice": "Admit what is true, then put it right."
   },
   "traditional": "Waite, 1910. Upright: equity, rightness and the deserving side winning in law. Reversed: legal complications, bigotry, bias and severity.",
-  "modern": "Modern readers focus on fairness, truth, cause and effect. Reversed, they focus on unfairness, dishonesty, lack of accountability.",
+  "modern": "Modern readers focus on fairness, truth and cause and effect. Reversed, they focus on unfairness, dishonesty and lack of accountability.",
   "symbols": "A crowned judge seated between pillars, an upright sword in one hand and scales in the other, with a veil behind.",
   "sources": [
    {
@@ -721,7 +728,8 @@
     "label": "Labyrinthos, tarot card meanings",
     "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
    }
-  ]
+  ],
+  "image": true
  },
  {
   "id": "major-12",
@@ -766,7 +774,7 @@
    "advice": "Stop waiting and make one small choice."
   },
   "traditional": "Waite, 1910. Upright: wisdom, discernment, trials, sacrifice and intuition. Reversed: selfishness and the crowd.",
-  "modern": "Modern readers focus on pause, letting go, new perspective. Reversed, they focus on stalling, resistance, needless sacrifice.",
+  "modern": "Modern readers focus on pause, letting go and new perspective. Reversed, they focus on stalling, resistance and needless sacrifice.",
   "symbols": "A man hanging by one foot from a living tree, his other leg crossed behind, his face calm, and a halo round his head.",
   "sources": [
    {
@@ -781,7 +789,8 @@
     "label": "Labyrinthos, tarot card meanings",
     "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
    }
-  ]
+  ],
+  "image": true
  },
  {
   "id": "major-13",
@@ -826,7 +835,7 @@
    "advice": "Name what is over."
   },
   "traditional": "Waite, 1910. Upright: end, mortality, destruction and corruption. Reversed: inertia, sleep, lethargy and hope destroyed.",
-  "modern": "Modern readers focus on endings, change, transformation. Reversed, they focus on resisting change, stagnation, holding on.",
+  "modern": "Modern readers focus on endings, change and transformation. Reversed, they focus on resisting change, stagnation and holding on.",
   "symbols": "A skeleton in black armour on a white horse, a black flag with a white rose, figures of every rank before him, and a sun between two towers.",
   "sources": [
    {
@@ -887,7 +896,7 @@
    "advice": "Cut back in one place and restore your balance."
   },
   "traditional": "Waite, 1910. Upright: economy, moderation, management and accommodation. Reversed: churches and sects, disunion and competing interests.",
-  "modern": "Modern readers focus on balance, moderation, patience. Reversed, they focus on imbalance, excess, extremes.",
+  "modern": "Modern readers focus on balance, moderation and patience. Reversed, they focus on imbalance, excess and extremes.",
   "symbols": "An angel pouring between two cups, one foot on land and one in water, irises, and a path leading to a bright crown of light.",
   "sources": [
    {
@@ -902,7 +911,8 @@
     "label": "Labyrinthos, tarot card meanings",
     "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
    }
-  ]
+  ],
+  "image": true
  },
  {
   "id": "major-15",
@@ -937,7 +947,7 @@
     "Letting go of limits",
     "Detachment",
     "Facing dark thoughts",
-    "Breaking a habit",
+    "Pettiness",
     "Weakness"
    ],
    "core": "You are starting to break free of something that held you.",
@@ -947,7 +957,7 @@
    "advice": "Take back one piece of control today."
   },
   "traditional": "Waite, 1910. Upright: ravage, violence, force and fatality, which is not always evil. Reversed: evil fatality, weakness, pettiness and blindness.",
-  "modern": "Modern readers focus on attachment, temptation, restriction. Reversed, they focus on release, freedom, taking back control.",
+  "modern": "Modern readers focus on attachment, temptation and restriction. Reversed, they focus on release, freedom and taking back control.",
   "symbols": "A horned, bat-winged figure on a block, an upside-down star above him, and two people in chains loose enough to lift off.",
   "sources": [
    {
@@ -962,7 +972,8 @@
     "label": "Labyrinthos, tarot card meanings",
     "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
    }
-  ]
+  ],
+  "image": true
  },
  {
   "id": "major-16",
@@ -997,7 +1008,7 @@
     "Personal transformation",
     "Fear of suffering",
     "Oppression",
-    "A narrow escape",
+    "Tyranny",
     "A smaller shock"
    ],
    "core": "You may avoid the worst, or you are putting off something that has to change.",
@@ -1007,7 +1018,7 @@
    "advice": "Deal with it now, while it is smaller."
   },
   "traditional": "Waite, 1910. Upright: misery, distress, ruin and unforeseen catastrophe. Reversed: the same to a lesser degree, with oppression and imprisonment.",
-  "modern": "Modern readers focus on sudden upheaval, truth revealed. Reversed, they focus on disaster avoided, fear of change, delay.",
+  "modern": "Modern readers focus on sudden upheaval and truth revealed. Reversed, they focus on disaster avoided, fear of change and delay.",
   "symbols": "A tower struck by lightning, its crown knocked off, flames at the windows, and two people falling.",
   "sources": [
    {
@@ -1076,7 +1087,7 @@
    "advice": "Learn to trust yourself again."
   },
   "traditional": "Waite, 1910. Upright: loss, privation and abandonment, though another reading gives hope and bright prospects. Reversed: arrogance and powerlessness.",
-  "modern": "Modern readers focus on hope, healing, renewed faith. Reversed, they focus on lost faith, discouragement, insecurity.",
+  "modern": "Modern readers focus on hope, healing and renewed faith. Reversed, they focus on lost faith, discouragement and insecurity.",
   "symbols": "One large star with seven smaller ones, two jugs pouring onto land and water, a pool, and a bird in a tree.",
   "sources": [
    {
@@ -1128,7 +1139,7 @@
     "Inconstancy",
     "Small deceptions",
     "Mistakes",
-    "Clarity slowly coming"
+    "Silence"
    ],
    "core": "A fear is starting to lift, though things are still confusing.",
    "love": "A misunderstanding needs clearing up.",
@@ -1137,7 +1148,7 @@
    "advice": "Separate what you know from what you fear."
   },
   "traditional": "Waite, 1910. Upright: hidden enemies, danger, darkness, deception and error. Reversed: instability, inconstancy, silence and lesser deception.",
-  "modern": "Modern readers focus on illusion, fear, intuition. Reversed, they focus on confusion, releasing fear, hidden feelings.",
+  "modern": "Modern readers focus on illusion, fear and intuition. Reversed, they focus on confusion, releasing fear and hidden feelings.",
   "symbols": "A moon with a face, a dog and a wolf howling, a crayfish climbing out of a pool, and a path between two towers.",
   "sources": [
    {
@@ -1198,7 +1209,7 @@
    "advice": "Look for one small good thing today."
   },
   "traditional": "Waite, 1910. Upright: material happiness, a fortunate marriage and contentment. Reversed: the same in a lesser sense.",
-  "modern": "Modern readers focus on joy, success, warmth. Reversed, they focus on low mood, too much optimism, dimmed joy.",
+  "modern": "Modern readers focus on joy, success and warmth. Reversed, they focus on low mood, too much optimism and dimmed joy.",
   "symbols": "A large sun with a face, a child on a white horse, a red banner, and sunflowers over a wall.",
   "sources": [
    {
@@ -1250,7 +1261,7 @@
     "Being too hard on yourself",
     "Weakness",
     "Overthinking a decision",
-    "Stuck in the past"
+    "Timidity"
    ],
    "core": "You are judging yourself too harshly, or avoiding something you know you should do.",
    "love": "Old guilt is getting in the way.",
@@ -1259,7 +1270,7 @@
    "advice": "Be fair to yourself, then decide."
   },
   "traditional": "Waite, 1910. Upright: change of position, renewal and outcome. Reversed: weakness and simplicity, but also deliberation and decision.",
-  "modern": "Modern readers focus on awakening, reflection, renewal. Reversed, they focus on self-doubt, harsh inner critic, ignoring the call.",
+  "modern": "Modern readers focus on awakening, reflection and renewal. Reversed, they focus on self-doubt, harsh inner critic and ignoring the call.",
   "symbols": "An angel blowing a trumpet with a cross on its flag, people rising from open coffins with raised arms, and mountains behind.",
   "sources": [
    {
@@ -1274,7 +1285,8 @@
     "label": "Labyrinthos, tarot card meanings",
     "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
    }
-  ]
+  ],
+  "image": true
  },
  {
   "id": "major-21",
@@ -1319,7 +1331,7 @@
    "advice": "Finish the last piece."
   },
   "traditional": "Waite, 1910. Upright: assured success, reward, travel and change of place. Reversed: inertia, fixity and stagnation.",
-  "modern": "Modern readers focus on completion, fulfilment, accomplishment. Reversed, they focus on unfinished business, no closure, delays.",
+  "modern": "Modern readers focus on completion, fulfilment and accomplishment. Reversed, they focus on unfinished business, no closure and delays.",
   "symbols": "A dancer with two wands inside a large wreath, with an angel, an eagle, a lion and a bull in the corners.",
   "sources": [
    {
@@ -1334,6 +1346,3423 @@
     "label": "Labyrinthos, tarot card meanings",
     "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
    }
-  ]
+  ],
+  "image": true
+ },
+ {
+  "id": "wands-01",
+  "name": "Ace of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 1,
+  "upright": {
+   "short": "Inspiration, creation, opportunity",
+   "around": [
+    "Inspiration",
+    "Creation",
+    "A new opportunity",
+    "Potential",
+    "Willpower",
+    "Desire",
+    "Growth",
+    "A fresh start"
+   ],
+   "core": "A spark arrives. It is the start of something you will want to act on.",
+   "love": "New attraction or fresh energy.",
+   "work": "Say yes to an idea that excites you.",
+   "self": "Follow what makes you feel awake.",
+   "advice": "Start while the spark is there."
+  },
+  "reversed": {
+   "short": "Lack of energy, delays, no direction",
+   "around": [
+    "Low energy",
+    "Lack of passion",
+    "Boredom",
+    "Delays",
+    "Distractions",
+    "No clear direction",
+    "An idea still forming",
+    "Clouded joy"
+   ],
+   "core": "The spark isn't catching yet, or you are too scattered to feed it.",
+   "love": "Interest may be fading.",
+   "work": "The idea needs more shape before you launch it.",
+   "self": "Rest if you are tired, then see what still interests you.",
+   "advice": "Clear one distraction and try again."
+  },
+  "traditional": "Waite, 1910. Upright: creation, enterprise, beginnings and perhaps money or inheritance. Reversed: decline, ruin and clouded joy.",
+  "modern": "Modern readers focus on inspiration, creation and opportunity. Reversed, they focus on lack of energy, delays and no direction.",
+  "symbols": "A hand coming out of a cloud holding a leafy wand, with a castle on a distant hill.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/ace-of-wands"
+   },
+   {
+    "label": "Biddy Tarot, Ace of Wands",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-wands/ace-of-wands/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "wands-02",
+  "name": "Two of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 2,
+  "upright": {
+   "short": "Planning, decisions, discovery",
+   "around": [
+    "Future planning",
+    "Decisions",
+    "Progress",
+    "Discovery",
+    "Leaving home",
+    "Looking further",
+    "Ambition",
+    "Weighing the next step"
+   ],
+   "core": "You have made a start and now have to choose how far to go.",
+   "love": "Talk about where you both want this to lead.",
+   "work": "Plan the bigger version of the idea.",
+   "self": "Look past what is familiar.",
+   "advice": "Decide, then make a plan."
+  },
+  "reversed": {
+   "short": "Fear of the unknown, playing safe, poor planning",
+   "around": [
+    "Fear of the unknown",
+    "Playing safe",
+    "Poor planning",
+    "Fear of change",
+    "Personal goals",
+    "Inner alignment",
+    "Surprise",
+    "Trouble"
+   ],
+   "core": "Caution or a weak plan is keeping you where you are.",
+   "love": "Fear may be keeping things small.",
+   "work": "Go back over the plan before you move.",
+   "self": "Ask what you want for yourself.",
+   "advice": "Get clear on your own goal first."
+  },
+  "traditional": "Waite, 1910. Upright: riches and fortune, or by another reading suffering and sadness. Reversed: surprise, wonder, trouble and fear.",
+  "modern": "Modern readers focus on planning, decisions and discovery. Reversed, they focus on fear of the unknown, playing safe and poor planning.",
+  "symbols": "A man on a rooftop wall holding a small globe, one wand in his hand and another fixed beside him, with sea and land below.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/two-of-wands"
+   },
+   {
+    "label": "Biddy Tarot, Two of Wands",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-wands/two-of-wands/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "wands-03",
+  "name": "Three of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 3,
+  "upright": {
+   "short": "Expansion, foresight, progress",
+   "around": [
+    "Expansion",
+    "Foresight",
+    "Progress",
+    "Looking ahead",
+    "Overseas opportunities",
+    "Enterprise",
+    "Trade",
+    "Helpful partners"
+   ],
+   "core": "What you set in motion is growing, and you can see further now.",
+   "love": "Look ahead together.",
+   "work": "Your reach is widening, perhaps with a partner's help.",
+   "self": "Lift your eyes from the day-to-day.",
+   "advice": "Think bigger and plan for the long term."
+  },
+  "reversed": {
+   "short": "Delays, obstacles, playing small",
+   "around": [
+    "Unexpected delays",
+    "Obstacles",
+    "Frustration",
+    "Playing small",
+    "Lack of foresight",
+    "Toil",
+    "Disappointment",
+    "Troubles easing"
+   ],
+   "core": "Progress is slower than you hoped, perhaps because the plan was too small or too short.",
+   "love": "Distance or delay is testing your patience.",
+   "work": "Allow for setbacks in your schedule.",
+   "self": "Notice where you limit yourself.",
+   "advice": "Adjust the plan rather than drop it."
+  },
+  "traditional": "Waite, 1910. Upright: established strength, enterprise, trade and discovery. Reversed: the end of troubles, toil and disappointment.",
+  "modern": "Modern readers focus on expansion, foresight and progress. Reversed, they focus on delays, obstacles and playing small.",
+  "symbols": "A figure seen from behind on a cliff, three wands planted in the ground, and ships on the sea.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/three-of-wands"
+   },
+   {
+    "label": "Biddy Tarot, Three of Wands",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-wands/three-of-wands/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "wands-04",
+  "name": "Four of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 4,
+  "upright": {
+   "short": "Celebration, home, harmony",
+   "around": [
+    "Celebration",
+    "Home",
+    "Harmony",
+    "Community",
+    "Joy",
+    "Homecoming",
+    "Rest",
+    "Prosperity"
+   ],
+   "core": "A happy milestone, shared with the people who feel like home.",
+   "love": "A good time for gathering and commitment.",
+   "work": "Mark a stage you have finished.",
+   "self": "Let yourself rest among your people.",
+   "advice": "Stop and celebrate this."
+  },
+  "reversed": {
+   "short": "Conflict at home, transition, lack of support",
+   "around": [
+    "Conflict at home",
+    "Lack of support",
+    "Transition",
+    "Nothing settled",
+    "A private celebration",
+    "Inner harmony",
+    "Tension with others",
+    "Beauty"
+   ],
+   "core": "Home or your group doesn't feel settled, or you are celebrating quietly on your own.",
+   "love": "Family tension may touch the relationship.",
+   "work": "A team lacks support or is changing.",
+   "self": "Find a sense of home in yourself.",
+   "advice": "Mark your own progress even if no one else does."
+  },
+  "traditional": "Waite, 1910. Upright: country life, rest, harmony, prosperity and peace. Reversed: the same meaning, with increase and beauty.",
+  "modern": "Modern readers focus on celebration, home and harmony. Reversed, they focus on conflict at home, transition and lack of support.",
+  "symbols": "Four wands holding up a garland, two women raising flowers, and a bridge leading to a castle.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/four-of-wands"
+   },
+   {
+    "label": "Biddy Tarot, Four of Wands",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-wands/four-of-wands/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "wands-05",
+  "name": "Five of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 5,
+  "upright": {
+   "short": "Conflict, competition, rivalry",
+   "around": [
+    "Conflict",
+    "Competition",
+    "Rivalry",
+    "Disagreement",
+    "Tension",
+    "Different views",
+    "Struggle",
+    "A mock fight"
+   ],
+   "core": "Several people are pushing in different directions.",
+   "love": "Small arguments are taking over.",
+   "work": "Competition is lively, so use it well.",
+   "self": "You may be fighting on too many fronts.",
+   "advice": "Look for the useful point inside the argument."
+  },
+  "reversed": {
+   "short": "Avoiding conflict, inner conflict, tension easing",
+   "around": [
+    "Avoiding conflict",
+    "Inner conflict",
+    "Tension easing",
+    "Respecting differences",
+    "Disputes",
+    "Trickery",
+    "Contradiction",
+    "Going to law"
+   ],
+   "core": "A fight is cooling, or being avoided.",
+   "love": "Agree that you can see it differently.",
+   "work": "Settle a dispute before it becomes formal.",
+   "self": "The real struggle may be inside you.",
+   "advice": "Clear the air calmly."
+  },
+  "traditional": "Waite, 1910. Upright: a mock fight, competition and the struggle for riches. Reversed: legal disputes, trickery and contradiction.",
+  "modern": "Modern readers focus on conflict, competition and rivalry. Reversed, they focus on avoiding conflict, inner conflict and tension easing.",
+  "symbols": "Five young men waving wands at each other in what looks like a mock battle.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/five-of-wands"
+   },
+   {
+    "label": "Biddy Tarot, Five of Wands",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-wands/five-of-wands/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "wands-06",
+  "name": "Six of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 6,
+  "upright": {
+   "short": "Victory, recognition, success",
+   "around": [
+    "Victory",
+    "Recognition",
+    "Success",
+    "Progress",
+    "Self-confidence",
+    "Good news",
+    "Public praise",
+    "Hopes fulfilled"
+   ],
+   "core": "You have done well and other people can see it.",
+   "love": "Be proud of each other openly.",
+   "work": "Praise or good news is on its way.",
+   "self": "Let yourself accept the compliment.",
+   "advice": "Enjoy the win and thank those who helped."
+  },
+  "reversed": {
+   "short": "Pride, lack of recognition, fall from grace",
+   "around": [
+    "Too much pride",
+    "Lack of recognition",
+    "A fall from grace",
+    "Egotism",
+    "A private win",
+    "Your own idea of success",
+    "Delay",
+    "Disloyalty"
+   ],
+   "core": "Praise isn't coming, or it has gone to someone's head.",
+   "love": "Pride is getting in the way of closeness.",
+   "work": "Good work may be going unnoticed.",
+   "self": "Decide what success means to you.",
+   "advice": "Measure it by your own standard."
+  },
+  "traditional": "Waite, 1910. Upright: a victor, great news and hope fulfilled. Reversed: fear, treachery and delay.",
+  "modern": "Modern readers focus on victory, recognition and success. Reversed, they focus on pride, lack of recognition and fall from grace.",
+  "symbols": "A rider with a laurel wreath on his head and another on his wand, with people walking beside his horse.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/six-of-wands"
+   },
+   {
+    "label": "Biddy Tarot, Six of Wands",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-wands/six-of-wands/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "wands-07",
+  "name": "Seven of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 7,
+  "upright": {
+   "short": "Perseverance, defence, challenge",
+   "around": [
+    "Standing your ground",
+    "Perseverance",
+    "Challenge",
+    "Competition",
+    "Protection",
+    "Courage",
+    "Staying in control",
+    "Success under pressure"
+   ],
+   "core": "You are being challenged, but you hold the stronger position.",
+   "love": "Defend what you have together.",
+   "work": "Rivals are pushing, so stay firm.",
+   "self": "Your boundaries are worth defending.",
+   "advice": "Hold your ground."
+  },
+  "reversed": {
+   "short": "Giving up, overwhelm, exhaustion",
+   "around": [
+    "Giving up",
+    "Overwhelm",
+    "Exhaustion",
+    "Lost confidence",
+    "Anxiety",
+    "Embarrassment",
+    "Indecision",
+    "Perplexity"
+   ],
+   "core": "You are worn down by having to defend yourself.",
+   "love": "You may be tired of always being on guard.",
+   "work": "Too many demands are arriving at once.",
+   "self": "Not every battle is yours.",
+   "advice": "Choose the one that matters and drop the rest."
+  },
+  "traditional": "Waite, 1910. Upright: valour, discussion, negotiation and success. Reversed: perplexity, embarrassment and anxiety, with a warning against indecision.",
+  "modern": "Modern readers focus on perseverance, defence and challenge. Reversed, they focus on giving up, overwhelm and exhaustion.",
+  "symbols": "A young man on high ground holding a wand across his body, with six more raised toward him from below.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/seven-of-wands"
+   },
+   {
+    "label": "Biddy Tarot, Seven of Wands",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-wands/seven-of-wands/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "wands-08",
+  "name": "Eight of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 8,
+  "upright": {
+   "short": "Movement, speed, action",
+   "around": [
+    "Fast movement",
+    "Quick change",
+    "Action",
+    "Quick decisions",
+    "Travel by air",
+    "Alignment",
+    "Haste",
+    "Hope"
+   ],
+   "core": "Things speed up, and events or messages arrive quickly.",
+   "love": "Feelings move fast.",
+   "work": "A project finally takes off.",
+   "self": "Go along with the pace.",
+   "advice": "Act quickly while things are lined up."
+  },
+  "reversed": {
+   "short": "Delays, frustration, slowdown",
+   "around": [
+    "Delays",
+    "Frustration",
+    "Slowdown",
+    "Waiting",
+    "Panic",
+    "Resisting change",
+    "Quarrels",
+    "Jealousy"
+   ],
+   "core": "Things have stalled, or are rushing in a way that causes panic.",
+   "love": "Jealousy or a quarrel is slowing you down.",
+   "work": "Expect a hold-up and don't force it.",
+   "self": "Slow down before you react.",
+   "advice": "Use the wait to line things up."
+  },
+  "traditional": "Waite, 1910. Upright: swiftness, great haste, great hope and the arrows of love. Reversed: jealousy, inner dispute and quarrels.",
+  "modern": "Modern readers focus on movement, speed and action. Reversed, they focus on delays, frustration and slowdown.",
+  "symbols": "Eight leafy wands flying through a clear sky over a river and open land.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/eight-of-wands"
+   },
+   {
+    "label": "Biddy Tarot, Eight of Wands",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-wands/eight-of-wands/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "wands-09",
+  "name": "Nine of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 9,
+  "upright": {
+   "short": "Resilience, persistence, boundaries",
+   "around": [
+    "Resilience",
+    "Persistence",
+    "Courage",
+    "Boundaries",
+    "A last stand",
+    "Grit",
+    "A test of faith",
+    "Strength in opposition"
+   ],
+   "core": "You are tired and a little bruised, but you are nearly there.",
+   "love": "Past hurt has made you careful.",
+   "work": "One more push will finish it.",
+   "self": "Look how much you have already come through.",
+   "advice": "Protect your energy and keep going."
+  },
+  "reversed": {
+   "short": "Exhaustion, defensiveness, struggle",
+   "around": [
+    "Exhaustion",
+    "Defensiveness",
+    "Paranoia",
+    "Struggle",
+    "Overwhelm",
+    "Doubting your reasons",
+    "Obstacles",
+    "Drawing on inner strength"
+   ],
+   "core": "You have been on guard for so long that it is wearing you out.",
+   "love": "Not everyone is trying to hurt you.",
+   "work": "Ask whether this fight is still worth it.",
+   "self": "Rest is not the same as quitting.",
+   "advice": "Lower your guard with someone safe."
+  },
+  "traditional": "Waite, 1910. Upright: strength in opposition, delay and suspension. Reversed: obstacles, adversity and calamity.",
+  "modern": "Modern readers focus on resilience, persistence and boundaries. Reversed, they focus on exhaustion, defensiveness and struggle.",
+  "symbols": "A man with a bandaged head leaning on a wand and looking sideways, with eight more standing like a fence behind him.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/nine-of-wands"
+   },
+   {
+    "label": "Biddy Tarot, Nine of Wands",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-wands/nine-of-wands/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "wands-10",
+  "name": "Ten of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 10,
+  "upright": {
+   "short": "Burden, responsibility, hard work",
+   "around": [
+    "Burden",
+    "Responsibility",
+    "Hard work",
+    "Extra duties",
+    "Pressure",
+    "Nearly finished",
+    "Accomplishment",
+    "Success that weighs on you"
+   ],
+   "core": "You are carrying a lot, and the end is close.",
+   "love": "One of you may be carrying more than a fair share.",
+   "work": "Your success has brought extra work.",
+   "self": "Ask which of these loads is really yours.",
+   "advice": "Finish this, then put something down."
+  },
+  "reversed": {
+   "short": "Burnout, doing it all, letting go",
+   "around": [
+    "Burnout",
+    "Doing it all alone",
+    "Stress",
+    "Unable to delegate",
+    "Delegating",
+    "Release",
+    "Setbacks",
+    "Carrying too much"
+   ],
+   "core": "The load is too heavy to carry alone.",
+   "love": "Say that you need help.",
+   "work": "Hand something over.",
+   "self": "You don't have to prove you can manage everything.",
+   "advice": "Put down one thing today."
+  },
+  "traditional": "Waite, 1910. Upright: oppression, but also gain and success, with false-seeming. Reversed: difficulties, contradictions and intrigue.",
+  "modern": "Modern readers focus on burden, responsibility and hard work. Reversed, they focus on burnout, doing it all and letting go.",
+  "symbols": "A man bent over under a bundle of ten wands, walking toward a town.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/ten-of-wands"
+   },
+   {
+    "label": "Biddy Tarot, Ten of Wands",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-wands/ten-of-wands/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "wands-11",
+  "name": "Page of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 11,
+  "upright": {
+   "short": "Discovery, excitement, free spirit",
+   "around": [
+    "Discovery",
+    "Excitement",
+    "Exploration",
+    "Inspiration",
+    "New ideas",
+    "A free spirit",
+    "Freedom",
+    "A message"
+   ],
+   "core": "Curiosity and enthusiasm are leading you somewhere new.",
+   "love": "A playful new interest.",
+   "work": "Explore the idea before you judge it.",
+   "self": "Follow what makes you curious.",
+   "advice": "Try it and see what you find."
+  },
+  "reversed": {
+   "short": "Lack of direction, putting things off, self-doubt",
+   "around": [
+    "No clear direction",
+    "Putting things off",
+    "Self-limiting beliefs",
+    "A half-formed idea",
+    "Redirecting your energy",
+    "Causing conflict",
+    "Bad news",
+    "Indecision"
+   ],
+   "core": "You have ideas but can't settle on one, or you talk yourself out of them.",
+   "love": "Mixed signals come from not knowing what you want.",
+   "work": "Pick one idea and develop it.",
+   "self": "Notice the belief that holds you back.",
+   "advice": "Choose one small thing and begin."
+  },
+  "traditional": "Waite, 1910. Upright: a faithful messenger, a lover or an envoy. Reversed: anecdotes, announcements, bad news and indecision.",
+  "modern": "Modern readers focus on discovery, excitement and free spirit. Reversed, they focus on lack of direction, putting things off and self-doubt.",
+  "symbols": "A young person in a tunic patterned with salamanders, looking up at a tall wand in a desert.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/page-of-wands"
+   },
+   {
+    "label": "Biddy Tarot, Page of Wands",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-wands/page-of-wands/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "wands-12",
+  "name": "Knight of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 12,
+  "upright": {
+   "short": "Adventure, passion, action",
+   "around": [
+    "Adventure",
+    "Passion",
+    "Action",
+    "Energy",
+    "Fearlessness",
+    "Impulsiveness",
+    "Departure",
+    "A change of home"
+   ],
+   "core": "Bold energy pushes you to go now and think later.",
+   "love": "Exciting and intense, though it may not be steady.",
+   "work": "Move fast on something you believe in.",
+   "self": "Let yourself be daring.",
+   "advice": "Go for it, but look where you are going."
+  },
+  "reversed": {
+   "short": "Haste, recklessness, frustration",
+   "around": [
+    "Haste",
+    "Recklessness",
+    "Impulsiveness",
+    "Anger",
+    "Scattered energy",
+    "Frustration",
+    "Delays",
+    "Interruption"
+   ],
+   "core": "Energy is spilling everywhere or hitting a wall.",
+   "love": "A hot temper can do damage.",
+   "work": "Slow down before you make a mess.",
+   "self": "Put the energy into one passion project.",
+   "advice": "Count to ten, then act."
+  },
+  "traditional": "Waite, 1910. Upright: departure, absence, flight and change of residence. Reversed: rupture, division, interruption and discord.",
+  "modern": "Modern readers focus on adventure, passion and action. Reversed, they focus on haste, recklessness and frustration.",
+  "symbols": "A knight in armour with a salamander-patterned tunic, on a rearing horse in the desert, holding a wand.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/knight-of-wands"
+   },
+   {
+    "label": "Biddy Tarot, Knight of Wands",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-wands/knight-of-wands/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "wands-13",
+  "name": "Queen of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 13,
+  "upright": {
+   "short": "Confidence, courage, determination",
+   "around": [
+    "Confidence",
+    "Courage",
+    "Determination",
+    "Independence",
+    "Joy",
+    "Warmth with people",
+    "Being sociable",
+    "Honour"
+   ],
+   "core": "You are warm, bold and sure of yourself, and people respond to it.",
+   "love": "Confidence is attractive, so be yourself.",
+   "work": "Take the lead and bring people with you.",
+   "self": "Trust your own spark.",
+   "advice": "Show up fully."
+  },
+  "reversed": {
+   "short": "Insecurity, jealousy, selfishness",
+   "around": [
+    "Insecurity",
+    "Jealousy",
+    "Selfishness",
+    "Turning inward",
+    "Rebuilding self-respect",
+    "Finding yourself again",
+    "Opposition",
+    "Deceit"
+   ],
+   "core": "Your confidence has dipped, and it may show as jealousy.",
+   "love": "Say what you need instead of testing them.",
+   "work": "Don't measure yourself against others.",
+   "self": "Take time to remember who you are.",
+   "advice": "Rebuild your confidence quietly."
+  },
+  "traditional": "Waite, 1910. Upright: a friendly, loving and honourable woman, with success in business. Reversed: good and obliging, but in some positions opposition, jealousy and deceit.",
+  "modern": "Modern readers focus on confidence, courage and determination. Reversed, they focus on insecurity, jealousy and selfishness.",
+  "symbols": "A crowned queen on a throne with lions, a wand in one hand, a sunflower in the other, and a black cat at her feet.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/queen-of-wands"
+   },
+   {
+    "label": "Biddy Tarot, Queen of Wands",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-wands/queen-of-wands/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "wands-14",
+  "name": "King of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 14,
+  "upright": {
+   "short": "Leadership, vision, honour",
+   "around": [
+    "Leadership",
+    "Vision",
+    "The big picture",
+    "Enterprise",
+    "Honour",
+    "Overcoming challenges",
+    "Honesty",
+    "Natural authority"
+   ],
+   "core": "You can see the whole picture and lead others toward it.",
+   "love": "Be generous and honest.",
+   "work": "Set the vision and let others help build it.",
+   "self": "Act like the leader you already are.",
+   "advice": "Think big and lead by example."
+  },
+  "reversed": {
+   "short": "Impulsiveness, harshness, high expectations",
+   "around": [
+    "Impulsiveness",
+    "Being overbearing",
+    "Harshness",
+    "Haste",
+    "Ruthlessness",
+    "Expecting too much",
+    "Severity",
+    "Impossible goals"
+   ],
+   "core": "Strong leadership has turned into pressure.",
+   "love": "Don't run the relationship like a project.",
+   "work": "Check that your targets can be reached.",
+   "self": "Ease the demands you put on yourself.",
+   "advice": "Listen before you give orders."
+  },
+  "traditional": "Waite, 1910. Upright: a friendly, honest and conscientious man, and perhaps an unexpected inheritance. Reversed: good but severe, austere yet tolerant.",
+  "modern": "Modern readers focus on leadership, vision and honour. Reversed, they focus on impulsiveness, harshness and high expectations.",
+  "symbols": "A king on a throne decorated with lions and salamanders, holding a flowering wand, with a small salamander beside him.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/king-of-wands"
+   },
+   {
+    "label": "Biddy Tarot, King of Wands",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-wands/king-of-wands/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "cups-01",
+  "name": "Ace of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 1,
+  "upright": {
+   "short": "New love, compassion, creativity",
+   "around": [
+    "New love",
+    "New feelings",
+    "Compassion",
+    "Creativity",
+    "Intuition",
+    "Joy",
+    "Abundance",
+    "An open heart"
+   ],
+   "core": "Your heart opens and new feeling flows in.",
+   "love": "A new relationship, or new tenderness in an old one.",
+   "work": "Creative work comes easily.",
+   "self": "Let yourself feel it.",
+   "advice": "Accept the kindness you are offered."
+  },
+  "reversed": {
+   "short": "Emotional loss, emptiness, repressed feelings",
+   "around": [
+    "Emptiness",
+    "Repressed feelings",
+    "Emotional loss",
+    "Blocked creativity",
+    "Self-love",
+    "Instability",
+    "Upheaval",
+    "Change"
+   ],
+   "core": "Feelings are blocked or drained, and you need care first.",
+   "love": "You may be holding love back.",
+   "work": "A creative block may have an emotional cause.",
+   "self": "Fill your own cup before you pour for others.",
+   "advice": "Let the feeling out somewhere safe."
+  },
+  "traditional": "Waite, 1910. Upright: the house of the true heart, joy, contentment and fertility. Reversed: the house of the false heart, instability and change.",
+  "modern": "Modern readers focus on new love, compassion and creativity. Reversed, they focus on emotional loss, emptiness and repressed feelings.",
+  "symbols": "A hand from a cloud holding a cup that overflows in streams, a white dove, and water lilies below.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/ace-of-cups"
+   },
+   {
+    "label": "Biddy Tarot, Ace of Cups",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-cups/ace-of-cups/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "cups-02",
+  "name": "Two of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 2,
+  "upright": {
+   "short": "Partnership, love, attraction",
+   "around": [
+    "Partnership",
+    "Love",
+    "Attraction",
+    "Unity",
+    "Connection",
+    "Friendship",
+    "Harmony",
+    "Sympathy"
+   ],
+   "core": "Two people meet as equals, and it feels mutual.",
+   "love": "Affection goes both ways.",
+   "work": "A good partnership is forming.",
+   "self": "Treat yourself as kindly as you treat them.",
+   "advice": "Reach out, because the feeling is shared."
+  },
+  "reversed": {
+   "short": "Imbalance, broken communication, separation",
+   "around": [
+    "Imbalance",
+    "Broken communication",
+    "Tension",
+    "A break-up",
+    "Disharmony",
+    "Distrust",
+    "Self-love",
+    "Growing apart"
+   ],
+   "core": "A connection is out of balance or has gone quiet.",
+   "love": "Say what has been left unsaid.",
+   "work": "A partnership needs an honest talk.",
+   "self": "Make sure you are not losing yourself.",
+   "advice": "Talk before you assume."
+  },
+  "traditional": "Waite, 1910. Upright: love, passion, friendship and union. The source page gives no reversed meaning.",
+  "modern": "Modern readers focus on partnership, love and attraction. Reversed, they focus on imbalance, broken communication and separation.",
+  "symbols": "A man and a woman exchanging cups, with a winged lion's head above a staff with two snakes.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/two-of-cups"
+   },
+   {
+    "label": "Biddy Tarot, Two of Cups",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-cups/two-of-cups/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "cups-03",
+  "name": "Three of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 3,
+  "upright": {
+   "short": "Friendship, celebration, community",
+   "around": [
+    "Friendship",
+    "Celebration",
+    "Community",
+    "Happiness",
+    "Working together",
+    "Creativity",
+    "Healing",
+    "A happy outcome"
+   ],
+   "core": "Good company and something to celebrate.",
+   "love": "Friends are a big part of your happiness now.",
+   "work": "Collaboration goes well.",
+   "self": "Let your friends lift you up.",
+   "advice": "Gather your people."
+  },
+  "reversed": {
+   "short": "Overindulgence, gossip, isolation",
+   "around": [
+    "Overindulgence",
+    "Gossip",
+    "Isolation",
+    "Time alone",
+    "Independence",
+    "Three's a crowd",
+    "Excess",
+    "Achievement"
+   ],
+   "core": "The party has gone too far, or you feel outside the group.",
+   "love": "A third person may be causing trouble.",
+   "work": "Stay out of office gossip.",
+   "self": "A quiet night in may be what you need.",
+   "advice": "Choose better company, or your own."
+  },
+  "traditional": "Waite, 1910. Upright: a matter ending in plenty, happiness, victory and healing. Reversed: speed, achievement and ending, but also excess.",
+  "modern": "Modern readers focus on friendship, celebration and community. Reversed, they focus on overindulgence, gossip and isolation.",
+  "symbols": "Three women in a circle raising their cups, with fruit and vines around their feet.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/three-of-cups"
+   },
+   {
+    "label": "Biddy Tarot, Three of Cups",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-cups/three-of-cups/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "cups-04",
+  "name": "Four of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 4,
+  "upright": {
+   "short": "Apathy, contemplation, reevaluation",
+   "around": [
+    "Apathy",
+    "Contemplation",
+    "Reevaluation",
+    "Meditation",
+    "Feeling disconnected",
+    "Weariness",
+    "Boredom",
+    "An offer you haven't noticed"
+   ],
+   "core": "You feel flat and may be missing something that is being offered.",
+   "love": "You may be overlooking someone's effort.",
+   "work": "An offer deserves a second look.",
+   "self": "Ask what you actually want.",
+   "advice": "Look up before you say no."
+  },
+  "reversed": {
+   "short": "New awareness, acceptance, withdrawal",
+   "around": [
+    "Sudden awareness",
+    "Acceptance",
+    "Choosing happiness",
+    "Something new",
+    "New relationships",
+    "Withdrawal",
+    "Retreat",
+    "Checking in with yourself"
+   ],
+   "core": "You are coming out of a flat spell, or taking a last quiet moment first.",
+   "love": "You are ready to notice someone again.",
+   "work": "New interest returns.",
+   "self": "Check in with how you really feel.",
+   "advice": "Say yes to something small."
+  },
+  "traditional": "Waite, 1910. Upright: weariness, disgust and imagined vexations. Reversed: novelty, new instruction and new relations.",
+  "modern": "Modern readers focus on apathy, contemplation and reevaluation. Reversed, they focus on new awareness, acceptance and withdrawal.",
+  "symbols": "A young man sitting under a tree with folded arms, three cups in front of him, and a hand from a cloud offering a fourth.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/four-of-cups"
+   },
+   {
+    "label": "Biddy Tarot, Four of Cups",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-cups/four-of-cups/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "cups-05",
+  "name": "Five of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 5,
+  "upright": {
+   "short": "Loss, regret, disappointment",
+   "around": [
+    "Loss",
+    "Regret",
+    "Disappointment",
+    "Grief",
+    "Self-pity",
+    "Pessimism",
+    "Bitterness",
+    "Something still left"
+   ],
+   "core": "You are looking at what is gone, but not everything is lost.",
+   "love": "Grief over a relationship needs time.",
+   "work": "A setback hurts, but part of it can be saved.",
+   "self": "Let yourself be sad without staying there.",
+   "advice": "When you're ready, turn and see what remains."
+  },
+  "reversed": {
+   "short": "Acceptance, moving on, forgiveness",
+   "around": [
+    "Acceptance",
+    "Moving on",
+    "Forgiving yourself",
+    "Finding peace",
+    "A personal setback",
+    "A return",
+    "News",
+    "New alliances"
+   ],
+   "core": "You are starting to make peace with a loss.",
+   "love": "You may be ready to open up again.",
+   "work": "Learn from the failure and go on.",
+   "self": "Forgive yourself for your part.",
+   "advice": "Take the first step across the bridge."
+  },
+  "traditional": "Waite, 1910. Upright: loss with something remaining, and an inheritance below expectations. Reversed: news, alliances, ancestry and return.",
+  "modern": "Modern readers focus on loss, regret and disappointment. Reversed, they focus on acceptance, moving on and forgiveness.",
+  "symbols": "A figure in a black cloak looking at three spilled cups, two still standing behind, and a bridge to a small castle.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/five-of-cups"
+   },
+   {
+    "label": "Biddy Tarot, Five of Cups",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-cups/five-of-cups/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "cups-06",
+  "name": "Six of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 6,
+  "upright": {
+   "short": "Memories, childhood, innocence",
+   "around": [
+    "Happy memories",
+    "Childhood",
+    "Innocence",
+    "Revisiting the past",
+    "Familiarity",
+    "Joy",
+    "Healing",
+    "Things gone by"
+   ],
+   "core": "The past comes back in a warm way.",
+   "love": "An old flame or old friend may return.",
+   "work": "Something you did before is useful again.",
+   "self": "Be kind to the child you were.",
+   "advice": "Let a good memory comfort you."
+  },
+  "reversed": {
+   "short": "Living in the past, moving forward, independence",
+   "around": [
+    "Living in the past",
+    "Moving forward",
+    "Leaving home",
+    "Independence",
+    "Forgiveness",
+    "Lacking playfulness",
+    "Renewal",
+    "What comes next"
+   ],
+   "core": "It is time to stop looking back and move on.",
+   "love": "Don't compare this person with an old love.",
+   "work": "The old way was comfortable, but you've outgrown it.",
+   "self": "Make peace with where you came from.",
+   "advice": "Take the lesson and leave the rest."
+  },
+  "traditional": "Waite, 1910. Upright: the past, memories, childhood and things that have vanished. Reversed: the future, renewal and what will soon come to pass.",
+  "modern": "Modern readers focus on memories, childhood and innocence. Reversed, they focus on living in the past, moving forward and independence.",
+  "symbols": "Two children in an old garden, one giving the other a cup filled with white flowers.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/six-of-cups"
+   },
+   {
+    "label": "Biddy Tarot, Six of Cups",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-cups/six-of-cups/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "cups-07",
+  "name": "Seven of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 7,
+  "upright": {
+   "short": "Choices, daydreams, illusion",
+   "around": [
+    "Many choices",
+    "Daydreams",
+    "Wishful thinking",
+    "Illusion",
+    "Opportunities",
+    "Imagination",
+    "Searching for purpose",
+    "Nothing lasting yet"
+   ],
+   "core": "There are many tempting options, and not all of them are real.",
+   "love": "You may be in love with an idea of someone.",
+   "work": "Test an idea before you commit to it.",
+   "self": "Work out which dream is truly yours.",
+   "advice": "Pick one and look at it closely."
+  },
+  "reversed": {
+   "short": "Confusion, overwhelm, finding what matters",
+   "around": [
+    "Overwhelmed by choices",
+    "Confusion",
+    "Lack of purpose",
+    "Distraction",
+    "Personal values",
+    "Alignment",
+    "Determination",
+    "A clear will"
+   ],
+   "core": "Too many options have left you stuck, but your values can guide you.",
+   "love": "Decide what you need, not just what you want.",
+   "work": "Cut the list down.",
+   "self": "Come back to what matters to you.",
+   "advice": "Let your values choose."
+  },
+  "traditional": "Waite, 1910. Upright: fairy favours, imagination and some attainment, but nothing permanent. Reversed: desire, will, determination and project.",
+  "modern": "Modern readers focus on choices, daydreams and illusion. Reversed, they focus on confusion, overwhelm and finding what matters.",
+  "symbols": "A dark figure facing seven cups in the clouds, holding a head, a veiled glowing figure, a snake, a castle, jewels, a wreath and a dragon.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/seven-of-cups"
+   },
+   {
+    "label": "Biddy Tarot, Seven of Cups",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-cups/seven-of-cups/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "cups-08",
+  "name": "Eight of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 8,
+  "upright": {
+   "short": "Walking away, disappointment, leaving behind",
+   "around": [
+    "Walking away",
+    "Disappointment",
+    "Leaving something behind",
+    "Disillusionment",
+    "Withdrawal",
+    "Escapism",
+    "Abandonment",
+    "It mattered less than you thought"
+   ],
+   "core": "Something you once thought important has turned out to matter less than you believed, so you are leaving it.",
+   "love": "You may be leaving a love that no longer fulfils you.",
+   "work": "It could be time to move on from this role.",
+   "self": "It is all right to want something more.",
+   "advice": "Go, even if you can't fully explain why."
+  },
+  "reversed": {
+   "short": "Fear of leaving, indecision, trying again",
+   "around": [
+    "Fear of loss",
+    "Fear of change",
+    "Avoidance",
+    "Indecision",
+    "Trying one more time",
+    "Drifting",
+    "Walking away at last",
+    "Great joy"
+   ],
+   "core": "You are torn between staying and leaving.",
+   "love": "Ask whether you stay from love or from fear.",
+   "work": "One more try is fine if something really changes.",
+   "self": "Stop drifting and decide.",
+   "advice": "Name what would make you stay."
+  },
+  "traditional": "Waite, 1910. Upright: the decline of a matter, or something thought important that proves slight. Reversed: great joy, happiness and feasting.",
+  "modern": "Modern readers focus on walking away, disappointment and leaving behind. Reversed, they focus on fear of leaving, indecision and trying again.",
+  "symbols": "A cloaked figure with a staff walking away from eight stacked cups into the mountains, under a moon.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/eight-of-cups"
+   },
+   {
+    "label": "Biddy Tarot, Eight of Cups",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-cups/eight-of-cups/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "cups-09",
+  "name": "Nine of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 9,
+  "upright": {
+   "short": "Contentment, satisfaction, wishes granted",
+   "around": [
+    "Contentment",
+    "Satisfaction",
+    "A wish come true",
+    "Gratitude",
+    "Luxury",
+    "Emotional stability",
+    "Success",
+    "Wellbeing"
+   ],
+   "core": "You get what you hoped for and can enjoy it.",
+   "love": "You feel happy and secure.",
+   "work": "A goal is reached.",
+   "self": "Let yourself be pleased.",
+   "advice": "Enjoy it and be thankful."
+  },
+  "reversed": {
+   "short": "Dissatisfaction, smugness, indulgence",
+   "around": [
+    "Dissatisfaction",
+    "Smugness",
+    "Materialism",
+    "Overindulgence",
+    "Lack of inner joy",
+    "Seeking inner happiness",
+    "Mistakes",
+    "Imperfections"
+   ],
+   "core": "You have what you wanted, but it doesn't feel like enough.",
+   "love": "Comfort isn't the same as closeness.",
+   "work": "Success feels empty if it isn't yours.",
+   "self": "Look for happiness that doesn't depend on things.",
+   "advice": "Ask what would really satisfy you."
+  },
+  "traditional": "Waite, 1910. Upright: concord, contentment, bodily wellbeing, victory and success. Reversed: truth, loyalty and liberty, but also mistakes and imperfections.",
+  "modern": "Modern readers focus on contentment, satisfaction and wishes granted. Reversed, they focus on dissatisfaction, smugness and indulgence.",
+  "symbols": "A well-fed man sitting with folded arms, and nine cups in a row on a curved, draped shelf behind him.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/nine-of-cups"
+   },
+   {
+    "label": "Biddy Tarot, Nine of Cups",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-cups/nine-of-cups/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "cups-10",
+  "name": "Ten of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 10,
+  "upright": {
+   "short": "Harmony, happy relationships, fulfilment",
+   "around": [
+    "Harmony",
+    "Happy relationships",
+    "Fulfilment",
+    "Divine love",
+    "Contentment",
+    "Dreams coming true",
+    "Family",
+    "A peaceful heart"
+   ],
+   "core": "Love and belonging, shared with the people closest to you.",
+   "love": "A deeply happy and settled bond.",
+   "work": "Work supports the life you want.",
+   "self": "Notice how much love you already have.",
+   "advice": "Spend time with the people you love."
+  },
+  "reversed": {
+   "short": "Disharmony, disconnection, broken dreams",
+   "around": [
+    "Disconnection",
+    "Disharmony",
+    "Broken dreams",
+    "Family trouble",
+    "Clashing values",
+    "Struggling relationships",
+    "Anger",
+    "False calm"
+   ],
+   "core": "The picture of a happy home doesn't match how things feel.",
+   "love": "Talk about what each of you wants.",
+   "work": "Work may be hurting your home life.",
+   "self": "Let go of the perfect version.",
+   "advice": "Repair one relationship, one step at a time."
+  },
+  "traditional": "Waite, 1910. Upright: contentment, rest of the whole heart, and perfect love and friendship. Reversed: rest of the false heart, indignation and violence.",
+  "modern": "Modern readers focus on harmony, happy relationships and fulfilment. Reversed, they focus on disharmony, disconnection and broken dreams.",
+  "symbols": "A couple with their arms raised to a rainbow of ten cups, two children dancing, and a small house by a river.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/ten-of-cups"
+   },
+   {
+    "label": "Biddy Tarot, Ten of Cups",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-cups/ten-of-cups/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "cups-11",
+  "name": "Page of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 11,
+  "upright": {
+   "short": "Happy surprise, curiosity, sensitivity",
+   "around": [
+    "A happy surprise",
+    "Curiosity",
+    "Creative chances",
+    "Sensitivity",
+    "An intuitive message",
+    "A dreamer",
+    "Possibility",
+    "Reflection"
+   ],
+   "core": "A sweet or odd surprise asks you to stay curious.",
+   "love": "A tender message or a shy crush.",
+   "work": "Play with a creative idea.",
+   "self": "Trust your gentle side.",
+   "advice": "Be open to the unexpected."
+  },
+  "reversed": {
+   "short": "Emotional immaturity, creative block, insecurity",
+   "around": [
+    "Emotional immaturity",
+    "Creative block",
+    "Insecurity",
+    "Disappointment",
+    "Doubting your intuition",
+    "New ideas kept private",
+    "Moodiness",
+    "Deception"
+   ],
+   "core": "Feelings are being handled badly, or doubt is blocking you.",
+   "love": "Someone may be sulking instead of talking.",
+   "work": "Protect a new idea until it's stronger.",
+   "self": "Don't dismiss your intuition.",
+   "advice": "Say how you feel in plain words."
+  },
+  "traditional": "Waite, 1910. Upright: a studious youth, news, a message, reflection and meditation. Reversed: taste, inclination, seduction, deception and artifice.",
+  "modern": "Modern readers focus on happy surprise, curiosity and sensitivity. Reversed, they focus on emotional immaturity, creative block and insecurity.",
+  "symbols": "A young person in a flowered tunic by the sea, looking at a fish rising out of a cup.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/page-of-cups"
+   },
+   {
+    "label": "Biddy Tarot, Page of Cups",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-cups/page-of-cups/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "cups-12",
+  "name": "Knight of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 12,
+  "upright": {
+   "short": "Romance, charm, imagination",
+   "around": [
+    "Romance",
+    "Charm",
+    "Imagination",
+    "Following your heart",
+    "Idealism",
+    "Beauty",
+    "An invitation",
+    "A proposal"
+   ],
+   "core": "A romantic, idealistic mood, or an invitation from the heart.",
+   "love": "A charming offer, or a chance to make one.",
+   "work": "Follow the work you love.",
+   "self": "Let your heart have a say.",
+   "advice": "Make the kind gesture."
+  },
+  "reversed": {
+   "short": "Moodiness, unrealistic hopes, jealousy",
+   "around": [
+    "Moodiness",
+    "Unrealistic hopes",
+    "Jealousy",
+    "Overactive imagination",
+    "Disappointment",
+    "Trickery",
+    "Deception",
+    "Fraud"
+   ],
+   "core": "The dream is lovely but may not be real.",
+   "love": "Look at what they do, not what they say.",
+   "work": "Check an offer that sounds too good.",
+   "self": "Don't let a mood decide for you.",
+   "advice": "Bring the dream down to earth."
+  },
+  "traditional": "Waite, 1910. Upright: arrival, approach, advances, proposition and invitation. Reversed: trickery, artifice, swindling and fraud.",
+  "modern": "Modern readers focus on romance, charm and imagination. Reversed, they focus on moodiness, unrealistic hopes and jealousy.",
+  "symbols": "A knight in a winged helmet riding slowly on a white horse, holding out a cup, with a river ahead.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/knight-of-cups"
+   },
+   {
+    "label": "Biddy Tarot, Knight of Cups",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-cups/knight-of-cups/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "cups-13",
+  "name": "Queen of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 13,
+  "upright": {
+   "short": "Compassion, care, calm",
+   "around": [
+    "Compassion",
+    "Care",
+    "Calm",
+    "Intuition",
+    "Comfort",
+    "Emotional stability",
+    "Devotion",
+    "Good vision"
+   ],
+   "core": "You can feel deeply and stay steady, and others lean on that.",
+   "love": "Tenderness and good listening.",
+   "work": "Lead with empathy.",
+   "self": "Trust what you sense.",
+   "advice": "Listen with your whole heart."
+  },
+  "reversed": {
+   "short": "Dependence, insecurity, need for self-care",
+   "around": [
+    "Dependence",
+    "Insecurity",
+    "Martyrdom",
+    "Self-care",
+    "Self-love",
+    "Giving too much",
+    "Hidden feelings",
+    "Unreliability"
+   ],
+   "core": "You are taking on everyone's feelings and losing track of your own.",
+   "love": "Caring for someone isn't the same as fixing them.",
+   "work": "Set limits on emotional labour.",
+   "self": "Look after yourself first this time.",
+   "advice": "Ask what you feel, apart from everyone else."
+  },
+  "traditional": "Waite, 1910. Upright: a good, honest and devoted woman, wisdom, success and happiness. Reversed: accounts vary, including an untrustworthy woman and dishonour.",
+  "modern": "Modern readers focus on compassion, care and calm. Reversed, they focus on dependence, insecurity and need for self-care.",
+  "symbols": "A crowned queen on a throne at the water's edge, looking into an ornate, closed cup.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/queen-of-cups"
+   },
+   {
+    "label": "Biddy Tarot, Queen of Cups",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-cups/queen-of-cups/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "cups-14",
+  "name": "King of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 14,
+  "upright": {
+   "short": "Balance, compassion, diplomacy",
+   "around": [
+    "Emotional balance",
+    "Compassion",
+    "Diplomacy",
+    "Self-control",
+    "Calm under pressure",
+    "Responsibility",
+    "Creative intelligence",
+    "Fairness"
+   ],
+   "core": "You can feel strongly without being ruled by it.",
+   "love": "Mature, steady love.",
+   "work": "Stay calm and fair when others don't.",
+   "self": "Name your feelings and keep your balance.",
+   "advice": "Answer with calm and care."
+  },
+  "reversed": {
+   "short": "Moodiness, manipulation, coldness",
+   "around": [
+    "Moodiness",
+    "Manipulation",
+    "Coldness",
+    "Bad advice",
+    "Double-dealing",
+    "Scandal",
+    "Inner feelings",
+    "Self-compassion"
+   ],
+   "core": "Feelings are being hidden, or used to control people.",
+   "love": "Watch for guilt used as a tool.",
+   "work": "Question advice that serves the giver.",
+   "self": "Be kinder to yourself about what you feel.",
+   "advice": "Say what you feel instead of steering others."
+  },
+  "traditional": "Waite, 1910. Upright: a responsible, fair man of business or law, art, science and creative intelligence. Reversed: a dishonest man, injustice, scandal and loss.",
+  "modern": "Modern readers focus on balance, compassion and diplomacy. Reversed, they focus on moodiness, manipulation and coldness.",
+  "symbols": "A king on a stone throne surrounded by the sea, a cup and a sceptre in his hands, with a ship and a leaping fish behind.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/king-of-cups"
+   },
+   {
+    "label": "Biddy Tarot, King of Cups",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-cups/king-of-cups/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "swords-01",
+  "name": "Ace of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 1,
+  "upright": {
+   "short": "Breakthrough, clarity, new ideas",
+   "around": [
+    "Breakthrough",
+    "Mental clarity",
+    "New ideas",
+    "A sharp mind",
+    "Success",
+    "Triumph",
+    "Truth",
+    "Great force"
+   ],
+   "core": "A clear thought cuts through the confusion.",
+   "love": "An honest talk clears the air.",
+   "work": "A new idea solves the problem.",
+   "self": "You finally see it plainly.",
+   "advice": "Say the clear, true thing."
+  },
+  "reversed": {
+   "short": "Confusion, clouded judgement, chaos",
+   "around": [
+    "Confusion",
+    "Clouded judgement",
+    "Chaos",
+    "Brutality",
+    "Rethinking an idea",
+    "Inner clarity",
+    "New growth",
+    "A win that costs you"
+   ],
+   "core": "Your thinking is foggy, or your words are too sharp.",
+   "love": "Being right can still hurt someone.",
+   "work": "Rethink the idea before you share it.",
+   "self": "Wait until your mind is quieter.",
+   "advice": "Don't decide while you're confused."
+  },
+  "traditional": "Waite, 1910. Upright: triumph, conquest and excess in everything. Reversed: the same with disastrous results, or by another account birth and increase.",
+  "modern": "Modern readers focus on breakthrough, clarity and new ideas. Reversed, they focus on confusion, clouded judgement and chaos.",
+  "symbols": "A hand from a cloud holding an upright sword, its tip through a crown hung with branches, over bare mountains.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/ace-of-swords"
+   },
+   {
+    "label": "Biddy Tarot, Ace of Swords",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-swords/ace-of-swords/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "swords-02",
+  "name": "Two of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 2,
+  "upright": {
+   "short": "Difficult choice, indecision, stalemate",
+   "around": [
+    "A difficult choice",
+    "Indecision",
+    "Stalemate",
+    "Avoidance",
+    "Weighing options",
+    "An impasse",
+    "Balance",
+    "Courage"
+   ],
+   "core": "You are stuck between two options and avoiding the choice.",
+   "love": "Neither of you is saying it.",
+   "work": "You need the missing facts.",
+   "self": "Not choosing is also a choice.",
+   "advice": "Take off the blindfold and look."
+  },
+  "reversed": {
+   "short": "Confusion, information overload, no right answer",
+   "around": [
+    "Confusion",
+    "Too much information",
+    "Indecision",
+    "The lesser of two evils",
+    "No right answer",
+    "Stalemate",
+    "Falsehood",
+    "Disloyalty"
+   ],
+   "core": "There is too much to weigh up, and no option looks good.",
+   "love": "Someone may not be telling you everything.",
+   "work": "Stop collecting opinions.",
+   "self": "Accept that no choice is perfect.",
+   "advice": "Pick the one you can live with."
+  },
+  "traditional": "Waite, 1910. Upright: balance, courage, friendship and concord, read with caution. Reversed: imposture, falsehood and disloyalty.",
+  "modern": "Modern readers focus on difficult choice, indecision and stalemate. Reversed, they focus on confusion, information overload and no right answer.",
+  "symbols": "A blindfolded woman in white with two crossed swords, sitting in front of a rocky sea under a crescent moon.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/two-of-swords"
+   },
+   {
+    "label": "Biddy Tarot, Two of Swords",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-swords/two-of-swords/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "swords-03",
+  "name": "Three of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 3,
+  "upright": {
+   "short": "Heartbreak, grief, sorrow",
+   "around": [
+    "Heartbreak",
+    "Grief",
+    "Sorrow",
+    "Emotional pain",
+    "Hurt",
+    "Separation",
+    "Absence",
+    "Suffering"
+   ],
+   "core": "Something hurts, and it needs to be felt.",
+   "love": "A separation or painful truth.",
+   "work": "A rejection stings.",
+   "self": "Let yourself cry.",
+   "advice": "Give the pain time and don't rush it."
+  },
+  "reversed": {
+   "short": "Recovery, forgiveness, releasing pain",
+   "around": [
+    "Recovery",
+    "Forgiveness",
+    "Releasing pain",
+    "Moving on",
+    "Optimism",
+    "Negative self-talk",
+    "Confusion",
+    "Distraction"
+   ],
+   "core": "The worst pain is starting to pass.",
+   "love": "You may be ready to forgive, even without going back.",
+   "work": "Put a mistake behind you.",
+   "self": "Watch how harshly you talk to yourself.",
+   "advice": "Let a little of it go."
+  },
+  "traditional": "Waite, 1910. Upright: removal, absence, delay, division and rupture. Reversed: mental alienation, error, loss, distraction and confusion.",
+  "modern": "Modern readers focus on heartbreak, grief and sorrow. Reversed, they focus on recovery, forgiveness and releasing pain.",
+  "symbols": "A red heart pierced by three swords, with grey clouds and rain behind.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/three-of-swords"
+   },
+   {
+    "label": "Biddy Tarot, Three of Swords",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-swords/three-of-swords/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "swords-04",
+  "name": "Four of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 4,
+  "upright": {
+   "short": "Rest, recovery, contemplation",
+   "around": [
+    "Rest",
+    "Recovery",
+    "Contemplation",
+    "Meditation",
+    "Relaxation",
+    "Solitude",
+    "Retreat",
+    "Restoring your strength"
+   ],
+   "core": "You need a proper rest before the next thing.",
+   "love": "A little quiet helps you both.",
+   "work": "Take the break you've been putting off.",
+   "self": "Be still for a while.",
+   "advice": "Rest now, on purpose."
+  },
+  "reversed": {
+   "short": "Burnout, restlessness, stagnation",
+   "around": [
+    "Burnout",
+    "Exhaustion",
+    "Restlessness",
+    "Stress",
+    "Stagnation",
+    "Deep thought",
+    "Caution",
+    "Thrift"
+   ],
+   "core": "You are worn out but can't stop, or you've been still for too long.",
+   "love": "Stress is leaking into the relationship.",
+   "work": "Something has to come off your list.",
+   "self": "Your body is asking you to stop.",
+   "advice": "Rest before you are forced to."
+  },
+  "traditional": "Waite, 1910. Upright: vigilance, retreat, solitude and a hermit's rest. Reversed: wise administration, economy and precaution.",
+  "modern": "Modern readers focus on rest, recovery and contemplation. Reversed, they focus on burnout, restlessness and stagnation.",
+  "symbols": "A stone knight lying on a tomb with his hands in prayer, three swords on the wall, one below, and a stained glass window.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/four-of-swords"
+   },
+   {
+    "label": "Biddy Tarot, Four of Swords",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-swords/four-of-swords/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "swords-05",
+  "name": "Five of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 5,
+  "upright": {
+   "short": "Conflict, defeat, winning at all costs",
+   "around": [
+    "Conflict",
+    "Winning at all costs",
+    "Defeat",
+    "Disagreement",
+    "Ambition without limits",
+    "Sneakiness",
+    "Loss",
+    "Dishonour"
+   ],
+   "core": "Someone wins, but the win costs more than it is worth.",
+   "love": "Winning the argument may lose the person.",
+   "work": "Watch for underhand play.",
+   "self": "Ask whether you need to be right.",
+   "advice": "Decide if this fight is worth it."
+  },
+  "reversed": {
+   "short": "Making amends, forgiveness, old resentment",
+   "around": [
+    "Making amends",
+    "Reconciliation",
+    "Forgiveness",
+    "Old resentment",
+    "Wanting peace",
+    "Dishonour",
+    "Past conflict",
+    "Lingering loss"
+   ],
+   "core": "A fight is over, but its bad feeling isn't.",
+   "love": "Offer an honest apology.",
+   "work": "Repair a working relationship.",
+   "self": "Put down a grudge that tires you.",
+   "advice": "Make the first move toward peace."
+  },
+  "traditional": "Waite, 1910. Upright: degradation, destruction, infamy, dishonour and loss. Reversed: the same, with burial rites.",
+  "modern": "Modern readers focus on conflict, defeat and winning at all costs. Reversed, they focus on making amends, forgiveness and old resentment.",
+  "symbols": "A man holding three swords and looking back at two defeated figures, two more swords on the ground, and a torn, cloudy sky.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/five-of-swords"
+   },
+   {
+    "label": "Biddy Tarot, Five of Swords",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-swords/five-of-swords/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "swords-06",
+  "name": "Six of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 6,
+  "upright": {
+   "short": "Transition, moving on, leaving behind",
+   "around": [
+    "Transition",
+    "Moving on",
+    "Leaving something behind",
+    "Change",
+    "A rite of passage",
+    "Releasing baggage",
+    "A journey",
+    "A way through"
+   ],
+   "core": "You are moving from a hard place to a calmer one.",
+   "love": "You leave an old hurt behind.",
+   "work": "A change of place or role helps.",
+   "self": "You don't have to be over it to move on.",
+   "advice": "Keep going toward calmer water."
+  },
+  "reversed": {
+   "short": "Resisting change, unfinished business, baggage",
+   "around": [
+    "Resisting change",
+    "Unfinished business",
+    "Emotional baggage",
+    "Unresolved issues",
+    "A personal transition",
+    "Confession",
+    "Openness",
+    "An unexpected proposal"
+   ],
+   "core": "Something from before is still weighing you down.",
+   "love": "An old issue came along with you.",
+   "work": "Close things properly before you go.",
+   "self": "Notice what you are still carrying.",
+   "advice": "Settle the unfinished part first."
+  },
+  "traditional": "Waite, 1910. Upright: a journey by water, a route, an envoy and an expedient. Reversed: declaration, confession and publicity.",
+  "modern": "Modern readers focus on transition, moving on and leaving behind. Reversed, they focus on resisting change, unfinished business and baggage.",
+  "symbols": "A ferryman moving a boat with a hooded adult, a child and six upright swords toward a far shore.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/six-of-swords"
+   },
+   {
+    "label": "Biddy Tarot, Six of Swords",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-swords/six-of-swords/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "swords-07",
+  "name": "Seven of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 7,
+  "upright": {
+   "short": "Deception, strategy, trickery",
+   "around": [
+    "Deception",
+    "Strategy",
+    "Trickery",
+    "Betrayal",
+    "Getting away with it",
+    "Confidence",
+    "A risky plan",
+    "Quarrels"
+   ],
+   "core": "Someone isn't being straight, or a clever plan is needed.",
+   "love": "Something is being hidden.",
+   "work": "Guard your ideas and think ahead.",
+   "self": "Are you avoiding an honest talk?",
+   "advice": "Be strategic without being dishonest."
+  },
+  "reversed": {
+   "short": "Coming clean, self-deceit, secrets",
+   "around": [
+    "Coming clean",
+    "Self-deceit",
+    "Keeping secrets",
+    "Imposter syndrome",
+    "Rethinking your approach",
+    "Good advice",
+    "Idle talk",
+    "Slander"
+   ],
+   "core": "A secret is close to coming out, or you're fooling yourself.",
+   "love": "Tell the truth before it is found out.",
+   "work": "You are not a fraud just because you feel like one.",
+   "self": "Be honest about what you've been avoiding.",
+   "advice": "Come clean and change your approach."
+  },
+  "traditional": "Waite, 1910. Upright: design, attempt, hope and confidence, but also a plan that may fail. Reversed: good advice, counsel, slander and babbling.",
+  "modern": "Modern readers focus on deception, strategy and trickery. Reversed, they focus on coming clean, self-deceit and secrets.",
+  "symbols": "A man tiptoeing away from a camp of tents with five swords in his arms, leaving two behind.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/seven-of-swords"
+   },
+   {
+    "label": "Biddy Tarot, Seven of Swords",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-swords/seven-of-swords/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "swords-08",
+  "name": "Eight of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 8,
+  "upright": {
+   "short": "Feeling trapped, self-imposed limits, negative thoughts",
+   "around": [
+    "Feeling trapped",
+    "Limits you set yourself",
+    "Negative thoughts",
+    "Restriction",
+    "A victim mindset",
+    "Powerlessness",
+    "Crisis",
+    "Criticism"
+   ],
+   "core": "You feel you have no way out, but there is more room than you think.",
+   "love": "You may feel stuck in the relationship.",
+   "work": "Fear is making the options look fewer.",
+   "self": "Question the thought that says you can't.",
+   "advice": "Test one of the limits."
+  },
+  "reversed": {
+   "short": "New perspective, freedom, releasing limits",
+   "around": [
+    "A new perspective",
+    "Freedom",
+    "Releasing negative thoughts",
+    "Self-acceptance",
+    "Your inner critic",
+    "Limiting beliefs",
+    "Unease",
+    "The unexpected"
+   ],
+   "core": "You are starting to see the way out.",
+   "love": "You can say what you need again.",
+   "work": "A new angle opens up options.",
+   "self": "Stop repeating the critic's lines.",
+   "advice": "Take one step out."
+  },
+  "traditional": "Waite, 1910. Upright: bad news, crisis, censure, conflict and sickness. Reversed: disquiet, difficulty, opposition, accident and treachery.",
+  "modern": "Modern readers focus on feeling trapped, self-imposed limits and negative thoughts. Reversed, they focus on new perspective, freedom and releasing limits.",
+  "symbols": "A bound and blindfolded woman standing in a ring of eight swords on wet ground, with a castle far behind.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/eight-of-swords"
+   },
+   {
+    "label": "Biddy Tarot, Eight of Swords",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-swords/eight-of-swords/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "swords-09",
+  "name": "Nine of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 9,
+  "upright": {
+   "short": "Anxiety, worry, nightmares",
+   "around": [
+    "Anxiety",
+    "Worry",
+    "Nightmares",
+    "Fear",
+    "Hopelessness",
+    "Low mood",
+    "Despair",
+    "Disappointment"
+   ],
+   "core": "Worry is loudest at night and may be bigger than the problem.",
+   "love": "Fear is telling you stories about them.",
+   "work": "Write the worry down and look at it in daylight.",
+   "self": "You don't have to carry this alone.",
+   "advice": "Tell someone what is keeping you awake."
+  },
+  "reversed": {
+   "short": "Releasing worry, reaching out, deep fears",
+   "around": [
+    "Releasing worry",
+    "Reaching out",
+    "Hope",
+    "Inner turmoil",
+    "Deep fears",
+    "Secrets",
+    "Doubt",
+    "Shame"
+   ],
+   "core": "The worst of the worry may be easing, or it's hidden deeper.",
+   "love": "Share the fear you've kept secret.",
+   "work": "Ask for support.",
+   "self": "Be gentle with an old fear.",
+   "advice": "Reach out to someone today."
+  },
+  "traditional": "Waite, 1910. Upright: death, failure, delay, deception and despair. Reversed: imprisonment, suspicion, doubt, reasonable fear and shame.",
+  "modern": "Modern readers focus on anxiety, worry and nightmares. Reversed, they focus on releasing worry, reaching out and deep fears.",
+  "symbols": "A person sitting up in bed with their face in their hands, nine swords on the dark wall, and a quilt with roses and star signs.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/nine-of-swords"
+   },
+   {
+    "label": "Biddy Tarot, Nine of Swords",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-swords/nine-of-swords/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "swords-10",
+  "name": "Ten of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 10,
+  "upright": {
+   "short": "Painful ending, loss, defeat",
+   "around": [
+    "A painful ending",
+    "Loss",
+    "Defeat",
+    "Betrayal",
+    "Collapse",
+    "Crisis",
+    "Deep wounds",
+    "Sadness"
+   ],
+   "core": "Something is over, and it hurts. This is the lowest point.",
+   "love": "A hard ending or a betrayal.",
+   "work": "A plan has failed completely.",
+   "self": "Stop fighting what has already happened.",
+   "advice": "Let it be over."
+  },
+  "reversed": {
+   "short": "Recovery, regeneration, only upwards",
+   "around": [
+    "Recovery",
+    "Regeneration",
+    "Only upwards from here",
+    "Resisting the end",
+    "An ending you can't avoid",
+    "A small gain",
+    "Passing success",
+    "It can't get worse"
+   ],
+   "core": "You are past the worst, or still refusing to let it end.",
+   "love": "Healing has started.",
+   "work": "Begin again with what you learned.",
+   "self": "Notice that you got through it.",
+   "advice": "Get up slowly."
+  },
+  "traditional": "Waite, 1910. Upright: pain, affliction, tears, sadness and desolation. Reversed: advantage, profit, success and favour, none of it permanent.",
+  "modern": "Modern readers focus on painful ending, loss and defeat. Reversed, they focus on recovery, regeneration and only upwards.",
+  "symbols": "A figure lying face down with ten swords in his back, under a black sky with yellow light at the horizon.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/ten-of-swords"
+   },
+   {
+    "label": "Biddy Tarot, Ten of Swords",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-swords/ten-of-swords/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "swords-11",
+  "name": "Page of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 11,
+  "upright": {
+   "short": "Curiosity, new ideas, mental energy",
+   "around": [
+    "Curiosity",
+    "New ideas",
+    "Mental energy",
+    "A thirst for knowledge",
+    "New ways to communicate",
+    "Restlessness",
+    "Watchfulness",
+    "Alertness"
+   ],
+   "core": "Your mind is awake and full of questions.",
+   "love": "Ask, don't assume.",
+   "work": "Learn something new and share it.",
+   "self": "Follow the question that won't leave you alone.",
+   "advice": "Speak up and stay alert."
+  },
+  "reversed": {
+   "short": "All talk, haste, deception",
+   "around": [
+    "All talk, no action",
+    "Haste",
+    "Deception",
+    "Manipulation",
+    "Careless action",
+    "Being unprepared",
+    "Spying",
+    "Expressing yourself"
+   ],
+   "core": "There is a lot of talk, and not much behind it.",
+   "love": "Gossip can do harm.",
+   "work": "Check the facts before you send it.",
+   "self": "Find an honest way to say what you think.",
+   "advice": "Do it, or stop talking about it."
+  },
+  "traditional": "Waite, 1910. Upright: authority, overseeing, vigilance, spying and examination. Reversed: the worse side of these, and what is unprepared for.",
+  "modern": "Modern readers focus on curiosity, new ideas and mental energy. Reversed, they focus on all talk, haste and deception.",
+  "symbols": "A young person on uneven ground holding a sword with both hands, looking back over a shoulder, with wind-blown clouds and birds.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/page-of-swords"
+   },
+   {
+    "label": "Biddy Tarot, Page of Swords",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-swords/page-of-swords/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "swords-12",
+  "name": "Knight of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 12,
+  "upright": {
+   "short": "Ambition, fast thinking, action",
+   "around": [
+    "Ambition",
+    "Fast thinking",
+    "Action",
+    "Drive",
+    "Defending your beliefs",
+    "Bravery",
+    "Skill",
+    "Impulsiveness"
+   ],
+   "core": "You are charging straight at what you want.",
+   "love": "Slow down enough to hear them.",
+   "work": "Quick, decisive action works now.",
+   "self": "Your drive is strong, so choose where it goes.",
+   "advice": "Move fast, but know why."
+  },
+  "reversed": {
+   "short": "Impulsiveness, no direction, burnout",
+   "around": [
+    "Impulsiveness",
+    "No direction",
+    "Burnout",
+    "Restlessness",
+    "Lack of focus",
+    "Ignoring consequences",
+    "Unpredictability",
+    "Extravagance"
+   ],
+   "core": "You're rushing without a plan and wearing yourself out.",
+   "love": "Words said in haste can't be taken back.",
+   "work": "Stop and check the consequences.",
+   "self": "You need rest more than speed.",
+   "advice": "Slow down and pick a direction."
+  },
+  "traditional": "Waite, 1910. Upright: skill, bravery, defence, wrath, war and destruction. Reversed: imprudence, incapacity and extravagance.",
+  "modern": "Modern readers focus on ambition, fast thinking and action. Reversed, they focus on impulsiveness, no direction and burnout.",
+  "symbols": "A knight in armour charging on a white horse with his sword raised, bent trees and torn clouds behind.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/knight-of-swords"
+   },
+   {
+    "label": "Biddy Tarot, Knight of Swords",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-swords/knight-of-swords/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "swords-13",
+  "name": "Queen of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 13,
+  "upright": {
+   "short": "Clear thinking, independence, honesty",
+   "around": [
+    "Clear thinking",
+    "Independence",
+    "Honest words",
+    "Clear boundaries",
+    "Fair judgement",
+    "Perceptiveness",
+    "Complexity",
+    "Sorrow you've learned from"
+   ],
+   "core": "You see things as they are and say so.",
+   "love": "Be honest and keep your boundaries.",
+   "work": "Judge it on the facts.",
+   "self": "Trust the wisdom you earned the hard way.",
+   "advice": "Speak plainly and fairly."
+  },
+  "reversed": {
+   "short": "Coldness, bitterness, clouded emotion",
+   "around": [
+    "Coldness",
+    "Bitterness",
+    "Cruelty",
+    "Too emotional",
+    "Easily influenced",
+    "Malice",
+    "Deceit",
+    "A closed mind"
+   ],
+   "core": "Old hurt has turned cold, or feelings are clouding your view.",
+   "love": "Don't punish this person for the last one.",
+   "work": "Criticise the work, not the person.",
+   "self": "Soften without giving up your boundaries.",
+   "advice": "Check the feeling behind the sharp words."
+  },
+  "traditional": "Waite, 1910. Upright: widowhood, sadness, absence and separation. Reversed: malice, bigotry, artifice, prudery and deceit.",
+  "modern": "Modern readers focus on clear thinking, independence and honesty. Reversed, they focus on coldness, bitterness and clouded emotion.",
+  "symbols": "A crowned queen seen from the side, holding a sword upright and reaching out her other hand, with clouds and one bird above.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/queen-of-swords"
+   },
+   {
+    "label": "Biddy Tarot, Queen of Swords",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-swords/queen-of-swords/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "swords-14",
+  "name": "King of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 14,
+  "upright": {
+   "short": "Truth, authority, clear judgement",
+   "around": [
+    "Truth",
+    "Authority",
+    "Clear judgement",
+    "Intellect",
+    "Discipline",
+    "Head over heart",
+    "Law",
+    "Mental clarity"
+   ],
+   "core": "Use your head, stick to the truth, and decide.",
+   "love": "Be fair, but don't forget to be warm.",
+   "work": "An expert or a clear rule settles it.",
+   "self": "Step back from the feeling and think.",
+   "advice": "Decide on the facts."
+  },
+  "reversed": {
+   "short": "Manipulation, cruelty, misuse of power",
+   "around": [
+    "Manipulation",
+    "Cruelty",
+    "Misuse of power",
+    "Weakness",
+    "Bad intentions",
+    "Quiet power",
+    "Inner truth",
+    "Deceit"
+   ],
+   "core": "Someone clever is using it badly, or you doubt your own judgement.",
+   "love": "Logic is being used to win, not to understand.",
+   "work": "Question an unfair authority.",
+   "self": "Stay with what you know is true.",
+   "advice": "Use your power fairly."
+  },
+  "traditional": "Waite, 1910. Upright: judgement, power, command, authority and law. Reversed: cruelty, perversity and evil intention.",
+  "modern": "Modern readers focus on truth, authority and clear judgement. Reversed, they focus on manipulation, cruelty and misuse of power.",
+  "symbols": "A stern king facing forward on a throne with butterflies carved on it, holding a sword, with trees and clouds behind.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/king-of-swords"
+   },
+   {
+    "label": "Biddy Tarot, King of Swords",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-swords/king-of-swords/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "pentacles-01",
+  "name": "Ace of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 1,
+  "upright": {
+   "short": "New opportunity, prosperity, abundance",
+   "around": [
+    "A new opportunity",
+    "Prosperity",
+    "Abundance",
+    "A new venture",
+    "A career opening",
+    "Making it real",
+    "Contentment",
+    "Happiness"
+   ],
+   "core": "A real, practical chance is being handed to you.",
+   "love": "Something stable could grow here.",
+   "work": "A job, an offer or money may be coming.",
+   "self": "Build on what is solid.",
+   "advice": "Take the offer and look after it."
+  },
+  "reversed": {
+   "short": "Missed chance, poor planning, bad investment",
+   "around": [
+    "A missed chance",
+    "Poor planning",
+    "Lack of foresight",
+    "A bad investment",
+    "Lost opportunity",
+    "Money's darker side",
+    "Misjudgement",
+    "Riches, for good or ill"
+   ],
+   "core": "A chance slips by, or it isn't as good as it looks.",
+   "love": "Don't ignore a practical problem.",
+   "work": "Read the numbers before you sign.",
+   "self": "One missed chance isn't the last one.",
+   "advice": "Plan better before you invest."
+  },
+  "traditional": "Waite, 1910. Upright: perfect contentment, happiness, quick intelligence and gold. Reversed: the evil side of wealth, but also great riches.",
+  "modern": "Modern readers focus on new opportunity, prosperity and abundance. Reversed, they focus on missed chance, poor planning and bad investment.",
+  "symbols": "A hand from a cloud holding a large pentacle over a garden, with lilies and an archway of roses.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/ace-of-pentacles"
+   },
+   {
+    "label": "Biddy Tarot, Ace of Pentacles",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-pentacles/ace-of-pentacles/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "pentacles-02",
+  "name": "Two of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 2,
+  "upright": {
+   "short": "Balance, priorities, adapting",
+   "around": [
+    "Balancing",
+    "Priorities",
+    "Adapting to change",
+    "Managing time",
+    "Several demands at once",
+    "Flexibility",
+    "Cheerfulness",
+    "Messages"
+   ],
+   "core": "You are juggling a lot and managing so far.",
+   "love": "Make time for each other on purpose.",
+   "work": "Put your tasks in order.",
+   "self": "Stay light and flexible.",
+   "advice": "Decide what comes first."
+  },
+  "reversed": {
+   "short": "Overcommitted, disorganised, off balance",
+   "around": [
+    "Overcommitted",
+    "Disorganised",
+    "Off balance",
+    "Overwhelmed",
+    "Changing priorities",
+    "Forced cheerfulness",
+    "Letters",
+    "Too much at once"
+   ],
+   "core": "You have taken on too much, and something is going to fall.",
+   "love": "Your partner may be getting what's left of you.",
+   "work": "Drop or move a deadline.",
+   "self": "You don't have to look fine all the time.",
+   "advice": "Put one thing down."
+  },
+  "traditional": "Waite, 1910. Upright: gaiety and recreation, but also news, obstacles and trouble. Reversed: forced gaiety, letters and letters of exchange.",
+  "modern": "Modern readers focus on balance, priorities and adapting. Reversed, they focus on overcommitted, disorganised and off balance.",
+  "symbols": "A young man in a tall hat dancing with two pentacles joined by a looped cord, with ships on high waves behind.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/two-of-pentacles"
+   },
+   {
+    "label": "Biddy Tarot, Two of Pentacles",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-pentacles/two-of-pentacles/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "pentacles-03",
+  "name": "Three of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 3,
+  "upright": {
+   "short": "Teamwork, learning, skilled work",
+   "around": [
+    "Teamwork",
+    "Collaboration",
+    "Learning",
+    "Skilled work",
+    "Building something",
+    "Craft",
+    "Putting plans to work",
+    "Recognition"
+   ],
+   "core": "Good work is built together, with each person's skill.",
+   "love": "Treat the relationship as something you build together.",
+   "work": "Share the plan and use everyone's strengths.",
+   "self": "You are getting better by doing.",
+   "advice": "Ask for input."
+  },
+  "reversed": {
+   "short": "Working alone, group conflict, disorganised",
+   "around": [
+    "Lack of teamwork",
+    "Group conflict",
+    "Working alone",
+    "Disharmony",
+    "Disorganised",
+    "Mismatched goals",
+    "Mediocrity",
+    "Pettiness"
+   ],
+   "core": "The group isn't pulling together.",
+   "love": "You want different things from this.",
+   "work": "Agree on roles before you go on.",
+   "self": "It may be easier alone for now.",
+   "advice": "Get everyone clear on the goal."
+  },
+  "traditional": "Waite, 1910. Upright: trade, skilled labour, nobility, renown and glory. Reversed: mediocrity, pettiness and weakness.",
+  "modern": "Modern readers focus on teamwork, learning and skilled work. Reversed, they focus on working alone, group conflict and disorganised.",
+  "symbols": "A stone carver on a bench in a church, talking with two people who hold the plans, and three pentacles in the arch.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/three-of-pentacles"
+   },
+   {
+    "label": "Biddy Tarot, Three of Pentacles",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-pentacles/three-of-pentacles/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "pentacles-04",
+  "name": "Four of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 4,
+  "upright": {
+   "short": "Security, saving, holding tight",
+   "around": [
+    "Security",
+    "Saving money",
+    "Control",
+    "Being careful",
+    "Frugality",
+    "Scarcity thinking",
+    "Holding on",
+    "Inheritance"
+   ],
+   "core": "You are protecting what you have, maybe a bit too tightly.",
+   "love": "Guarding your heart keeps love out too.",
+   "work": "Save, but don't freeze.",
+   "self": "Ask how much is enough.",
+   "advice": "Keep it safe without gripping it."
+  },
+  "reversed": {
+   "short": "Greed, overspending, letting go",
+   "around": [
+    "Greed",
+    "Overspending",
+    "Stinginess",
+    "Possessiveness",
+    "Protecting yourself",
+    "Delay",
+    "Opposition",
+    "Suspense"
+   ],
+   "core": "Money or control is out of balance, too tight or too loose.",
+   "love": "Possessiveness pushes people away.",
+   "work": "Look honestly at your spending.",
+   "self": "Notice what you're afraid to lose.",
+   "advice": "Loosen your grip on one thing."
+  },
+  "traditional": "Waite, 1910. Upright: the surety of possessions, holding on to what one has, gifts and inheritance. Reversed: suspense, delay and opposition.",
+  "modern": "Modern readers focus on security, saving and holding tight. Reversed, they focus on greed, overspending and letting go.",
+  "symbols": "A crowned man hugging one pentacle, another on his crown and one under each foot, with a city behind.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/four-of-pentacles"
+   },
+   {
+    "label": "Biddy Tarot, Four of Pentacles",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-pentacles/four-of-pentacles/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "pentacles-05",
+  "name": "Five of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 5,
+  "upright": {
+   "short": "Hardship, insecurity, isolation",
+   "around": [
+    "Hardship",
+    "Money worries",
+    "Insecurity",
+    "Isolation",
+    "Poverty",
+    "Need",
+    "Worry",
+    "Feeling shut out"
+   ],
+   "core": "Times are hard and you may feel left out in the cold.",
+   "love": "You can get through this together.",
+   "work": "Money or work is under strain.",
+   "self": "Being in need isn't a failure.",
+   "advice": "Look for the help that is close by."
+  },
+  "reversed": {
+   "short": "Recovery, improvement, accepting help",
+   "around": [
+    "Recovery",
+    "Improvement",
+    "Accepting help",
+    "Charity",
+    "Money coming back",
+    "Spiritual poverty",
+    "Disorder",
+    "Discord"
+   ],
+   "core": "The hardest stretch is easing.",
+   "love": "You let each other in again.",
+   "work": "Your finances slowly recover.",
+   "self": "Look after your spirit as well as your bills.",
+   "advice": "Accept the help you're offered."
+  },
+  "traditional": "Waite, 1910. Upright: material trouble or destitution, though some see love and lovers. Reversed: disorder, chaos, ruin and discord.",
+  "modern": "Modern readers focus on hardship, insecurity and isolation. Reversed, they focus on recovery, improvement and accepting help.",
+  "symbols": "Two poor people walking through snow, one on crutches, past a lit church window.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/five-of-pentacles"
+   },
+   {
+    "label": "Biddy Tarot, Five of Pentacles",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-pentacles/five-of-pentacles/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "pentacles-06",
+  "name": "Six of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 6,
+  "upright": {
+   "short": "Generosity, giving, sharing",
+   "around": [
+    "Generosity",
+    "Giving",
+    "Receiving",
+    "Sharing",
+    "Charity",
+    "Gifts",
+    "Fair exchange",
+    "Prosperity now"
+   ],
+   "core": "Help is flowing, and you may be the giver or the receiver.",
+   "love": "Give and take are fairly even.",
+   "work": "Support, a loan or a raise could come.",
+   "self": "Let yourself receive too.",
+   "advice": "Share what you can."
+  },
+  "reversed": {
+   "short": "Strings attached, one-sided giving, debt",
+   "around": [
+    "Strings attached",
+    "One-sided giving",
+    "Unpaid debts",
+    "Stinginess",
+    "Power over others",
+    "Envy",
+    "Jealousy",
+    "Giving to yourself"
+   ],
+   "core": "A gift comes with conditions, or one person does all the giving.",
+   "love": "Notice who gives and who only takes.",
+   "work": "Read the terms of any help or loan.",
+   "self": "Save some care for yourself.",
+   "advice": "Give freely or don't give."
+  },
+  "traditional": "Waite, 1910. Upright: presents, gifts, gratification and present prosperity. Reversed: desire, cupidity, envy, jealousy and illusion.",
+  "modern": "Modern readers focus on generosity, giving and sharing. Reversed, they focus on strings attached, one-sided giving and debt.",
+  "symbols": "A well-dressed merchant holding scales and dropping coins into the hands of two kneeling people.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/six-of-pentacles"
+   },
+   {
+    "label": "Biddy Tarot, Six of Pentacles",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-pentacles/six-of-pentacles/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "pentacles-07",
+  "name": "Seven of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 7,
+  "upright": {
+   "short": "Patience, perseverance, long-term view",
+   "around": [
+    "Perseverance",
+    "The long view",
+    "Investment",
+    "Patience",
+    "Hard work",
+    "Diligence",
+    "Lasting results",
+    "Business"
+   ],
+   "core": "You've put in the work, and it needs time to grow.",
+   "love": "A slow-growing bond is worth the wait.",
+   "work": "Look at what is working before you add more.",
+   "self": "Growth you can't see is still growth.",
+   "advice": "Pause, check, then carry on."
+  },
+  "reversed": {
+   "short": "Little reward, impatience, distraction",
+   "around": [
+    "Little reward",
+    "Work without results",
+    "Distraction",
+    "No long-term plan",
+    "Limited success",
+    "Money worries",
+    "Impatience",
+    "A worrying loan"
+   ],
+   "core": "You are working hard without much to show for it.",
+   "love": "One person may be putting in more.",
+   "work": "Ask whether this is still a good investment.",
+   "self": "Tiredness may be hiding what you've done.",
+   "advice": "Put your effort somewhere better."
+  },
+  "traditional": "Waite, 1910. Upright: accounts differ, with money, business and barter, or quarrels, or innocence. Reversed: worry about money one may lend.",
+  "modern": "Modern readers focus on patience, perseverance and long-term view. Reversed, they focus on little reward, impatience and distraction.",
+  "symbols": "A young man leaning on his hoe, looking at seven pentacles growing on a leafy bush.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/seven-of-pentacles"
+   },
+   {
+    "label": "Biddy Tarot, Seven of Pentacles",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-pentacles/seven-of-pentacles/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "pentacles-08",
+  "name": "Eight of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 8,
+  "upright": {
+   "short": "Skill, craft, dedication",
+   "around": [
+    "Skill",
+    "Craft",
+    "Apprenticeship",
+    "Mastery",
+    "Dedication",
+    "High standards",
+    "Repetition",
+    "Steady work"
+   ],
+   "core": "You get good at this by doing it again and again.",
+   "love": "Small daily effort counts.",
+   "work": "Study, practise and improve.",
+   "self": "Be proud of patient progress.",
+   "advice": "Keep practising."
+  },
+  "reversed": {
+   "short": "Perfectionism, lack of motivation, wasted effort",
+   "around": [
+    "Perfectionism",
+    "No motivation",
+    "Uninspired",
+    "Misdirected effort",
+    "Lack of passion",
+    "Vanity",
+    "Wasted ambition",
+    "Working on yourself"
+   ],
+   "core": "You've lost interest, or you're polishing something that doesn't matter.",
+   "love": "Nobody needs to be perfect to be loved.",
+   "work": "Check you're working on the right thing.",
+   "self": "Turn that care toward your own growth.",
+   "advice": "Finish it well enough and move on."
+  },
+  "traditional": "Waite, 1910. Upright: work, employment, commission and craftsmanship. Reversed: voided ambition, vanity, greed and usury.",
+  "modern": "Modern readers focus on skill, craft and dedication. Reversed, they focus on perfectionism, lack of motivation and wasted effort.",
+  "symbols": "A craftsman on a bench carving a pentacle, finished ones hung on a post, and a town in the distance.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/eight-of-pentacles"
+   },
+   {
+    "label": "Biddy Tarot, Eight of Pentacles",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-pentacles/eight-of-pentacles/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "pentacles-09",
+  "name": "Nine of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 9,
+  "upright": {
+   "short": "Independence, luxury, reward",
+   "around": [
+    "Self-sufficiency",
+    "Luxury",
+    "Rewards",
+    "Financial independence",
+    "Abundance",
+    "Accomplishment",
+    "Safety",
+    "Good judgement"
+   ],
+   "core": "You can enjoy what you built for yourself.",
+   "love": "You're happy on your own, so choose love freely.",
+   "work": "Your effort has paid off.",
+   "self": "Enjoy your own company.",
+   "advice": "Treat yourself to something you've earned."
+  },
+  "reversed": {
+   "short": "Overwork, overspending, false success",
+   "around": [
+    "Overwork",
+    "Overspending",
+    "False success",
+    "Hustling",
+    "Living beyond your means",
+    "Self-worth",
+    "Deception",
+    "A cancelled project"
+   ],
+   "core": "Things look good from outside but may not be solid.",
+   "love": "Don't let money stand in for care.",
+   "work": "You may be tying your worth to your work.",
+   "self": "You are worth more than what you earn.",
+   "advice": "Check that the comfort is affordable."
+  },
+  "traditional": "Waite, 1910. Upright: prudence, safety, success, accomplishment and discernment. Reversed: roguery, deception, voided project and bad faith.",
+  "modern": "Modern readers focus on independence, luxury and reward. Reversed, they focus on overwork, overspending and false success.",
+  "symbols": "A richly dressed woman in a vineyard with a hooded falcon on her glove, pentacles among the vines, and a small snail.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/nine-of-pentacles"
+   },
+   {
+    "label": "Biddy Tarot, Nine of Pentacles",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-pentacles/nine-of-pentacles/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "pentacles-10",
+  "name": "Ten of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 10,
+  "upright": {
+   "short": "Family, legacy, security",
+   "around": [
+    "Family",
+    "Legacy",
+    "Wealth",
+    "Financial security",
+    "Long-term success",
+    "Inheritance",
+    "Home",
+    "Contribution"
+   ],
+   "core": "Lasting security, shared across a family or a community.",
+   "love": "A bond built to last.",
+   "work": "Think about what you are building for the long run.",
+   "self": "Know where you come from.",
+   "advice": "Invest in what will outlast you."
+  },
+  "reversed": {
+   "short": "Instability, loss, money's darker side",
+   "around": [
+    "Instability",
+    "Financial loss",
+    "Passing success",
+    "Money's darker side",
+    "Theft",
+    "Lack of resources",
+    "Gambling",
+    "Bad luck"
+   ],
+   "core": "Family or money matters are less secure than they look.",
+   "love": "Money may be a source of argument.",
+   "work": "Avoid a gamble with your savings.",
+   "self": "Wealth isn't the only kind of security.",
+   "advice": "Protect the foundations first."
+  },
+  "traditional": "Waite, 1910. Upright: gain, riches, family matters and the home of a family. Reversed: chance, loss, robbery and games of hazard, sometimes a gift.",
+  "modern": "Modern readers focus on family, legacy and security. Reversed, they focus on instability, loss and money's darker side.",
+  "symbols": "An old man in a patterned robe with two white dogs, a couple and a child under an arch, and ten pentacles over the scene.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/ten-of-pentacles"
+   },
+   {
+    "label": "Biddy Tarot, Ten of Pentacles",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-pentacles/ten-of-pentacles/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "pentacles-11",
+  "name": "Page of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 11,
+  "upright": {
+   "short": "Learning, ambition, new skills",
+   "around": [
+    "Learning",
+    "Ambition",
+    "New skills",
+    "Diligence",
+    "An opportunity",
+    "Study",
+    "Desire",
+    "Making a plan real"
+   ],
+   "core": "You're a keen beginner with something real to work on.",
+   "love": "Show interest through steady attention.",
+   "work": "Take the course or the first job.",
+   "self": "Enjoy being a student.",
+   "advice": "Set a goal and start studying."
+  },
+  "reversed": {
+   "short": "Lack of progress, procrastination, laziness",
+   "around": [
+    "Lack of progress",
+    "Procrastination",
+    "Laziness",
+    "Lack of commitment",
+    "Greed",
+    "Learning from failure",
+    "Waste",
+    "Bad news"
+   ],
+   "core": "Plans aren't turning into action.",
+   "love": "Interest without effort fades.",
+   "work": "Break the goal into smaller steps.",
+   "self": "Use the failure as a lesson.",
+   "advice": "Do ten minutes of it today."
+  },
+  "traditional": "Waite, 1910. Upright: application, study, scholarship and reflection, or news and its bearer. Reversed: prodigality, dissipation and unfavourable news.",
+  "modern": "Modern readers focus on learning, ambition and new skills. Reversed, they focus on lack of progress, procrastination and laziness.",
+  "symbols": "A young person in a green field with flowers, looking closely at a pentacle held up in both hands.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/page-of-pentacles"
+   },
+   {
+    "label": "Biddy Tarot, Page of Pentacles",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-pentacles/page-of-pentacles/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "pentacles-12",
+  "name": "Knight of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 12,
+  "upright": {
+   "short": "Hard work, routine, responsibility",
+   "around": [
+    "Hard work",
+    "Routine",
+    "Responsibility",
+    "Productivity",
+    "Efficiency",
+    "Reliability",
+    "Usefulness",
+    "Steady progress"
+   ],
+   "core": "Slow and steady gets this done.",
+   "love": "Dependable love, shown in actions.",
+   "work": "Stick to the method.",
+   "self": "Routine can hold you up.",
+   "advice": "Keep doing the next useful thing."
+  },
+  "reversed": {
+   "short": "Boredom, feeling stuck, laziness",
+   "around": [
+    "Boredom",
+    "Feeling stuck",
+    "Laziness",
+    "Perfectionism",
+    "Stagnation",
+    "Work without reward",
+    "Carelessness",
+    "Self-discipline"
+   ],
+   "core": "Routine has turned into a rut, or you've stopped trying.",
+   "love": "Bring something new into it.",
+   "work": "Your effort may not be rewarded here.",
+   "self": "Be disciplined, but not obsessive.",
+   "advice": "Change one part of the routine."
+  },
+  "traditional": "Waite, 1910. Upright: utility, serviceableness, responsibility and rectitude. Reversed: inertia, idleness, stagnation and carelessness.",
+  "modern": "Modern readers focus on hard work, routine and responsibility. Reversed, they focus on boredom, feeling stuck and laziness.",
+  "symbols": "A knight on a heavy, still, dark horse, holding a pentacle, with a ploughed field behind.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/knight-of-pentacles"
+   },
+   {
+    "label": "Biddy Tarot, Knight of Pentacles",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-pentacles/knight-of-pentacles/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "pentacles-13",
+  "name": "Queen of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 13,
+  "upright": {
+   "short": "Nurturing, practicality, security",
+   "around": [
+    "Nurturing",
+    "Practicality",
+    "Home comforts",
+    "Financial security",
+    "Providing",
+    "Generosity",
+    "Working and caring",
+    "Freedom through security"
+   ],
+   "core": "You look after people in practical, generous ways.",
+   "love": "Love shows in meals, time and small comforts.",
+   "work": "You can balance work and home.",
+   "self": "Make your space comfortable.",
+   "advice": "Take care of the practical things."
+  },
+  "reversed": {
+   "short": "Work and home conflict, self-neglect, jealousy",
+   "around": [
+    "Work and home conflict",
+    "Self-care",
+    "Jealousy",
+    "Smothering",
+    "Self-centredness",
+    "Your own money",
+    "Mistrust",
+    "Fear"
+   ],
+   "core": "Work, home and your own needs are pulling against each other.",
+   "love": "Caring too hard can smother.",
+   "work": "Set a limit between work and home.",
+   "self": "You need looking after as well.",
+   "advice": "Put yourself back on the list."
+  },
+  "traditional": "Waite, 1910. Upright: opulence, generosity, magnificence, security and liberty. Reversed: evil, suspicion, suspense, fear and mistrust.",
+  "modern": "Modern readers focus on nurturing, practicality and security. Reversed, they focus on work and home conflict, self-neglect and jealousy.",
+  "symbols": "A queen on a carved throne under roses, looking down at the pentacle in her lap, with a rabbit in the corner.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/queen-of-pentacles"
+   },
+   {
+    "label": "Biddy Tarot, Queen of Pentacles",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-pentacles/queen-of-pentacles/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "pentacles-14",
+  "name": "King of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 14,
+  "upright": {
+   "short": "Wealth, leadership, stability",
+   "around": [
+    "Wealth",
+    "Business success",
+    "Leadership",
+    "Security",
+    "Abundance",
+    "Discipline",
+    "Prosperity",
+    "Practical intelligence"
+   ],
+   "core": "You've built something solid and can share it.",
+   "love": "A steady, generous partner.",
+   "work": "Good business sense pays off.",
+   "self": "Enjoy what your discipline has given you.",
+   "advice": "Lead with patience and practical sense."
+  },
+  "reversed": {
+   "short": "Greed, stubbornness, obsession with status",
+   "around": [
+    "Greed",
+    "Stubbornness",
+    "Obsession with status",
+    "Poor money sense",
+    "Overindulgence",
+    "Corruption",
+    "Weakness",
+    "Money before people"
+   ],
+   "core": "Money or status has become too important, or is badly handled.",
+   "love": "Gifts don't replace time.",
+   "work": "Get advice about money.",
+   "self": "Ask who you are without the title.",
+   "advice": "Put people before profit."
+  },
+  "traditional": "Waite, 1910. Upright: valour, practical intelligence, business aptitude and success. Reversed: vice, weakness, corruption and peril.",
+  "modern": "Modern readers focus on wealth, leadership and stability. Reversed, they focus on greed, stubbornness and obsession with status.",
+  "symbols": "A king in a robe covered with grapes, on a throne carved with bulls, a pentacle on his knee and a castle behind.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/king-of-pentacles"
+   },
+   {
+    "label": "Biddy Tarot, King of Pentacles",
+    "url": "https://biddytarot.com/tarot-card-meanings/minor-arcana/suit-of-pentacles/king-of-pentacles/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
  }
 ]
