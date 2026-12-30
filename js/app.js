@@ -19,6 +19,15 @@ function face(id, { r = false, cls = '', alt, big = false, lazy = false } = {}) 
     : `<span class="${k}"${label ? ` role="img" aria-label="${esc(label)}"` : ' aria-hidden="true"'}>${esc(c.name)}</span>`;
 }
 
+const NOSAVE = 'This browser won’t let the site save. A private window can cause this.';
+
+// ---- Spreads: the built-in ones and the person's own ----
+const homeMade = (x, key) => ({ key, name: x.name, option: x.name, positions: x.positions.map((p) => [p, '']), mine: true });
+const allSpreads = () => [...Object.entries(SPREADS).map(([key, s]) => ({ key, ...s })), ...store.loadSpreads().map((s) => homeMade(s, s.id))];
+const spreadOf = (key) => allSpreads().find((s) => s.key === key) ?? { key: 'three', ...SPREADS.three };
+const layoutOf = (r) => (r.layout ? homeMade(r.layout) : SPREADS[r.spread]);
+const forReading = (s) => (s.mine ? { spread: 'mine', layout: { name: s.name, positions: s.positions.map((p) => p[0]) } } : { spread: s.key });
+
 // ---- Read: home ----
 let ask = { spread: 'three', q: '', who: '' };
 const FAN = 13;
@@ -26,7 +35,10 @@ const fan = (n, card) => Array.from({ length: n }, (_, i) => card(i, `--f:${(i /
 
 const friendField = () => `<label class="field" for="who">Who is it for?</label><input class="in round" id="who" maxlength="60" autocomplete="off" placeholder="Their name" value="${esc(ask.who)}">`;
 
+const spreadLinks = () => (spreadOf(ask.spread).mine ? '<button type="button" class="link" data-act="editspread">Edit this spread</button>' : '') + '<button type="button" class="link" data-act="newspread">Make your own spread</button>';
+
 function home() {
+  ask.spread = spreadOf(ask.spread).key;
   const known = DECK.filter((c) => side(c.id).short), pool = known.length ? known : DECK;
   const day = store.cardOfTheDay(() => pool[randomBelow(pool.length)].id);
   main.innerHTML = `<div class="home stack" style="gap:0">
@@ -34,25 +46,26 @@ function home() {
 <form class="ask" id="ask"><h1 tabindex="-1">Ask, then choose your cards</h1>
 <div><label class="field" for="q">Your question (optional)</label><input class="in round" id="q" maxlength="300" autocomplete="off" placeholder="What needs my attention?" value="${esc(ask.q)}"></div>
 <div id="friend">${ask.who ? friendField() : '<button type="button" class="link" data-act="friend">Reading for a friend?</button>'}</div>
-<div class="spreads" role="group" aria-label="Spread">${Object.entries(SPREADS).filter(([, s]) => s.positions).map(([k, s]) => `<button type="button" data-act="spread" data-v="${k}" aria-pressed="${k === ask.spread}">${s.name}</button>`).join('')}</div>
+<div class="spreads" role="group" aria-label="Spread">${allSpreads().filter((s) => s.positions).map((s) => `<button type="button" data-act="spread" data-v="${s.key}" aria-pressed="${s.key === ask.spread}">${esc(s.name)}</button>`).join('')}</div>
+<div class="pair" id="spreadlinks" style="margin-top:-12px;gap:0 24px">${spreadLinks()}</div>
 <div class="pair"><button class="btn" type="submit">Shuffle the deck</button><button class="btn quiet" type="button" data-act="own">I drew my own cards</button></div></form>
-<a class="day rule" href="#/card/${day}">${face(day, { alt: '' })}<span><span class="sub small">Card of the day</span><span class="serif">${byId.get(day).name}</span><span class="accent">${esc(side(day).short)}</span></span></a></div>`;
+<a class="day rule" href="#/card/${day}">${face(day, { alt: '' })}<span><span class="sub small">Card of the day</span><span class="serif">${byId.get(day).name}</span><span class="accent">${esc(side(day).short)}</span></span></a><a class="past" href="#/days">Add a note, or see past cards</a></div>`;
 }
 
 // ---- Read: draw ----
 let table = null;
-const deal = () => { table = { deck: shuffle(), picks: [], spread: ask.spread, q: ask.q.trim(), who: ask.who.trim(), rev: table?.rev ?? true, fresh: -1 }; };
+const deal = () => { table = { deck: shuffle(), picks: [], spread: spreadOf(ask.spread), q: ask.q.trim(), who: ask.who.trim(), rev: table?.rev ?? true, fresh: -1 }; };
 const drawn = () => table.picks.map((i) => ({ id: table.deck[i].id, r: table.rev && table.deck[i].r }));
 
 function draw() {
   if (!table) deal();
-  const P = SPREADS[table.spread].positions, n = table.picks.length, left = P.length - n, size = P.length > 5 ? 17 : FAN;
+  const P = table.spread.positions, n = table.picks.length, left = P.length - n, size = P.length > 5 ? 17 : FAN;
   const status = !left ? (P.length === 1 ? 'Your card is ready' : 'Your cards are ready')
-    : P.length === 1 ? 'Pick your card' : `${left === 1 ? 'Last one' : n ? 'Next' : 'Pick a card'}: ${lower(P[n][0])}`;
-  main.innerHTML = `<div class="draw stack"><h1 tabindex="-1">${status}</h1>
+    : P.length === 1 ? 'Pick your card' : `${left === 1 ? 'Last one' : n ? 'Next' : 'Pick a card'}: ${table.spread.mine ? P[n][0] : lower(P[n][0])}`;
+  main.innerHTML = `<div class="draw stack"><h1 tabindex="-1">${esc(status)}</h1>
 <div class="slots ${P.length > 5 ? 'many' : P.length === 1 ? 'one' : ''}">${P.map(([name], i) => {
     const c = drawn()[i];
-    return `<div>${c ? face(c.id, { r: c.r, cls: i >= table.fresh && table.fresh >= 0 ? 'new' : '' }) : `<div class="slot">${i + 1}</div>`}<span>${name}</span></div>`;
+    return `<div>${c ? face(c.id, { r: c.r, cls: i >= table.fresh && table.fresh >= 0 ? 'new' : '' }) : `<div class="slot">${i + 1}</div>`}<span>${esc(name)}</span></div>`;
   }).join('')}</div>
 <div class="fan" role="group" aria-label="Face-down deck"${!left && P.length > 5 ? ' hidden' : ''}>${fan(size, (i, s) => `<button type="button" class="back ${table.picks.includes(i) ? 'gone' : ''}" style="${s}" data-act="pick" data-v="${i}" aria-label="Face-down card ${i + 1}"${left ? '' : ' disabled'}></button>`)}</div>
 <div class="controls"><button type="button" class="switch" id="rev" data-act="rev" aria-pressed="${table.rev}"><span>Reversed cards</span><b>${table.rev ? 'On' : 'Off'}</b></button>
@@ -61,7 +74,7 @@ function draw() {
   return status;
 }
 function take(list) {
-  const need = SPREADS[table.spread].positions.length;
+  const need = table.spread.positions.length;
   table.fresh = table.picks.length;
   list.forEach((i) => { if (table.picks.length < need && !table.picks.includes(i)) table.picks.push(i); });
   const status = draw(), c = drawn().at(-1);
@@ -73,8 +86,8 @@ function take(list) {
 // ---- Read: enter your own cards ----
 const HELP = 'Add r for a reversed card. Short forms like 8c or qs work too.';
 let own = null;
-const freshOwn = () => ({ spread: ask.spread, cards: [], at: 0, suit: 'Major', txt: '', msg: HELP, q: ask.q, who: ask.who, date: store.today() });
-const ownMax = () => SPREADS[own.spread].positions?.length ?? 78;
+const freshOwn = () => ({ spread: spreadOf(ask.spread), cards: [], at: 0, suit: 'Major', txt: '', msg: HELP, q: ask.q, who: ask.who, date: store.today() });
+const ownMax = () => own.spread.positions?.length ?? 78;
 const ownFilled = () => own.cards.filter(Boolean);
 function nextOpen(from) { const n = ownMax(); for (let j = 0; j < n; j++) { const i = (from + j) % n; if (!own.cards[i]) return i; } return -1; }
 
@@ -93,18 +106,19 @@ function placeCards(list) {
 
 function enter() {
   own ??= freshOwn();
-  const free = own.spread === 'free', filled = ownFilled().length, max = ownMax();
+  const free = own.spread.key === 'free', filled = ownFilled().length, max = ownMax();
   let last = 0; own.cards.forEach((c, i) => { if (c) last = i + 1; });
   const count = free ? Math.min(78, Math.max(3, last + 1)) : max;
   const ready = free ? filled > 0 : filled === max, used = new Set(ownFilled().map((c) => c.id));
   const name = position(own.spread, own.at)[0];
-  const prompt = ready && !free ? 'All cards are in. Flip any that were reversed.' : own.cards[own.at] ? `Change the card for “${name}”` : free || max === 1 ? 'Which card did you draw?' : `Which card is in “${name}”?`;
+  const prompt = ready && !free ? 'All cards are in. Flip any that were reversed.' : own.cards[own.at] ? `Change the card for “${esc(name)}”` : free || max === 1 ? 'Which card did you draw?' : `Which card is in “${esc(name)}”?`;
   const major = own.suit === 'Major', tiles = DECK.filter((c) => c.suit === own.suit);
   main.innerHTML = `<div class="pad stack"><h1 tabindex="-1">Enter your own cards</h1><div class="enter ${count > 3 ? 'long-list' : ''}">
-<section><label class="inline"><span>Spread</span><select class="in" id="spr">${Object.entries(SPREADS).map(([k, s]) => `<option value="${k}"${k === own.spread ? ' selected' : ''}>${s.option}</option>`).join('')}</select></label>
+<section><label class="inline"><span>Spread</span><select class="in" id="spr">${allSpreads().map((s) => `<option value="${s.key}"${s.key === own.spread.key ? ' selected' : ''}>${esc(s.option)}</option>`).join('')}</select></label>
+<button type="button" class="link" style="align-self:end;margin-top:-12px" data-act="newspread" data-v="enter">Make your own spread</button>
 <div class="places">${Array.from({ length: count }, (_, i) => {
     const c = own.cards[i], p = position(own.spread, i)[0], what = c ? byId.get(c.id).name + (c.r ? ', reversed' : '') : '';
-    return `<div><button type="button" class="place" id="place-${i}" data-act="place" data-v="${i}" aria-pressed="${i === own.at}" aria-label="${esc(p)}, ${what || 'empty'}">${c ? face(c.id, { r: c.r, alt: '' }) : `<span class="slot">${i + 1}</span>`}</button><span class="small">${p}</span>${c ? `<span class="small sub">${what}</span><span class="acts"><button type="button" class="link" id="flip-${i}" data-act="flip" data-v="${i}" aria-label="Flip ${what}">Flip</button><button type="button" class="link" data-act="clear" data-v="${i}" aria-label="Clear ${what}">Clear</button></span>` : ''}</div>`;
+    return `<div><button type="button" class="place" id="place-${i}" data-act="place" data-v="${i}" aria-pressed="${i === own.at}" aria-label="${esc(p)}, ${what || 'empty'}">${c ? face(c.id, { r: c.r, alt: '' }) : `<span class="slot">${i + 1}</span>`}</button><span class="small">${esc(p)}</span>${c ? `<span class="small sub">${what}</span><span class="acts"><button type="button" class="link" id="flip-${i}" data-act="flip" data-v="${i}" aria-label="Flip ${what}">Flip</button><button type="button" class="link" data-act="clear" data-v="${i}" aria-label="Clear ${what}">Clear</button></span>` : ''}</div>`;
   }).join('')}</div></section>
 <section><p class="serif prompt">${prompt}</p>
 <form id="typeform"><label class="field" for="typ">Type your cards</label><div class="type"><input class="in round" id="typ" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="8 cups, hermit, star r" value="${esc(own.txt)}" aria-describedby="msg"><button class="btn">Add</button></div><p class="small sub" id="msg" style="margin-top:8px">${esc(own.msg)}</p></form>
@@ -116,7 +130,40 @@ function enter() {
 <div><label class="field" for="ed">Date of the reading</label><input class="in" id="ed" type="date" required value="${own.date}"></div>
 <button class="btn"${ready ? '' : ' disabled'}>Read these cards</button></form></div>`;
 }
+function changeSpread(key) {
+  const keep = ownFilled(); own.spread = spreadOf(key);
+  const max = ownMax(), over = keep.length - max;
+  own.cards = keep.slice(0, max); own.at = Math.min(own.cards.length, max - 1);
+  own.msg = over > 0 ? `This spread is smaller, so the last ${over === 1 ? 'card was' : over + ' cards were'} taken out.` : HELP;
+}
 const refresh = (focus) => { enter(); $(focus)?.focus({ preventScroll: true }); };
+
+// ---- Read: make your own spread ----
+let plan = null; // { id, name, positions, from }
+const blankPlan = (from) => ({ id: '', name: '', positions: ['', '', ''], from });
+function spread(id) {
+  const s = id && store.loadSpreads().find((x) => x.id === id);
+  if (id && !s) return missing('That spread isn’t in this browser.', '#/', 'Go home');
+  if (!plan || plan.id !== (id ?? '')) plan = s ? { ...s } : blankPlan();
+  const n = plan.positions.length;
+  main.innerHTML = `<div class="pad stack plan"><h1 tabindex="-1">${id ? 'Edit your spread' : 'Make your own spread'}</h1>
+<form class="stack" id="planform"><div><label class="field" for="pn">Name of the spread</label><input class="in" id="pn" maxlength="60" autocomplete="off" placeholder="New moon" value="${esc(plan.name)}"></div>
+<fieldset><legend class="field">What each card stands for, in order</legend><ol>${plan.positions.map((p, i) => `<li><span class="sub" aria-hidden="true">${i + 1}</span><input class="in" id="pp-${i}" data-place="${i}" maxlength="60" autocomplete="off" enterkeyhint="next" aria-label="Card ${i + 1}" placeholder="${['What to let go of', 'What to welcome', 'What helps me'][i] ?? ''}" value="${esc(p)}"><button type="button" class="link" data-act="dropplace" data-v="${i}" aria-label="Remove card ${i + 1}"${n === 1 ? ' disabled' : ''}>Remove</button></li>`).join('')}</ol>
+${n < store.MAX_POSITIONS ? '<button type="button" class="link" data-act="addplace">Add another card</button>' : `<p class="sub">A spread can have up to ${n} cards.</p>`}</fieldset>
+${id ? '<p class="sub">Readings you already did keep the spread as it was.</p>' : ''}<p id="planmsg" role="alert"></p>
+<div class="pair" style="justify-content:start"><button class="btn">Save spread</button>${id ? '<button type="button" class="btn quiet" data-act="dropspread">Delete</button>' : ''}<a class="btn quiet" href="#/${plan.from ?? ''}">Cancel</a></div></form></div>`;
+}
+const replan = (focus) => { spread(plan.id || undefined); $(focus)?.focus(); };
+function addPlace() { if (plan.positions.length < store.MAX_POSITIONS) { plan.positions.push(''); replan('pp-' + (plan.positions.length - 1)); } }
+function savePlan() {
+  const clean = store.cleanLayout(plan);
+  if (!clean) { $('planmsg').textContent = plan.name.trim() ? 'Write what at least one card stands for.' : 'Give the spread a name.'; $(plan.name.trim() ? 'pp-0' : 'pn').focus(); return; }
+  const id = plan.id || 'my-' + store.newId(), from = plan.from;
+  if (!store.putSpread({ id, ...clean })) { $('planmsg').textContent = NOSAVE; return; }
+  plan = null; ask.spread = id;
+  if (own && (from === 'enter' || own.spread.key === id)) changeSpread(id);
+  location.hash = '#/' + (from ?? '');
+}
 
 // ---- Read: the reading, new or from the journal ----
 let sel = 0, shown = null, savedNow = false;
@@ -128,7 +175,7 @@ let adding = false, addMsg = '';
 const everyCard = (r) => [...r.cards, ...r.extras];
 function place(r, i) {
   const k = i - r.cards.length;
-  return k < 0 ? position(r.spread, i) : ['Extra card' + (r.extras.length > 1 ? ' ' + (k + 1) : ''), 'What it adds to the rest'];
+  return k < 0 ? position(layoutOf(r), i) : ['Extra card' + (r.extras.length > 1 ? ' ' + (k + 1) : ''), 'What it adds to the rest'];
 }
 // Keeps a change to the reading on screen, wherever that reading is stored.
 function keep() {
@@ -143,9 +190,9 @@ function reading(id, link) {
   shown = r;
   const inJournal = !!store.findReading(r.id), n = r.cards.length, cross = r.spread === 'celtic';
   sel = Math.min(sel, everyCard(r).length - 1);
-  const pick = (c, i, cls = '', style = '') => `<button type="button" class="pick ${cls}" id="pick-${i}" data-act="sel" data-v="${i}" aria-pressed="${i === sel}"${style}>${face(c.id, { r: c.r, big: n < 4 && i < n })}<span>${place(r, i)[0]}</span></button>`;
+  const pick = (c, i, cls = '', style = '') => `<button type="button" class="pick ${cls}" id="pick-${i}" data-act="sel" data-v="${i}" aria-pressed="${i === sel}"${style}>${face(c.id, { r: c.r, big: n < 4 && i < n })}<span>${esc(place(r, i)[0])}</span></button>`;
   const under = [r.who && `For ${esc(r.who)}`, (id || r.own) && showDate(r.date)].filter(Boolean).join(', ');
-  main.innerHTML = `<div class="pad stack reading"><h1 tabindex="-1">${esc(r.question) || SPREADS[r.spread].name}</h1>${under ? `<p class="sub small" style="margin-top:-24px">${under}</p>` : ''}
+  main.innerHTML = `<div class="pad stack reading"><h1 tabindex="-1">${esc(r.question) || esc(layoutOf(r).name)}</h1>${under ? `<p class="sub small" style="margin-top:-24px">${under}</p>` : ''}
 <div class="${cross ? 'cross' : `strip ${n < 4 ? 'big' : ''} ${n === 1 ? 'one' : ''}`}" role="group" aria-label="Choose a card to read">${r.cards.map((c, i) => pick(c, i, cross && i === 1 ? 'over' : '', cross ? ` style="grid-column:${CROSS[i][0]};grid-row-start:${CROSS[i][1]}"` : '')).join('')}</div>
 ${r.extras.length ? `<div class="strip extras" role="group" aria-label="Extra cards">${r.extras.map((c, i) => pick(c, n + i)).join('')}</div>` : ''}
 ${link ? '' : `<div class="add" id="add">${addPanel()}</div>`}
@@ -174,8 +221,8 @@ function redraw(focus) { const [page, id] = location.hash.replace(/^#\/?/, '').s
 
 function meaning(r) {
   const c = everyCard(r)[sel], d = side(c.id, c.r), [name, about] = place(r, sel);
-  const extra = sel >= r.cards.length && !location.hash.startsWith('#/shared');
-  return `<p class="sub">${name}${about ? ': ' + lower(about) : ''}</p><h2>${byId.get(c.id).name}${c.r ? ', reversed' : ''}</h2>${d.short ? `<p class="accent">${esc(d.short)}</p>` : ''}${d.core ? `<p>${esc(d.core)}</p>` : '<p class="sub">The full meaning for this card is coming soon.</p>'}<a href="#/card/${c.id}${c.r ? '/reversed' : ''}">Open the card page</a>${extra ? '<button type="button" class="link" data-act="dropextra">Take this card out</button>' : ''}`;
+  const mine = store.cardNote(c.id), extra = sel >= r.cards.length && !location.hash.startsWith('#/shared');
+  return `<p class="sub">${esc(name)}${about ? ': ' + lower(about) : ''}</p><h2>${byId.get(c.id).name}${c.r ? ', reversed' : ''}</h2>${d.short ? `<p class="accent">${esc(d.short)}</p>` : ''}${d.core ? `<p>${esc(d.core)}</p>` : '<p class="sub">The full meaning for this card is coming soon.</p>'}${mine ? `<div class="mine"><h3>What it means to you</h3><p>${esc(mine)}</p></div>` : ''}<a href="#/card/${c.id}${c.r ? '/reversed' : ''}">Open the card page</a>${extra ? '<button type="button" class="link" data-act="dropextra">Take this card out</button>' : ''}`;
 }
 const readingActs = (inJournal, link) => link ? '<button type="button" class="btn" data-act="savelink">Save to my journal</button><a class="btn quiet" href="#/">Do my own reading</a>'
   : `${!inJournal ? '<button type="button" class="btn" data-act="save">Save to journal</button>' : savedNow ? '<a class="btn" id="see" href="#/journal">Saved. See your journal</a>' : ''}<button type="button" class="btn quiet" data-act="share">Share</button>${inJournal ? '<button type="button" class="btn quiet" data-act="delete">Delete</button>' : ''}`;
@@ -210,7 +257,8 @@ function card(id, r) {
 <div class="two" role="group" aria-label="Card direction"><button type="button" class="chip" id="up" data-act="side" data-v="" aria-pressed="${!r}">Upright</button><button type="button" class="chip" id="down" data-act="side" data-v="/reversed" aria-pressed="${r}">Reversed</button></div></div>
 <div class="wheel">${list('l', around.slice(0, half))}${face(id, { r, big: true })}${list('r', around.slice(half))}</div>
 ${d.advice ? `<p class="serif advice">${esc(d.advice)}</p>` : around.length ? '' : `<p class="serif advice">${esc(d.short ?? '')}</p>`}
-<div class="long">${part('What it means', p(d.core, 'lead') || '<p class="sub">The full meaning for this card is coming soon.</p>')}${notes.length ? `<div class="three">${notes.map(([t, x]) => `<div><h3>${t}</h3>${p(x)}</div>`).join('')}</div>` : ''}
+<div class="long"><section><label class="field" for="mynote" style="margin:0">What it means to you</label><textarea class="in" id="mynote" rows="3" maxlength="5000" data-card="${id}" placeholder="Write your own meaning. It shows whenever this card comes up in a reading.">${esc(store.cardNote(id))}</textarea><p class="small" id="savemsg" role="status"></p></section>
+${part('What it means', p(d.core, 'lead') || '<p class="sub">The full meaning for this card is coming soon.</p>')}${notes.length ? `<div class="three">${notes.map(([t, x]) => `<div><h3>${t}</h3>${p(x)}</div>`).join('')}</div>` : ''}
 ${part('Traditional and modern', p(all.traditional) + p(all.modern))}${part('Symbols in the picture', p(all.symbols))}
 ${part('Sources', (sources.length ? `<ul class="sub">${sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul>` : '') + (all.image ? '<p class="sub">Picture by Pamela Colman Smith, 1909, public domain.</p>' : ''))}
 <nav class="turn rule" aria-label="Nearby cards">${near(i - 1, 'Previous')}${near(i + 1, 'Next')}</nav></div></div>`;
@@ -218,22 +266,30 @@ ${part('Sources', (sources.length ? `<ul class="sub">${sources.map((s) => `<li><
 
 // ---- Journal ----
 let jq = '';
+const journalTabs = (days) => `<nav class="spreads tabs" aria-label="Journal"><a href="#/journal"${days ? '' : ' aria-current="page"'}>Readings</a><a href="#/days"${days ? ' aria-current="page"' : ''}>Cards of the day</a></nav>`;
+let dayCount = 30;
+function days() {
+  const all = store.loadDays();
+  main.innerHTML = `<div class="pad stack days">${journalTabs(true)}<h1 tabindex="-1">Cards of the day</h1><p class="small" id="savemsg" role="status"></p>
+${all.length ? all.slice(0, dayCount).map((d) => `<article class="rule" id="day-${d.date}"><a href="#/card/${d.id}" tabindex="-1" aria-hidden="true">${face(d.id, { alt: '', lazy: true })}</a><div><p class="sub small">${d.date === store.today() ? 'Today' : showDate(d.date)}</p><h2><a href="#/card/${d.id}">${byId.get(d.id).name}</a></h2><p class="accent">${esc(side(d.id).short)}</p><textarea class="in" rows="2" maxlength="2000" data-day="${d.date}" aria-label="Note for ${showDate(d.date)}" placeholder="A short note about the day">${esc(d.note)}</textarea></div></article>`).join('') : '<p>The card of the day on the home page will be kept here.</p><a class="btn" href="#/" style="align-self:start">See today’s card</a>'}
+${all.length > dayCount ? '<button type="button" class="btn quiet" style="align-self:start" data-act="moredays">Show older cards</button>' : ''}</div>`;
+}
 function journal() {
   const all = store.loadJournal(), n = all.length, seen = new Map();
   all.forEach((r) => everyCard(r).forEach((c) => seen.set(c.id, (seen.get(c.id) ?? 0) + 1)));
   const often = [...seen].filter((x) => x[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 5);
-  main.innerHTML = `<div class="pad journal"><section><div class="head"><h1 tabindex="-1">Your readings</h1>${n ? `<div class="search"><label class="field" for="js">Search questions and notes</label><input class="in round" id="js" type="search" autocomplete="off" value="${esc(jq)}"></div>` : ''}</div><div id="entries"></div></section>
+  main.innerHTML = `<div class="pad journal"><section>${journalTabs()}<div class="head"><h1 tabindex="-1">Your readings</h1>${n ? `<div class="search"><label class="field" for="js">Search questions and notes</label><input class="in round" id="js" type="search" autocomplete="off" value="${esc(jq)}"></div>` : ''}</div><div id="entries"></div></section>
 <aside>${often.length ? `<h2>Cards that keep appearing</h2>${often.map(([id, k]) => `<a class="often" href="#/card/${id}">${face(id, { alt: '' })}<span><span class="serif">${byId.get(id).name}</span><br><span class="sub">In ${k} of your ${n} readings</span></span></a>`).join('')}` : ''}
-<div class="stack ${often.length ? 'rule' : ''}" style="gap:12px"><h2>Backup</h2><p class="sub">Your journal stays in this browser. Clearing the browser’s data deletes it, so save a copy now and then, or use one to move to another device.</p>
-<div class="pair" style="justify-content:start"><button type="button" class="btn quiet" data-act="export"${n ? '' : ' disabled'}>Save a copy</button><button type="button" class="btn quiet" data-act="import">Add from a copy</button><input type="file" id="file" accept=".json,application/json" hidden></div><p class="small" id="backup"></p></div></aside></div>`;
+<div class="stack ${often.length ? 'rule' : ''}" style="gap:12px"><h2>Backup</h2><p class="sub">Your readings, notes and spreads stay in this browser. Clearing the browser’s data deletes it, so save a copy now and then, or use one to move to another device.</p>
+<div class="pair" style="justify-content:start"><button type="button" class="btn quiet" data-act="export">Save a copy</button><button type="button" class="btn quiet" data-act="import">Add from a copy</button><input type="file" id="file" accept=".json,application/json" hidden></div><p class="small" id="backup"></p></div></aside></div>`;
   listEntries(all);
 }
 function listEntries(all = store.loadJournal()) {
   const q = jq.trim().toLowerCase();
-  const hits = all.map((r, i) => [r, i]).filter(([r]) => [r.question, r.who, r.notes, r.outcome, ...everyCard(r).map((c) => byId.get(c.id).name)].join(' ').toLowerCase().includes(q))
+  const hits = all.map((r, i) => [r, i]).filter(([r]) => [r.question, layoutOf(r).name, r.who, r.notes, r.outcome, ...everyCard(r).map((c) => byId.get(c.id).name)].join(' ').toLowerCase().includes(q))
     .sort((a, b) => b[0].date.localeCompare(a[0].date) || b[1] - a[1]).map((x) => x[0]);
   $('entries').innerHTML = !all.length ? '<div class="empty rule"><p>Readings you save will appear here.</p><a class="btn" href="#/">Start a reading</a></div>'
-    : hits.length ? hits.map((r) => `<a class="entry" href="#/journal/${r.id}"><span class="faces">${r.cards.slice(0, 3).map((c) => face(c.id, { r: c.r })).join('')}</span><span class="words"><span class="sub small">${showDate(r.date)}${r.who ? `, for ${esc(r.who)}` : ''}${everyCard(r).length > 3 ? `, ${everyCard(r).length} cards` : ''}</span><span class="serif">${esc(r.question) || SPREADS[r.spread].name}</span>${r.notes ? `<span class="clip">${esc(r.notes)}</span>` : ''}${r.outcome ? `<span class="clip sub">How it turned out: ${esc(r.outcome)}</span>` : ''}</span></a>`).join('') : '<p>No reading matches. Try a shorter word.</p>';
+    : hits.length ? hits.map((r) => `<a class="entry" href="#/journal/${r.id}"><span class="faces">${r.cards.slice(0, 3).map((c) => face(c.id, { r: c.r })).join('')}</span><span class="words"><span class="sub small">${showDate(r.date)}${r.who ? `, for ${esc(r.who)}` : ''}${everyCard(r).length > 3 ? `, ${everyCard(r).length} cards` : ''}</span><span class="serif">${esc(r.question) || esc(layoutOf(r).name)}</span>${r.notes ? `<span class="clip">${esc(r.notes)}</span>` : ''}${r.outcome ? `<span class="clip sub">How it turned out: ${esc(r.outcome)}</span>` : ''}</span></a>`).join('') : '<p>No reading matches. Try a shorter word.</p>';
 }
 
 // ---- Decks ----
@@ -248,14 +304,25 @@ function missing(text, href, label) { main.innerHTML = `<div class="pad stack" s
 
 // ---- What each button does ----
 const act = {
-  spread(v) { ask.spread = v; main.querySelectorAll('[data-act=spread]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); },
+  spread(v) { ask.spread = v; main.querySelectorAll('[data-act=spread]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); $('spreadlinks').innerHTML = spreadLinks(); },
+  newspread(v) { plan = blankPlan(v); location.hash = '#/spread'; },
+  editspread() { plan = null; location.hash = '#/spread/' + ask.spread; },
+  addplace() { addPlace(); },
+  dropplace(v) { plan.positions.splice(+v, 1); replan('pp-' + Math.min(+v, plan.positions.length - 1)); },
+  dropspread(_, b) {
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Delete for good?'; say('Press again to delete this spread. Readings you did with it stay.'); return; }
+    if (!store.removeSpread(plan.id)) { $('planmsg').textContent = NOSAVE; return; }
+    if (own?.spread.key === plan.id) own = null;
+    plan = null; location.hash = '#/';
+  },
+  moredays() { const next = store.loadDays()[dayCount]; dayCount += 60; days(); main.querySelector(`#day-${next.date} textarea`).focus(); },
   friend() { $('friend').innerHTML = friendField(); $('who').focus(); },
   own() { own = freshOwn(); location.hash = '#/enter'; },
   pick(v) { take([+v]); },
   auto() { const spots = [...main.querySelectorAll('.fan button')].map((_, i) => i); for (let i = spots.length - 1; i > 0; i--) { const j = randomBelow(i + 1); [spots[i], spots[j]] = [spots[j], spots[i]]; } take(spots); },
   rev() { table.rev = !table.rev; draw(); $('rev').focus({ preventScroll: true }); },
   again() { deal(); draw(); $('again').focus({ preventScroll: true }); say('The deck is shuffled.'); },
-  read() { begin({ date: store.today(), spread: table.spread, question: table.q, who: table.who, rev: table.rev, own: false, cards: drawn() }); },
+  read() { begin({ date: store.today(), ...forReading(table.spread), question: table.q, who: table.who, rev: table.rev, own: false, cards: drawn() }); },
   place(v) { own.at = +v; refresh('place-' + v); },
   flip(v) { own.cards[v].r = !own.cards[v].r; refresh('flip-' + v); say(byId.get(own.cards[v].id).name + (own.cards[v].r ? ' reversed' : ' upright')); },
   clear(v) { own.cards[v] = null; own.at = +v; refresh('place-' + v); },
@@ -268,7 +335,7 @@ const act = {
   sel(v) { sel = +v; main.querySelectorAll('.pick').forEach((b, i) => b.setAttribute('aria-pressed', i === sel)); $('mean').innerHTML = meaning(shown); const c = everyCard(shown)[sel]; say(`${byId.get(c.id).name}${c.r ? ', reversed' : ''}. ${side(c.id, c.r).short ?? ''}`); },
   save() {
     shown.notes = $('note').value;
-    if (!store.putReading(shown)) { $('acts').insertAdjacentHTML('beforeend', '<p class="small">This browser won’t let the site save. A private window can cause this.</p>'); return; }
+    if (!store.putReading(shown)) { $('acts').insertAdjacentHTML('beforeend', `<p class="small">${NOSAVE}</p>`); return; }
     savedNow = true; $('acts').innerHTML = readingActs(true); $('after').innerHTML = outcomeField(shown); $('see').focus({ preventScroll: true });
   },
   more() { adding = true; addMsg = ''; $('add').innerHTML = addPanel(); $('extra').focus(); },
@@ -306,6 +373,7 @@ main.addEventListener('click', (e) => { const b = e.target.closest('[data-act]')
 main.addEventListener('submit', (e) => {
   e.preventDefault();
   if (e.target.id === 'ask') { deal(); location.hash = '#/draw'; }
+  if (e.target.id === 'planform') savePlan();
   if (e.target.id === 'typeform') {
     const { cards, unknown } = readLine($('typ').value);
     const notes = [...placeCards(cards), ...unknown.map((x) => `I couldn’t match “${x}”. Try “8 cups” or “hermit”.`)];
@@ -317,25 +385,33 @@ main.addEventListener('submit', (e) => {
     addMsg = [...problems, ...unknown.map((x) => `I couldn’t match “${x}”. Try “8 cups” or “hermit”.`)].join(' ');
     adding = !added || !!addMsg; redraw(adding ? 'extra' : 'pick-' + sel); say(addMsg || (added === 1 ? 'Card added.' : added + ' cards added.'));
   }
-  if (e.target.id === 'ownform') begin({ date: own.date, spread: own.spread, question: own.q.trim(), who: own.who, own: true, cards: ownFilled() });
+  if (e.target.id === 'ownform') begin({ date: own.date, ...forReading(own.spread), question: own.q.trim(), who: own.who, own: true, cards: ownFilled() });
+});
+// Enter moves to the next line of a spread, and starts a new one at the end.
+main.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.isComposing || !e.target.dataset.place) return;
+  e.preventDefault();
+  const next = $('pp-' + (+e.target.dataset.place + 1));
+  if (next) next.focus(); else if (e.target.value.trim()) addPlace();
 });
 main.addEventListener('input', (e) => {
-  const v = e.target.value;
-  ({ q: () => { ask.q = v; }, typ: () => { own.txt = v; }, eq: () => { own.q = v; }, ed: () => { if (v) own.date = v; }, who: () => { ask.who = v; }, ew: () => { own.who = v; }, note: () => { shown.notes = v; keep(); }, outcome: () => { shown.outcome = v; keep(); }, find: () => { lib.q = v; listCards(); }, js: () => { jq = v; listEntries(); } })[e.target.id]?.();
+  const v = e.target.value, { place: at, day, card: id } = e.target.dataset;
+  if (at) plan.positions[at] = v;
+  if (day || id) $('savemsg').textContent = (day ? store.putDayNote(day, v) : store.putCardNote(id, v)) ? '' : NOSAVE;
+  ({ pn: () => { plan.name = v; }, q: () => { ask.q = v; }, typ: () => { own.txt = v; }, eq: () => { own.q = v; }, ed: () => { if (v) own.date = v; }, who: () => { ask.who = v; }, ew: () => { own.who = v; }, note: () => { shown.notes = v; keep(); }, outcome: () => { shown.outcome = v; keep(); }, find: () => { lib.q = v; listCards(); }, js: () => { jq = v; listEntries(); } })[e.target.id]?.();
 });
+const addedText = (a) => [['readings', 'reading'], ['spreads', 'spread'], ['cardNotes', 'card note'], ['days', 'card of the day', 'cards of the day']]
+  .filter(([k]) => a[k]).map(([k, one, many]) => `${a[k]} ${a[k] === 1 ? one : many ?? one + 's'}`).join(', ').replace(/$/, (_, at) => (at ? ' added' : 'Nothing new to add'));
 main.addEventListener('change', async (e) => {
   if (e.target.id === 'spr') {
-    const keep = ownFilled(); own.spread = e.target.value;
-    const max = ownMax(), over = keep.length - max;
-    own.cards = keep.slice(0, max); own.at = Math.min(own.cards.length, max - 1);
-    own.msg = over > 0 ? `This spread is smaller, so the last ${over === 1 ? 'card was' : over + ' cards were'} taken out.` : HELP;
+    changeSpread(e.target.value);
     refresh('spr');
   }
   if (e.target.id === 'file' && e.target.files[0]) {
     const r = store.importJournal(await e.target.files[0].text());
     journal();
     $('backup').textContent = !r ? 'That file isn’t a Tsukiyami journal copy.' : !r.saved ? 'This browser won’t let the site save.'
-      : `${r.added} added${r.skipped ? `, ${r.skipped} already here` : ''}${r.bad ? `, ${r.bad} couldn’t be read` : ''}.`;
+      : `${addedText(r.added)}${r.skipped ? `, ${r.skipped} already here` : ''}${r.bad ? `, ${r.bad} couldn’t be read` : ''}.`;
     say($('backup').textContent);
   }
 });
@@ -362,9 +438,9 @@ function shared(code = '') {
 let first = true;
 function route() {
   const [page = '', a, b] = location.hash.replace(/^#\/?/, '').split('/');
-  const go = { '': home, draw, enter, reading: () => reading(), learn, card: () => card(a, b === 'reversed'), journal: () => (a ? reading(a) : journal()), shared: () => shared(a), decks };
+  const go = { '': home, draw, enter, reading: () => reading(), learn, card: () => card(a, b === 'reversed'), journal: () => (a ? reading(a) : journal()), shared: () => shared(a), spread: () => spread(a), days, decks };
   (Object.hasOwn(go, page) ? go[page] : () => missing('There is no page at this address.', '#/', 'Go home'))();
-  const tab = { learn: 'learn', card: 'learn', journal: 'journal', decks: 'decks' }[page] ?? 'read';
+  const tab = { learn: 'learn', card: 'learn', journal: 'journal', days: 'journal', decks: 'decks' }[page] ?? 'read';
   document.querySelectorAll('[data-nav]').forEach((x) => (x.dataset.nav === tab ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')));
   const h = main.querySelector('h1');
   document.title = page ? `${h.textContent}, Tsukiyami` : 'Tsukiyami';

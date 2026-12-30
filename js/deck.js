@@ -20,7 +20,7 @@ export const SPREADS = {
   celtic: { name: 'Celtic Cross', option: 'Celtic Cross, 10 cards', positions: [['Present', 'The heart of the matter'], ['Challenge', 'What crosses you'], ['Foundation', 'What lies underneath'], ['Recent past', 'What is fading'], ['Aim', 'What you are reaching for'], ['Near future', 'What is approaching'], ['You', 'How you see yourself here'], ['Around you', 'Other people and surroundings'], ['Hopes and fears', 'What you want or dread'], ['Outcome', 'Where this tends to lead']] },
   free: { name: 'No set spread', option: 'No set spread', positions: null },
 };
-export const position = (spread, i) => SPREADS[spread].positions?.[i] ?? ['Card ' + (i + 1), ''];
+export const position = (spread, i) => spread.positions?.[i] ?? ['Card ' + (i + 1), ''];
 
 // An unbiased random whole number from 0 to n - 1.
 export function randomBelow(n) {
