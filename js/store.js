@@ -80,6 +80,11 @@ export const loadCardNotes = () => cleanCardNotes(get('tsukiyami-card-notes', {}
 export const cardNote = (id) => loadCardNotes()[id] ?? '';
 export const putCardNote = (id, t) => set('tsukiyami-card-notes', cleanCardNotes({ ...loadCardNotes(), [id]: t }));
 
+// How well each card is known from practice: { card id: 0 to 3 }. A right answer adds one, a wrong one goes back to 0.
+const cleanPractice = (x) => Object.fromEntries(Object.entries(x && typeof x === 'object' ? x : {}).filter(([id, n]) => byId.has(id) && Number.isInteger(n) && n >= 0 && n <= 3));
+export const loadPractice = () => cleanPractice(get('tsukiyami-practice', {}));
+export const scoreCard = (id, right) => { const all = loadPractice(); return set('tsukiyami-practice', { ...all, [id]: right ? Math.min(3, (all[id] ?? 0) + 1) : 0 }); };
+
 // Cards of the day, one for each date: [{ date, id, note }]
 const cleanDay = (x) => (x && isDate(x.date) && byId.has(x.id) ? { date: x.date, id: x.id, note: text(x.note, 2000) } : null);
 export function loadDays() {
@@ -97,12 +102,12 @@ export function cardOfTheDay(pick) {
   return id;
 }
 
-export const exportJournal = () => JSON.stringify({ app: 'tsukiyami', version: 2, exported: today(), readings: loadJournal(), spreads: loadSpreads(), cardNotes: loadCardNotes(), days: loadDays() }, null, 2);
+export const exportJournal = () => JSON.stringify({ app: 'tsukiyami', version: 2, exported: today(), readings: loadJournal(), spreads: loadSpreads(), cardNotes: loadCardNotes(), days: loadDays(), practice: loadPractice() }, null, 2);
 // Adds what is in a backup. Anything already here keeps the copy in this browser.
 export function importJournal(file) {
   let data; try { data = JSON.parse(file); } catch { return null; }
   if (data?.app !== 'tsukiyami' || !Array.isArray(data.readings)) return null;
-  const added = { readings: 0, spreads: 0, cardNotes: 0, days: 0 };
+  const added = { readings: 0, spreads: 0, cardNotes: 0, days: 0, practice: 0 };
   let skipped = 0, bad = 0;
   const merge = (kind, here, items, clean, key) => {
     const have = new Set(here.map((x) => x[key]));
@@ -120,7 +125,9 @@ export function importJournal(file) {
   merge('days', days, data.days, cleanDay, 'date');
   const notes = loadCardNotes();
   Object.entries(cleanCardNotes(data.cardNotes)).forEach(([id, t]) => { if (notes[id]) skipped++; else { notes[id] = t; added.cardNotes++; } });
-  const saved = [saveJournal(readings), set('tsukiyami-spreads', spreads), saveDays(days), set('tsukiyami-card-notes', notes)].every(Boolean);
+  const known = loadPractice();
+  Object.entries(cleanPractice(data.practice)).forEach(([id, n]) => { if (!(id in known)) { known[id] = n; added.practice++; } });
+  const saved = [set('tsukiyami-practice', known), saveJournal(readings), set('tsukiyami-spreads', spreads), saveDays(days), set('tsukiyami-card-notes', notes)].every(Boolean);
   return { added, skipped, bad, saved };
 }
 

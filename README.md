@@ -28,3 +28,11 @@ The 1909 card pictures are by Pamela Colman Smith, public domain. The other two 
 - `scripts/sync_deck.py SOURCE NAME` brings in the 78 pictures of an extra deck.
 - Sola Busca (Italy, about 1491) and Jean Dodal's Marseille deck (Lyon, early 1700s) come from Wikimedia Commons, where the scans are marked public domain.
 - Cards are matched by name, so Marseille's Justice (VIII) and Strength (XI) sit with Justice and Strength here, which the 1909 deck numbers the other way round. Sola Busca has different figures, so its Major Arcana are matched by number.
+
+## Moon, app, pictures and practice
+
+- `js/moon.js` works out the moon's phase from a date, so every reading has one, including older readings. Nothing is looked up online.
+- `sw.js` lets the site open offline and `manifest.webmanifest` makes it installable. Code always comes from the network when there is one. Pictures are kept after first use, so raise the number in `PICS` when a picture file changes, and add new scripts to `FILES`.
+- After changing `favicon.svg`, run `node scripts/make_icons.cjs` to remake the app icons.
+- `js/picture.js` draws a reading as a PNG in the browser. The notes are never in it.
+- Practice results (`tsukiyami-practice`) are kept in the browser and in the backup file.

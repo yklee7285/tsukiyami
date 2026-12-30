@@ -1,7 +1,9 @@
+process.env.TZ = 'UTC';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { DECK, byId, SPREADS, LOOKS, shuffle, readCard, readLine, summarise } from '../js/deck.js';
+import { moonOn, nextMoon, moonPath } from '../js/moon.js';
 
 const mem = new Map();
 globalThis.localStorage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)) };
@@ -36,7 +38,7 @@ const reading = (x = {}) => ({ id: 'a1', date: '2026-12-30', spread: 'three', qu
 test('a journal survives a backup and a restore', () => {
   assert.ok(store.putReading(reading()));
   const copy = store.exportJournal();
-  assert.deepEqual(store.importJournal(copy), { added: { readings: 0, spreads: 0, cardNotes: 0, days: 0 }, skipped: 1, bad: 0, saved: true });
+  assert.deepEqual(store.importJournal(copy), { added: { readings: 0, spreads: 0, cardNotes: 0, days: 0, practice: 0 }, skipped: 1, bad: 0, saved: true });
   mem.clear();
   assert.equal(store.importJournal(copy).added.readings, 1);
   assert.deepEqual(store.loadJournal(), [reading()]);
@@ -90,11 +92,12 @@ test('past cards of the day are kept, starting with the one from an earlier vers
 test('a backup holds spreads, card notes and days, and never replaces what is here', () => {
   mem.clear();
   store.putSpread(moon); store.putCardNote('cups-08', 'walk away'); store.putCardNote('nope', 'x'); store.cardOfTheDay(() => 'major-17'); store.putDayNote(store.today(), 'good');
+  store.scoreCard('wands-02', true);
   const copy = store.exportJournal();
   assert.ok(!store.toLink(reading()).includes(Buffer.from('walk').toString('base64url')));
   mem.clear();
   store.cardOfTheDay(() => 'major-17');
-  assert.deepEqual(store.importJournal(copy), { added: { readings: 0, spreads: 1, cardNotes: 1, days: 0 }, skipped: 1, bad: 0, saved: true });
+  assert.deepEqual(store.importJournal(copy), { added: { readings: 0, spreads: 1, cardNotes: 1, days: 0, practice: 1 }, skipped: 1, bad: 0, saved: true });
   assert.equal(store.loadDays()[0].note, 'good');
   store.putCardNote('cups-08', 'mine'); store.importJournal(copy);
   assert.deepEqual(store.loadCardNotes(), { 'cups-08': 'mine' });
@@ -127,4 +130,34 @@ test('the chosen deck is remembered, and anything unknown falls back to the 1909
   assert.ok(store.saveLook('marseille'));
   assert.equal(store.loadLook(), 'marseille');
   for (const bad of ['"nope"', '"toString"', '7', '{']) { mem.set('tsukiyami-look', bad); assert.equal(store.loadLook(), 'classic'); }
+});
+
+test('the moon matches known new and full moons', () => {
+  // Eclipse days are exact new or full moons; the others are published dates in UTC.
+  for (const [date, name] of Object.entries({ '2024-04-08': 'New moon', '2025-03-14': 'Full moon', '2026-01-03': 'Full moon', '2026-01-18': 'New moon', '2026-08-12': 'New moon', '2026-08-28': 'Full moon', '2026-12-09': 'New moon', '2026-12-24': 'Full moon' })) assert.equal(moonOn(date).name, name, date);
+  assert.equal(moonOn('2026-08-10').name, 'Waning crescent');
+  assert.equal(moonOn('2026-08-15').name, 'Waxing crescent');
+  assert.ok(moonOn('2026-08-28').lit > 98 && moonOn('2026-08-12').lit < 2);
+  assert.deepEqual(nextMoon('2026-08-12'), { date: '2026-08-28', name: 'Full moon' });
+  for (const a of [0, 45, 90, 135, 180, 225, 270, 315, 359]) assert.doesNotMatch(moonPath(a), /NaN|e-/);
+});
+test('each month has one of every main phase, in order', () => {
+  const names = [];
+  for (let d = new Date(Date.UTC(2026, 0, 1)); d.getUTCFullYear() < 2027; d.setUTCDate(d.getUTCDate() + 1)) { const m = moonOn(d.toISOString().slice(0, 10)); if (m.exact) names.push(m.name); }
+  const order = ['New moon', 'First quarter', 'Full moon', 'Last quarter'];
+  names.forEach((n, i) => { if (i) assert.equal(n, order[(order.indexOf(names[i - 1]) + 1) % 4]); });
+  assert.ok(names.length >= 49 && names.length <= 50, String(names.length));
+});
+test('practice remembers what is known', () => {
+  mem.clear();
+  for (const right of [true, true, true, true]) store.scoreCard('cups-01', right);
+  store.scoreCard('cups-02', true); store.scoreCard('cups-02', false);
+  assert.deepEqual(store.loadPractice(), { 'cups-01': 3, 'cups-02': 0 });
+  mem.set('tsukiyami-practice', '{"cups-01":9,"nope":1,"cups-03":"2"}');
+  assert.deepEqual(store.loadPractice(), {});
+});
+test('every file kept for offline use exists, and every script is in the list', () => {
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8'), files = sw.match(/const FILES = \[([\s\S]*?)\];/)[1].match(/'[^']+'/g).map((f) => f.slice(1, -1));
+  for (const f of files) assert.ok(existsSync(new URL('../' + f, import.meta.url)), f);
+  for (const f of readdirSync(new URL('../js', import.meta.url))) assert.ok(files.includes('js/' + f), f);
 });
