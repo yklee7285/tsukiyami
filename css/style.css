@@ -30,7 +30,8 @@ main:focus,h1:focus{outline:none}
 .skip:focus{top:12px}
 
 .top{display:flex;flex-wrap:wrap;gap:4px 32px;align-items:center;justify-content:space-between;padding:16px clamp(20px,4vw,56px)}
-.brand{font:400 22px Marcellus,Georgia,serif;text-decoration:none;padding:8px 0}
+.brand{display:flex;align-items:center;gap:.5em;font:400 22px Marcellus,Georgia,serif;text-decoration:none;padding:8px 0}
+.brand svg{height:1.45em;flex:none;color:var(--ac)}
 .nav{display:flex;gap:4px 28px}
 .nav a{padding:10px 0;text-decoration:none}
 .nav a[aria-current]{text-decoration:underline}
