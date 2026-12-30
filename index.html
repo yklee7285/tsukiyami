@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" class="t0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tsukiyami</title>
+<meta name="description" content="Tarot readings, card meanings and a private journal.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#150b21">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>
+// Set the saved colour before the first paint, so the page doesn't flash purple.
+try { const t = localStorage.getItem('tarot-theme'); if (/^[012]$/.test(t)) document.documentElement.className = 't' + t; } catch (e) {}
+</script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#/">Tsukiyami</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#/" data-nav="read">Read</a>
+    <a href="#/learn" data-nav="learn">Learn</a>
+    <a href="#/journal" data-nav="journal">Journal</a>
+    <a href="#/decks" data-nav="decks">Decks</a>
+  </nav>
+  <div class="themes" role="group" aria-label="Theme colour">
+    <button type="button" data-theme="0" aria-label="Purple theme"><span style="background:#6b2fa8"></span></button>
+    <button type="button" data-theme="1" aria-label="Red theme"><span style="background:#b3202c"></span></button>
+    <button type="button" data-theme="2" aria-label="Pink theme"><span style="background:#e0559b"></span></button>
+  </div>
+</header>
+<main id="main" tabindex="-1"><noscript><p class="pad">Tsukiyami needs JavaScript to shuffle and read the cards.</p></noscript></main>
+<p id="live" class="sr" aria-live="polite"></p>
+</body>
+</html>

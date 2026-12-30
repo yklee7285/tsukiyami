@@ -1,0 +1,13 @@
+# Tsukiyami
+
+A tarot site: draw cards or enter your own, read what they mean, and keep a journal. Plain HTML, CSS and JavaScript with no build step, made for GitHub Pages.
+
+- `index.html`, `css/`, `js/`: the site. `js/deck.js` holds the deck, spreads and typed-card reader, `js/store.js` the journal, and `js/app.js` the screens.
+- `data/cards.json`, `cards/`: meanings and pictures. A card with no entry shows "coming soon".
+- `scripts/sync_cards.py SOURCE`: brings in new cards and makes the small pictures. Needs Pillow.
+
+Run it with `npm start`, then open http://localhost:8000. Test it with `npm test`.
+
+Journals are saved only in each visitor's browser. Nothing is sent anywhere, and none of it belongs in this repository.
+
+Card pictures are by Pamela Colman Smith, 1909, public domain. The fonts are Marcellus and Figtree, under the licences in `fonts/`.

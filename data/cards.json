@@ -1,0 +1,1339 @@
+[
+ {
+  "id": "major-00",
+  "name": "The Fool",
+  "arcana": "major",
+  "suit": null,
+  "number": 0,
+  "upright": {
+   "short": "New beginnings, innocence, spontaneity",
+   "around": [
+    "A fresh start",
+    "Innocence",
+    "Spontaneity",
+    "A free spirit",
+    "Stepping into the unknown",
+    "Openness",
+    "Playfulness",
+    "Freedom"
+   ],
+   "core": "You are at the start of something and don't need all the answers yet.",
+   "love": "Go in with an open heart and no script.",
+   "work": "Try the new thing, even as a beginner.",
+   "self": "Give yourself room to play and be curious.",
+   "advice": "Take the first step and learn as you go."
+  },
+  "reversed": {
+   "short": "Recklessness, holding back, carelessness",
+   "around": [
+    "Recklessness",
+    "Holding back",
+    "Careless choices",
+    "Risk without thought",
+    "Being taken advantage of",
+    "Not thinking of others",
+    "Neglect",
+    "Fear of starting"
+   ],
+   "core": "Either you are rushing in without looking, or fear is keeping you from starting at all.",
+   "love": "Notice whether you are being careless with someone, or they with you.",
+   "work": "Check the details before you commit.",
+   "self": "Ask whether it is fear or good sense that is talking.",
+   "advice": "Look first, then decide whether to leap."
+  },
+  "traditional": "Waite, 1910. Upright: folly, extravagance and frenzy. Reversed: negligence, absence, carelessness and apathy.",
+  "modern": "Modern readers focus on new beginnings, innocence, spontaneity. Reversed, they focus on recklessness, holding back, carelessness.",
+  "symbols": "A traveller at a cliff edge with a small bag on a stick, a white rose, a little dog, and a bright sun behind.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, The Fool",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/fool/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ]
+ },
+ {
+  "id": "major-01",
+  "name": "The Magician",
+  "arcana": "major",
+  "suit": null,
+  "number": 1,
+  "upright": {
+   "short": "Skill, willpower, creation",
+   "around": [
+    "Willpower",
+    "Skill",
+    "Making it real",
+    "Resourcefulness",
+    "Inspired action",
+    "Self-confidence",
+    "Personal power",
+    "Creating something new"
+   ],
+   "core": "You have the skills and the will to turn an idea into something real.",
+   "love": "Say what you want and act on it.",
+   "work": "Use the tools you already have.",
+   "self": "Trust your ability to shape things.",
+   "advice": "Choose one aim and put your energy there."
+  },
+  "reversed": {
+   "short": "Manipulation, poor planning, unused talent",
+   "around": [
+    "Manipulation",
+    "Trickery",
+    "Illusions",
+    "Poor planning",
+    "Untapped talent",
+    "Being out of touch",
+    "Unrest",
+    "Power misused"
+   ],
+   "core": "Talent is being wasted or used to mislead, perhaps by you, perhaps by someone near you.",
+   "love": "Watch for charm that hides the truth.",
+   "work": "Make a proper plan before you go on.",
+   "self": "Be honest about a gift you are not using.",
+   "advice": "Check that words and actions match."
+  },
+  "traditional": "Waite, 1910. Upright: skill, diplomacy, self-confidence and will, but also loss and the snares of enemies. Reversed: a physician or magus, disgrace and disquiet.",
+  "modern": "Modern readers focus on skill, willpower, creation. Reversed, they focus on manipulation, poor planning, unused talent.",
+  "symbols": "One hand raised with a wand and one pointing down, a cup, sword, pentacle and wand on the table, the sign of infinity overhead, and red roses and white lilies.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, The Magician",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/magician/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "major-02",
+  "name": "The High Priestess",
+  "arcana": "major",
+  "suit": null,
+  "number": 2,
+  "upright": {
+   "short": "Intuition, secrets, inner voice",
+   "around": [
+    "Intuition",
+    "Your inner voice",
+    "Things not yet shown",
+    "Mystery",
+    "Deep knowledge",
+    "The unconscious mind",
+    "Wisdom",
+    "Patience"
+   ],
+   "core": "Something is not fully visible yet, and your intuition already senses it.",
+   "love": "Listen to what is not being said.",
+   "work": "Wait for more information before you act.",
+   "self": "Make quiet time to hear yourself.",
+   "advice": "Trust the feeling you keep coming back to."
+  },
+  "reversed": {
+   "short": "Ignored intuition, secrets, withdrawal",
+   "around": [
+    "Ignoring your intuition",
+    "Hidden information",
+    "Withdrawal",
+    "Silence",
+    "Repressed feelings",
+    "Feeling off centre",
+    "Surface knowledge",
+    "A lost inner voice"
+   ],
+   "core": "You have drifted away from your own inner voice, or something is being kept quiet.",
+   "love": "A feeling is being held back.",
+   "work": "Don't settle for the surface version of the facts.",
+   "self": "Let a buried feeling come up.",
+   "advice": "Get quiet and ask yourself what you really know."
+  },
+  "traditional": "Waite, 1910. Upright: secrets, mystery, the future not yet revealed, silence and wisdom. Reversed: passion, conceit and surface knowledge.",
+  "modern": "Modern readers focus on intuition, secrets, inner voice. Reversed, they focus on ignored intuition, secrets, withdrawal.",
+  "symbols": "A seated woman between a black and a white pillar, a crescent moon at her feet, a scroll in her lap, and a veil patterned with pomegranates.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, The High Priestess",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/high-priestess/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "major-03",
+  "name": "The Empress",
+  "arcana": "major",
+  "suit": null,
+  "number": 3,
+  "upright": {
+   "short": "Nurturing, abundance, nature",
+   "around": [
+    "Nurturing",
+    "Abundance",
+    "Nature",
+    "Motherhood",
+    "Fertility",
+    "Beauty",
+    "Growth",
+    "Caring for others"
+   ],
+   "core": "Things grow well now because they are being cared for.",
+   "love": "Warmth and affection come easily.",
+   "work": "Give a project time and care and it will grow.",
+   "self": "Enjoy comfort, beauty and time outdoors.",
+   "advice": "Tend what you want to see grow."
+  },
+  "reversed": {
+   "short": "Dependence, smothering, creative block",
+   "around": [
+    "Creative block",
+    "Depending on others",
+    "Smothering",
+    "Emptiness",
+    "Being nosy",
+    "Indecision",
+    "Giving too much",
+    "Neglecting yourself"
+   ],
+   "core": "Care is out of balance, with too much given to others or too much needed from them.",
+   "love": "Leave room for each person to breathe.",
+   "work": "A creative block may mean you are worn out.",
+   "self": "Turn some of that care toward yourself.",
+   "advice": "Give yourself what you keep giving away."
+  },
+  "traditional": "Waite, 1910. Upright: fruitfulness, action and long days, but also difficulty and doubt. Reversed: light, truth and the untangling of involved matters.",
+  "modern": "Modern readers focus on nurturing, abundance, nature. Reversed, they focus on dependence, smothering, creative block.",
+  "symbols": "A crowned woman on cushions, a crown of stars, ripe wheat in front, trees and a stream behind, and a shield with the sign of Venus.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, The Empress",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/empress/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "major-04",
+  "name": "The Emperor",
+  "arcana": "major",
+  "suit": null,
+  "number": 4,
+  "upright": {
+   "short": "Authority, structure, stability",
+   "around": [
+    "Authority",
+    "Structure",
+    "Stability",
+    "Control",
+    "A father figure",
+    "Protection",
+    "Leadership",
+    "Clear rules"
+   ],
+   "core": "Order and steady leadership are what hold this together.",
+   "love": "Dependability matters more than drama.",
+   "work": "Set clear rules and lead by example.",
+   "self": "Build a routine you can rely on.",
+   "advice": "Make a plan and stick to it."
+  },
+  "reversed": {
+   "short": "Domination, rigidity, lack of discipline",
+   "around": [
+    "Domination",
+    "Too much control",
+    "Rigidity",
+    "Coldness",
+    "Lack of discipline",
+    "Tyranny",
+    "Obstruction",
+    "Immaturity"
+   ],
+   "core": "Control has gone too far, or there is not enough of it.",
+   "love": "Notice who makes all the decisions.",
+   "work": "Rules may be getting in the way of the work.",
+   "self": "Find a middle point between strict and careless.",
+   "advice": "Loosen your grip where it isn't helping."
+  },
+  "traditional": "Waite, 1910. Upright: stability, power, protection, reason and conviction. Reversed: benevolence and compassion, but also obstruction and immaturity.",
+  "modern": "Modern readers focus on authority, structure, stability. Reversed, they focus on domination, rigidity, lack of discipline.",
+  "symbols": "A bearded ruler in armour under his robe, a stone throne with rams' heads, a sceptre and orb, and bare mountains.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, The Emperor",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/emperor/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ]
+ },
+ {
+  "id": "major-05",
+  "name": "The Hierophant",
+  "arcana": "major",
+  "suit": null,
+  "number": 5,
+  "upright": {
+   "short": "Tradition, spiritual wisdom, shared beliefs",
+   "around": [
+    "Tradition",
+    "Spiritual wisdom",
+    "Shared beliefs",
+    "Institutions",
+    "Conformity",
+    "Ethics",
+    "Learning from a teacher",
+    "Commitment"
+   ],
+   "core": "A tried and tested path, or a good teacher, can help you here.",
+   "love": "Shared values and commitment matter.",
+   "work": "Learn the established way first.",
+   "self": "Ask what you believe and who taught you.",
+   "advice": "Seek advice from someone who has done this before."
+  },
+  "reversed": {
+   "short": "Personal beliefs, rebellion, new approaches",
+   "around": [
+    "Your own beliefs",
+    "Rebellion",
+    "New approaches",
+    "Questioning the rules",
+    "Freedom",
+    "Breaking with custom",
+    "Being too indulgent",
+    "Your own path"
+   ],
+   "core": "The usual way may not suit you, and it is fine to question it.",
+   "love": "You can define the relationship your own way.",
+   "work": "Try a method that isn't in the manual.",
+   "self": "Work out which beliefs are really yours.",
+   "advice": "Keep what still makes sense and question the rest."
+  },
+  "traditional": "Waite, 1910. Upright: marriage, alliance, mercy and inspiration, but also servitude. Reversed: society, concord and too much kindness.",
+  "modern": "Modern readers focus on tradition, spiritual wisdom, shared beliefs. Reversed, they focus on personal beliefs, rebellion, new approaches.",
+  "symbols": "A robed teacher between two pillars, one hand raised in blessing, two followers kneeling, and crossed keys at his feet.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, The Hierophant",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/hierophant/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ]
+ },
+ {
+  "id": "major-06",
+  "name": "The Lovers",
+  "arcana": "major",
+  "suit": null,
+  "number": 6,
+  "upright": {
+   "short": "Love, harmony, choices",
+   "around": [
+    "Love",
+    "Harmony",
+    "Partnership",
+    "Attraction",
+    "Choices",
+    "Shared values",
+    "Union",
+    "Beauty"
+   ],
+   "core": "A close bond, or a choice that shows what you truly value.",
+   "love": "Openness brings you closer.",
+   "work": "Choose the option that fits your values.",
+   "self": "Know what matters to you before you decide.",
+   "advice": "Choose with your heart and your values together."
+  },
+  "reversed": {
+   "short": "Disharmony, imbalance, clashing values",
+   "around": [
+    "Disharmony",
+    "Imbalance",
+    "Clashing values",
+    "One-sidedness",
+    "Self-love first",
+    "Misguided plans",
+    "Conflict",
+    "Loss of balance"
+   ],
+   "core": "Something is out of step, either between two people or between your values and your actions.",
+   "love": "Check whether the effort is shared.",
+   "work": "A partnership may need clearer terms.",
+   "self": "Work on how you treat yourself.",
+   "advice": "Be honest about what no longer matches."
+  },
+  "traditional": "Waite, 1910. Upright: attraction, love, beauty and trials overcome. Reversed: failure and foolish plans.",
+  "modern": "Modern readers focus on love, harmony, choices. Reversed, they focus on disharmony, imbalance, clashing values.",
+  "symbols": "A man and a woman beneath an angel and a bright sun, a fruit tree with a snake behind her, and a tree of flames behind him.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, The Lovers",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/lovers/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ]
+ },
+ {
+  "id": "major-07",
+  "name": "The Chariot",
+  "arcana": "major",
+  "suit": null,
+  "number": 7,
+  "upright": {
+   "short": "Control, willpower, victory",
+   "around": [
+    "Willpower",
+    "Control",
+    "Victory",
+    "Direction",
+    "Determination",
+    "Action",
+    "Success",
+    "Focus"
+   ],
+   "core": "You can win this by staying focused and steering firmly.",
+   "love": "Put real effort in the same direction.",
+   "work": "Keep going, because discipline is paying off.",
+   "self": "Hold your course when feelings pull two ways.",
+   "advice": "Pick a direction and commit to it."
+  },
+  "reversed": {
+   "short": "Lack of direction, aggression, opposition",
+   "around": [
+    "No clear direction",
+    "Lack of control",
+    "Aggression",
+    "Opposition",
+    "Disputes",
+    "Defeat",
+    "Forcing things",
+    "A need for self-discipline"
+   ],
+   "core": "You are being pulled in different directions, or pushing too hard.",
+   "love": "Winning the argument is not the point.",
+   "work": "Stop and check where this is heading.",
+   "self": "Start with discipline over yourself, not others.",
+   "advice": "Pause and reset your direction."
+  },
+  "traditional": "Waite, 1910. Upright: help and providence, but also war, triumph and vengeance. Reversed: quarrels, disputes, lawsuits and defeat.",
+  "modern": "Modern readers focus on control, willpower, victory. Reversed, they focus on lack of direction, aggression, opposition.",
+  "symbols": "A crowned driver under a canopy of stars, one black and one white sphinx, and a walled city behind.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, The Chariot",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/chariot/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ]
+ },
+ {
+  "id": "major-08",
+  "name": "Strength",
+  "arcana": "major",
+  "suit": null,
+  "number": 8,
+  "upright": {
+   "short": "Courage, compassion, inner strength",
+   "around": [
+    "Inner strength",
+    "Courage",
+    "Compassion",
+    "Gentle influence",
+    "Bravery",
+    "Focus",
+    "Energy",
+    "Generosity"
+   ],
+   "core": "Quiet courage and patience do more here than force.",
+   "love": "Kindness will calm a tense moment.",
+   "work": "Persuade rather than push.",
+   "self": "You are stronger than you feel.",
+   "advice": "Meet the problem gently and don't back down."
+  },
+  "reversed": {
+   "short": "Self-doubt, weakness, raw emotion",
+   "around": [
+    "Self-doubt",
+    "Weakness",
+    "Insecurity",
+    "Low energy",
+    "Raw emotion",
+    "Misused power",
+    "Discord",
+    "Finding strength within"
+   ],
+   "core": "Your confidence is low, or strong feelings are running the show.",
+   "love": "Insecurity may be speaking louder than love.",
+   "work": "Do less for now and do it steadily.",
+   "self": "Speak to yourself as you would to a friend.",
+   "advice": "Rest, then remember what you have already handled."
+  },
+  "traditional": "Waite, 1910. Upright: power, energy, action, courage and success. Reversed: abuse of power, weakness and discord.",
+  "modern": "Modern readers focus on courage, compassion, inner strength. Reversed, they focus on self-doubt, weakness, raw emotion.",
+  "symbols": "A woman in white calmly closing a lion's mouth, flowers in her hair and around her waist, and the sign of infinity overhead.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, Strength",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/strength/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ]
+ },
+ {
+  "id": "major-09",
+  "name": "The Hermit",
+  "arcana": "major",
+  "suit": null,
+  "number": 9,
+  "upright": {
+   "short": "Solitude, reflection, inner guidance",
+   "around": [
+    "Solitude",
+    "Reflection",
+    "Inner guidance",
+    "Soul-searching",
+    "A search for truth",
+    "Being alone",
+    "Prudence",
+    "Looking inward"
+   ],
+   "core": "Time alone is useful now. Step back and look at what you already know.",
+   "love": "Some space can bring clarity.",
+   "work": "Think it through before you ask for opinions.",
+   "self": "Quiet time will tell you more than advice will.",
+   "advice": "Step back and listen to yourself."
+  },
+  "reversed": {
+   "short": "Isolation, loneliness, withdrawal",
+   "around": [
+    "Isolation",
+    "Loneliness",
+    "Withdrawal",
+    "Losing your way",
+    "Hiding",
+    "Too much caution",
+    "Fear",
+    "Shutting people out"
+   ],
+   "core": "Time alone has turned into being cut off.",
+   "love": "Let someone back in.",
+   "work": "Ask for help instead of struggling alone.",
+   "self": "Notice when quiet becomes hiding.",
+   "advice": "Reach out to one person you trust."
+  },
+  "traditional": "Waite, 1910. Upright: prudence, but also treason and deceit. Reversed: concealment, disguise and unreasoned caution.",
+  "modern": "Modern readers focus on solitude, reflection, inner guidance. Reversed, they focus on isolation, loneliness, withdrawal.",
+  "symbols": "An old man in a grey cloak on a snowy peak, a lantern with a star inside, and a long staff.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, The Hermit",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/hermit/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "major-10",
+  "name": "Wheel of Fortune",
+  "arcana": "major",
+  "suit": null,
+  "number": 10,
+  "upright": {
+   "short": "Change, cycles, turning point",
+   "around": [
+    "A turning point",
+    "Good luck",
+    "Life cycles",
+    "Destiny",
+    "Change",
+    "Fate",
+    "Success",
+    "Karma"
+   ],
+   "core": "Things are turning, and much of it is outside your control.",
+   "love": "A relationship is entering a new phase.",
+   "work": "Be ready to use a lucky opening.",
+   "self": "Remember that no phase lasts for ever.",
+   "advice": "Go with the change and stay flexible."
+  },
+  "reversed": {
+   "short": "Bad luck, resisting change, breaking cycles",
+   "around": [
+    "Bad luck",
+    "Resisting change",
+    "Clinging to control",
+    "Breaking a cycle",
+    "No control",
+    "An unwelcome turn",
+    "A repeating pattern",
+    "Waiting for it to pass"
+   ],
+   "core": "A rough patch or an old pattern is showing itself.",
+   "love": "Look for the pattern you keep repeating.",
+   "work": "Don't hold on to a plan that has stopped working.",
+   "self": "You can't control the event, only your answer to it.",
+   "advice": "Find the pattern and change one part of it."
+  },
+  "traditional": "Waite, 1910. Upright: destiny, fortune, success and luck. Reversed: increase, abundance and excess.",
+  "modern": "Modern readers focus on change, cycles, turning point. Reversed, they focus on bad luck, resisting change, breaking cycles.",
+  "symbols": "A great wheel marked with letters, a sphinx on top, a snake and a jackal-headed figure on the rim, and four winged creatures reading in the corners.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, Wheel of Fortune",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/wheel-of-fortune/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ]
+ },
+ {
+  "id": "major-11",
+  "name": "Justice",
+  "arcana": "major",
+  "suit": null,
+  "number": 11,
+  "upright": {
+   "short": "Fairness, truth, cause and effect",
+   "around": [
+    "Fairness",
+    "Truth",
+    "Cause and effect",
+    "The law",
+    "Clarity",
+    "Integrity",
+    "A just result",
+    "Accountability"
+   ],
+   "core": "What happens now follows from what was done before, and the truth matters.",
+   "love": "Be fair and be honest with each other.",
+   "work": "Read contracts closely and act with integrity.",
+   "self": "Own your part without punishing yourself.",
+   "advice": "Weigh the facts and do what is right."
+  },
+  "reversed": {
+   "short": "Unfairness, dishonesty, lack of accountability",
+   "around": [
+    "Unfairness",
+    "Dishonesty",
+    "No accountability",
+    "Bias",
+    "Excessive harshness",
+    "Legal complications",
+    "Blame",
+    "Avoiding the truth"
+   ],
+   "core": "Something is not fair, or someone is avoiding responsibility.",
+   "love": "A hard truth needs saying.",
+   "work": "Keep records and check for bias.",
+   "self": "Are you being too harsh, or letting yourself off?",
+   "advice": "Admit what is true, then put it right."
+  },
+  "traditional": "Waite, 1910. Upright: equity, rightness and the deserving side winning in law. Reversed: legal complications, bigotry, bias and severity.",
+  "modern": "Modern readers focus on fairness, truth, cause and effect. Reversed, they focus on unfairness, dishonesty, lack of accountability.",
+  "symbols": "A crowned judge seated between pillars, an upright sword in one hand and scales in the other, with a veil behind.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, Justice",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/justice/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ]
+ },
+ {
+  "id": "major-12",
+  "name": "The Hanged Man",
+  "arcana": "major",
+  "suit": null,
+  "number": 12,
+  "upright": {
+   "short": "Pause, letting go, new perspective",
+   "around": [
+    "A pause",
+    "Letting go",
+    "A new perspective",
+    "Surrender",
+    "Sacrifice",
+    "Release",
+    "Wisdom",
+    "Trials"
+   ],
+   "core": "Stopping and looking at it from another angle will help more than pushing.",
+   "love": "Try to see it from the other side.",
+   "work": "A delay gives you time to rethink.",
+   "self": "Let go of the need to fix it today.",
+   "advice": "Wait, and look at it another way."
+  },
+  "reversed": {
+   "short": "Stalling, resistance, needless sacrifice",
+   "around": [
+    "Stalling",
+    "Delays",
+    "Resistance",
+    "Indecision",
+    "Needless sacrifice",
+    "Fear of sacrifice",
+    "Selfishness",
+    "Being stuck"
+   ],
+   "core": "You are stuck, or giving up something that didn't need giving up.",
+   "love": "Don't play the martyr.",
+   "work": "A decision is overdue.",
+   "self": "Ask what the waiting is protecting you from.",
+   "advice": "Stop waiting and make one small choice."
+  },
+  "traditional": "Waite, 1910. Upright: wisdom, discernment, trials, sacrifice and intuition. Reversed: selfishness and the crowd.",
+  "modern": "Modern readers focus on pause, letting go, new perspective. Reversed, they focus on stalling, resistance, needless sacrifice.",
+  "symbols": "A man hanging by one foot from a living tree, his other leg crossed behind, his face calm, and a halo round his head.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, The Hanged Man",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/hanged-man/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ]
+ },
+ {
+  "id": "major-13",
+  "name": "Death",
+  "arcana": "major",
+  "suit": null,
+  "number": 13,
+  "upright": {
+   "short": "Endings, change, transformation",
+   "around": [
+    "An ending",
+    "Change",
+    "Transformation",
+    "Transition",
+    "The end of a cycle",
+    "Letting the old go",
+    "Loss",
+    "A new beginning after"
+   ],
+   "core": "Something is ending so that something else can begin. It rarely means physical death.",
+   "love": "A relationship changes form or comes to a close.",
+   "work": "Close one chapter before you open the next.",
+   "self": "Let an old version of yourself go.",
+   "advice": "Let it end, and make room."
+  },
+  "reversed": {
+   "short": "Resisting change, stagnation, holding on",
+   "around": [
+    "Resisting change",
+    "Holding on",
+    "Stagnation",
+    "Fear of change",
+    "Decay",
+    "Inertia",
+    "Slow inner change",
+    "Lost hope"
+   ],
+   "core": "You are holding on to something that is already over.",
+   "love": "Staying out of fear keeps you both stuck.",
+   "work": "The old way has stopped working.",
+   "self": "Let the change happen at your own pace.",
+   "advice": "Name what is over."
+  },
+  "traditional": "Waite, 1910. Upright: end, mortality, destruction and corruption. Reversed: inertia, sleep, lethargy and hope destroyed.",
+  "modern": "Modern readers focus on endings, change, transformation. Reversed, they focus on resisting change, stagnation, holding on.",
+  "symbols": "A skeleton in black armour on a white horse, a black flag with a white rose, figures of every rank before him, and a sun between two towers.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, Death",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/death/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "major-14",
+  "name": "Temperance",
+  "arcana": "major",
+  "suit": null,
+  "number": 14,
+  "upright": {
+   "short": "Balance, moderation, patience",
+   "around": [
+    "Balance",
+    "Moderation",
+    "Patience",
+    "Purpose",
+    "The middle path",
+    "Blending",
+    "Adapting",
+    "Careful management"
+   ],
+   "core": "Steady, balanced effort works better than extremes.",
+   "love": "Meet each other halfway.",
+   "work": "Pace yourself and combine different strengths.",
+   "self": "Look for the middle way between too much and too little.",
+   "advice": "Take your time and keep things in proportion."
+  },
+  "reversed": {
+   "short": "Imbalance, excess, extremes",
+   "around": [
+    "Imbalance",
+    "Excess",
+    "Extremes",
+    "Competing interests",
+    "Disunity",
+    "Self-healing",
+    "Realigning",
+    "Lack of patience"
+   ],
+   "core": "Something has tipped too far one way.",
+   "love": "You may want very different things right now.",
+   "work": "Too much on one side is hurting the rest.",
+   "self": "Notice where you overdo it.",
+   "advice": "Cut back in one place and restore your balance."
+  },
+  "traditional": "Waite, 1910. Upright: economy, moderation, management and accommodation. Reversed: churches and sects, disunion and competing interests.",
+  "modern": "Modern readers focus on balance, moderation, patience. Reversed, they focus on imbalance, excess, extremes.",
+  "symbols": "An angel pouring between two cups, one foot on land and one in water, irises, and a path leading to a bright crown of light.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, Temperance",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/temperance/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ]
+ },
+ {
+  "id": "major-15",
+  "name": "The Devil",
+  "arcana": "major",
+  "suit": null,
+  "number": 15,
+  "upright": {
+   "short": "Attachment, temptation, restriction",
+   "around": [
+    "Attachment",
+    "Addiction",
+    "Temptation",
+    "Restriction",
+    "Your shadow side",
+    "Materialism",
+    "Feeling trapped",
+    "Intensity"
+   ],
+   "core": "A habit, desire or attachment has more hold on you than you admit.",
+   "love": "Strong attraction is not always good for you.",
+   "work": "Money or status may be driving the choice.",
+   "self": "Face the part of yourself you'd rather hide.",
+   "advice": "Name what has a hold on you."
+  },
+  "reversed": {
+   "short": "Release, freedom, taking back control",
+   "around": [
+    "Release",
+    "Freedom",
+    "Taking back control",
+    "Letting go of limits",
+    "Detachment",
+    "Facing dark thoughts",
+    "Breaking a habit",
+    "Weakness"
+   ],
+   "core": "You are starting to break free of something that held you.",
+   "love": "You can leave a pattern that hurts.",
+   "work": "Step away from a deal that binds you.",
+   "self": "You have more choice than you thought.",
+   "advice": "Take back one piece of control today."
+  },
+  "traditional": "Waite, 1910. Upright: ravage, violence, force and fatality, which is not always evil. Reversed: evil fatality, weakness, pettiness and blindness.",
+  "modern": "Modern readers focus on attachment, temptation, restriction. Reversed, they focus on release, freedom, taking back control.",
+  "symbols": "A horned, bat-winged figure on a block, an upside-down star above him, and two people in chains loose enough to lift off.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, The Devil",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/devil/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ]
+ },
+ {
+  "id": "major-16",
+  "name": "The Tower",
+  "arcana": "major",
+  "suit": null,
+  "number": 16,
+  "upright": {
+   "short": "Sudden upheaval, truth revealed",
+   "around": [
+    "Sudden change",
+    "Upheaval",
+    "Chaos",
+    "Truth revealed",
+    "A rude awakening",
+    "Broken pride",
+    "Disaster",
+    "Ruin"
+   ],
+   "core": "Something collapses suddenly and shows you what was not solid.",
+   "love": "A truth comes out that can't be ignored.",
+   "work": "Expect disruption and protect the essentials.",
+   "self": "A false belief falls away.",
+   "advice": "Let what is false fall, then rebuild."
+  },
+  "reversed": {
+   "short": "Disaster avoided, fear of change, delay",
+   "around": [
+    "Disaster avoided",
+    "A delayed collapse",
+    "Fear of change",
+    "Personal transformation",
+    "Fear of suffering",
+    "Oppression",
+    "A narrow escape",
+    "A smaller shock"
+   ],
+   "core": "You may avoid the worst, or you are putting off something that has to change.",
+   "love": "Talk about it before it breaks.",
+   "work": "Fix the weak spot while you can.",
+   "self": "The change may be happening inside you.",
+   "advice": "Deal with it now, while it is smaller."
+  },
+  "traditional": "Waite, 1910. Upright: misery, distress, ruin and unforeseen catastrophe. Reversed: the same to a lesser degree, with oppression and imprisonment.",
+  "modern": "Modern readers focus on sudden upheaval, truth revealed. Reversed, they focus on disaster avoided, fear of change, delay.",
+  "symbols": "A tower struck by lightning, its crown knocked off, flames at the windows, and two people falling.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, The Tower",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/tower/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "major-17",
+  "name": "The Star",
+  "arcana": "major",
+  "suit": null,
+  "number": 17,
+  "upright": {
+   "short": "Hope, healing, renewed faith",
+   "around": [
+    "Hope returning",
+    "Healing after a hard time",
+    "Calm",
+    "Trust in yourself",
+    "A sense of purpose",
+    "Feeling guided",
+    "Renewed faith",
+    "Generosity",
+    "Fresh inspiration",
+    "An open heart",
+    "A dream taking shape",
+    "Feeling blessed"
+   ],
+   "core": "A calm stretch after a hard one. Hope comes back, and with it a sense of purpose. You have more in you than you thought.",
+   "love": "Old hurts are healing. You can be hopeful about love again.",
+   "work": "Stay positive. Your goals are within reach.",
+   "self": "You already have what you need. Trust that.",
+   "advice": "Let yourself believe that things can get better."
+  },
+  "reversed": {
+   "short": "Lost faith, discouragement, insecurity",
+   "around": [
+    "Stalling",
+    "Loss of hope",
+    "Self-doubt",
+    "Feeling cut off",
+    "Running on empty",
+    "Giving up too soon",
+    "Discouragement",
+    "Low confidence",
+    "Lost inspiration",
+    "Despair",
+    "Losing enthusiasm",
+    "Faith being tested"
+   ],
+   "core": "Hope feels far off, and you may have stopped trying. Look after yourself first, then rebuild your trust a little at a time.",
+   "love": "Insecurity may be keeping you apart.",
+   "work": "Discouragement is making this look worse than it is.",
+   "self": "Be kind to yourself while your confidence returns.",
+   "advice": "Learn to trust yourself again."
+  },
+  "traditional": "Waite, 1910. Upright: loss, privation and abandonment, though another reading gives hope and bright prospects. Reversed: arrogance and powerlessness.",
+  "modern": "Modern readers focus on hope, healing, renewed faith. Reversed, they focus on lost faith, discouragement, insecurity.",
+  "symbols": "One large star with seven smaller ones, two jugs pouring onto land and water, a pool, and a bird in a tree.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, The Star",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/star/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list/the-star-meaning-major-arcana-tarot-card-meanings"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "major-18",
+  "name": "The Moon",
+  "arcana": "major",
+  "suit": null,
+  "number": 18,
+  "upright": {
+   "short": "Illusion, fear, intuition",
+   "around": [
+    "Illusion",
+    "Fear",
+    "Anxiety",
+    "Intuition",
+    "The unconscious",
+    "Hidden dangers",
+    "Deception",
+    "Uncertainty"
+   ],
+   "core": "Things are not clear, and fear may be filling in the gaps.",
+   "love": "Don't guess at someone's motives. Ask.",
+   "work": "Some facts are still hidden.",
+   "self": "Your dreams and hunches are worth noticing.",
+   "advice": "Wait for more light before you decide."
+  },
+  "reversed": {
+   "short": "Confusion, releasing fear, hidden feelings",
+   "around": [
+    "Releasing fear",
+    "Confusion",
+    "Repressed emotion",
+    "Misreading things",
+    "Inconstancy",
+    "Small deceptions",
+    "Mistakes",
+    "Clarity slowly coming"
+   ],
+   "core": "A fear is starting to lift, though things are still confusing.",
+   "love": "A misunderstanding needs clearing up.",
+   "work": "Check that you have read the situation correctly.",
+   "self": "Let out a feeling you have pushed down.",
+   "advice": "Separate what you know from what you fear."
+  },
+  "traditional": "Waite, 1910. Upright: hidden enemies, danger, darkness, deception and error. Reversed: instability, inconstancy, silence and lesser deception.",
+  "modern": "Modern readers focus on illusion, fear, intuition. Reversed, they focus on confusion, releasing fear, hidden feelings.",
+  "symbols": "A moon with a face, a dog and a wolf howling, a crayfish climbing out of a pool, and a path between two towers.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, The Moon",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/moon/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "major-19",
+  "name": "The Sun",
+  "arcana": "major",
+  "suit": null,
+  "number": 19,
+  "upright": {
+   "short": "Joy, success, warmth",
+   "around": [
+    "Joy",
+    "Success",
+    "Warmth",
+    "Positivity",
+    "Vitality",
+    "Fun",
+    "Contentment",
+    "Celebration"
+   ],
+   "core": "A bright, simple, happy card. Things are going well.",
+   "love": "Happiness is easy and out in the open.",
+   "work": "Your work is seen and goes well.",
+   "self": "Let yourself enjoy this.",
+   "advice": "Share the good mood."
+  },
+  "reversed": {
+   "short": "Low mood, too much optimism, dimmed joy",
+   "around": [
+    "Feeling down",
+    "Sadness",
+    "Negativity",
+    "Too much optimism",
+    "Dimmed joy",
+    "Your inner child",
+    "Pessimism",
+    "Smaller successes"
+   ],
+   "core": "The good is still there but harder to feel, or you are expecting too much.",
+   "love": "Make time for simple fun together.",
+   "work": "Check that your hopes are realistic.",
+   "self": "Do something you loved as a child.",
+   "advice": "Look for one small good thing today."
+  },
+  "traditional": "Waite, 1910. Upright: material happiness, a fortunate marriage and contentment. Reversed: the same in a lesser sense.",
+  "modern": "Modern readers focus on joy, success, warmth. Reversed, they focus on low mood, too much optimism, dimmed joy.",
+  "symbols": "A large sun with a face, a child on a white horse, a red banner, and sunflowers over a wall.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, The Sun",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/sun/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ],
+  "image": true
+ },
+ {
+  "id": "major-20",
+  "name": "Judgement",
+  "arcana": "major",
+  "suit": null,
+  "number": 20,
+  "upright": {
+   "short": "Awakening, reflection, renewal",
+   "around": [
+    "Awakening",
+    "Rebirth",
+    "An inner calling",
+    "Reflection",
+    "Reckoning",
+    "Forgiveness",
+    "Renewal",
+    "An outcome"
+   ],
+   "core": "You are looking back honestly and being called to something new.",
+   "love": "Forgive, or decide clearly that you won't go back.",
+   "work": "A calling or a review points to the next step.",
+   "self": "Judge your past fairly, then move on.",
+   "advice": "Answer the call you keep hearing."
+  },
+  "reversed": {
+   "short": "Self-doubt, harsh inner critic, ignoring the call",
+   "around": [
+    "Self-doubt",
+    "Your inner critic",
+    "Ignoring the call",
+    "Lack of self-awareness",
+    "Being too hard on yourself",
+    "Weakness",
+    "Overthinking a decision",
+    "Stuck in the past"
+   ],
+   "core": "You are judging yourself too harshly, or avoiding something you know you should do.",
+   "love": "Old guilt is getting in the way.",
+   "work": "Doubt is delaying a decision.",
+   "self": "Question the voice that says you aren't enough.",
+   "advice": "Be fair to yourself, then decide."
+  },
+  "traditional": "Waite, 1910. Upright: change of position, renewal and outcome. Reversed: weakness and simplicity, but also deliberation and decision.",
+  "modern": "Modern readers focus on awakening, reflection, renewal. Reversed, they focus on self-doubt, harsh inner critic, ignoring the call.",
+  "symbols": "An angel blowing a trumpet with a cross on its flag, people rising from open coffins with raised arms, and mountains behind.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, Judgement",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/judgement/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ]
+ },
+ {
+  "id": "major-21",
+  "name": "The World",
+  "arcana": "major",
+  "suit": null,
+  "number": 21,
+  "upright": {
+   "short": "Completion, fulfilment, accomplishment",
+   "around": [
+    "Completion",
+    "Fulfilment",
+    "Accomplishment",
+    "Harmony",
+    "Wholeness",
+    "Travel",
+    "Success",
+    "Reward"
+   ],
+   "core": "Something reaches its natural and satisfying end.",
+   "love": "A relationship feels whole.",
+   "work": "You finish what you set out to do.",
+   "self": "Take in how far you have come.",
+   "advice": "Celebrate before you start again."
+  },
+  "reversed": {
+   "short": "Unfinished business, no closure, delays",
+   "around": [
+    "Unfinished business",
+    "No closure",
+    "Delays",
+    "Short-cuts",
+    "Stagnation",
+    "Seeking closure",
+    "Feeling incomplete",
+    "Staying in one place"
+   ],
+   "core": "You are nearly there, but something is still open.",
+   "love": "You may need closure from an earlier relationship.",
+   "work": "Don't cut corners at the end.",
+   "self": "Work out what would let you feel finished.",
+   "advice": "Finish the last piece."
+  },
+  "traditional": "Waite, 1910. Upright: assured success, reward, travel and change of place. Reversed: inertia, fixity and stagnation.",
+  "modern": "Modern readers focus on completion, fulfilment, accomplishment. Reversed, they focus on unfinished business, no closure, delays.",
+  "symbols": "A dancer with two wands inside a large wreath, with an angel, an eagle, a lion and a bull in the corners.",
+  "sources": [
+   {
+    "label": "A. E. Waite, The Pictorial Key to the Tarot, 1910",
+    "url": "https://sacred-texts.com/book/the-pictorial-key-to-the-tarot/section-3-the-greater-arcana-and-their-divinatory-meanings"
+   },
+   {
+    "label": "Biddy Tarot, The World",
+    "url": "https://biddytarot.com/tarot-card-meanings/major-arcana/world/"
+   },
+   {
+    "label": "Labyrinthos, tarot card meanings",
+    "url": "https://labyrinthos.co/blogs/tarot-card-meanings-list"
+   }
+  ]
+ }
+]
