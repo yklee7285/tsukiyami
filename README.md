@@ -10,7 +10,7 @@ Run it with `npm start`, then open http://localhost:8000. Test it with `npm test
 
 Journals are saved only in each visitor's browser. Nothing is sent anywhere, and none of it belongs in this repository.
 
-Card pictures are by Pamela Colman Smith, 1909, public domain. The fonts are Marcellus and Figtree, under the licences in `fonts/`.
+The 1909 card pictures are by Pamela Colman Smith, public domain. The other two decks are listed below. The fonts are Marcellus and Figtree, under the licences in `fonts/`.
 
 ## Readings: extra cards, friends and sharing
 
@@ -21,3 +21,10 @@ Card pictures are by Pamela Colman Smith, 1909, public domain. The fonts are Mar
 
 - Notes on a card (`tsukiyami-card-notes`), your own spreads (`tsukiyami-spreads`) and past cards of the day (`tsukiyami-days`) are kept in the browser and in the backup file. Older backups still work.
 - A reading keeps its own copy of a home-made spread (`layout`), so editing or deleting the spread doesn't change it. A share link includes that copy, and none of the notes.
+
+## Decks
+
+- `LOOKS` in `js/deck.js` lists the decks. A deck only changes the pictures; the chosen one is kept in the browser (`tsukiyami-look`) and isn't part of a share link.
+- `scripts/sync_deck.py SOURCE NAME` brings in the 78 pictures of an extra deck.
+- Sola Busca (Italy, about 1491) and Jean Dodal's Marseille deck (Lyon, early 1700s) come from Wikimedia Commons, where the scans are marked public domain.
+- Cards are matched by name, so Marseille's Justice (VIII) and Strength (XI) sit with Justice and Strength here, which the 1909 deck numbers the other way round. Sola Busca has different figures, so its Major Arcana are matched by number.

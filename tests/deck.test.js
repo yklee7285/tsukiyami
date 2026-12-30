@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { DECK, byId, SPREADS, shuffle, readCard, readLine, summarise } from '../js/deck.js';
+import { DECK, byId, SPREADS, LOOKS, shuffle, readCard, readLine, summarise } from '../js/deck.js';
 
 const mem = new Map();
 globalThis.localStorage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)) };
@@ -116,3 +116,15 @@ test('card data has the agreed shape', () => {
   }
 });
 test('every spread has a name', () => { for (const s of Object.values(SPREADS)) assert.ok(s.name && s.option); });
+test('every extra deck has all 78 pictures', () => {
+  for (const [k, d] of Object.entries(LOOKS)) if (k !== 'classic') {
+    for (const c of DECK) for (const size of ['', 'thumbs/']) assert.ok(existsSync(new URL(`../${d.dir}${size}${c.id}.jpg`, import.meta.url)), `${k} ${c.id}`);
+  }
+});
+test('the chosen deck is remembered, and anything unknown falls back to the 1909 one', () => {
+  mem.clear();
+  assert.equal(store.loadLook(), 'classic');
+  assert.ok(store.saveLook('marseille'));
+  assert.equal(store.loadLook(), 'marseille');
+  for (const bad of ['"nope"', '"toString"', '7', '{']) { mem.set('tsukiyami-look', bad); assert.equal(store.loadLook(), 'classic'); }
+});

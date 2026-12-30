@@ -1,5 +1,5 @@
 // Everything the site remembers, kept in this browser only.
-import { SPREADS, byId } from './deck.js';
+import { SPREADS, LOOKS, byId } from './deck.js';
 
 const get = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
 // Returns false when the browser refuses to save (private window, or storage full).
@@ -58,6 +58,10 @@ export function putReading(r) {
   return saveJournal(list);
 }
 export const removeReading = (id) => saveJournal(loadJournal().filter((r) => r.id !== id));
+
+// Which deck's pictures to show.
+export const loadLook = () => { const k = get('tsukiyami-look', 'classic'); return typeof k === 'string' && Object.hasOwn(LOOKS, k) ? k : 'classic'; };
+export const saveLook = (k) => set('tsukiyami-look', k);
 
 // Spreads the person made: [{ id, name, positions: ['Past', ...] }]
 const cleanSpread = (x) => { const l = cleanLayout(x); return l && typeof x.id === 'string' && /^my-[\w-]{1,64}$/.test(x.id) ? { id: x.id, ...l } : null; };

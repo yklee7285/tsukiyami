@@ -12,6 +12,13 @@ export const DECK = [
 ];
 export const byId = new Map(DECK.map((c) => [c.id, c]));
 
+// The decks a person can choose from. Only the pictures change: names and meanings stay the same.
+export const LOOKS = {
+  classic: { name: 'Classic 1909', dir: 'cards/', show: ['major-01', 'major-19', 'major-16'], about: 'Pamela Colman Smith’s pictures. The most widely used deck, and the one most meanings are written for.', credit: 'Picture by Pamela Colman Smith, 1909, public domain.' },
+  sola: { name: 'Sola Busca, 1491', dir: 'cards/sola/', show: ['major-07', 'major-21', 'swords-03'], about: 'A complete painted deck from Renaissance Italy. Its Major Arcana are ancient heroes and rulers instead of the usual figures, so they are matched to the meanings by number.', credit: 'Picture from the Sola Busca deck, Italy, about 1491, public domain.', source: 'https://commons.wikimedia.org/wiki/Category:Sola-Busca_tarot_deck' },
+  marseille: { name: 'Marseille', dir: 'cards/marseille/', show: ['major-01', 'major-19', 'major-17'], about: 'The older French pattern, printed by Jean Dodal in Lyon in the early 1700s. Most number cards show only the suit’s symbols, with no scene.', credit: 'Picture by Jean Dodal, Lyon, early 1700s, public domain.', source: 'https://commons.wikimedia.org/wiki/Category:Tarot_de_Marseille_-_Jean_Dodal' },
+};
+
 // Each position is [name, what it stands for].
 export const SPREADS = {
   one: { name: 'One card', option: 'One card', positions: [['Your card', 'What to keep in mind']] },
