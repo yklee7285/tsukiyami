@@ -43,7 +43,7 @@ const fan = (n, card) => Array.from({ length: n }, (_, i) => card(i, `--f:${(i /
 
 const friendField = () => `<label class="field" for="who">Who is it for?</label><input class="in round" id="who" maxlength="60" autocomplete="off" placeholder="Their name" value="${esc(ask.who)}">`;
 
-const spreadLinks = () => (spreadOf(ask.spread).mine ? '<button type="button" class="link" data-act="editspread">Edit this spread</button>' : '') + '<button type="button" class="link" data-act="newspread">Make your own spread</button>';
+const spreadLinks = () => (ask.who || $('who') ? '' : '<button type="button" class="link" data-act="friend">Reading for a friend?</button>') + (spreadOf(ask.spread).mine ? '<button type="button" class="link" data-act="editspread">Edit this spread</button>' : '') + '<button type="button" class="link" data-act="newspread">Make your own spread</button>';
 
 function tonight() {
   const now = store.today(), m = moonOn(now), next = nextMoon(now);
@@ -59,10 +59,10 @@ function home() {
 <div class="fan" aria-hidden="true">${fan(FAN, (i, s) => `<div class="back" style="${s}"></div>`)}</div>
 <form class="ask" id="ask">${tonight()}<h1 tabindex="-1">Ask, then choose your cards</h1>
 <div><label class="field" for="q">Your question (optional)</label><input class="in round" id="q" maxlength="300" autocomplete="off" placeholder="What needs my attention?" value="${esc(ask.q)}"></div>
-<div id="friend">${ask.who ? friendField() : '<button type="button" class="link" data-act="friend">Reading for a friend?</button>'}</div>
+<div id="friend">${ask.who ? friendField() : ''}</div>
 <div class="spreads" role="group" aria-label="Spread">${allSpreads().filter((s) => s.positions).map((s) => `<button type="button" data-act="spread" data-v="${s.key}" aria-pressed="${s.key === ask.spread}">${esc(s.name)}</button>`).join('')}</div>
-<div class="pair" id="spreadlinks" style="margin-top:-12px;gap:0 24px">${spreadLinks()}</div>
-<div class="pair"><button class="btn" type="submit">Shuffle the deck</button><button class="btn quiet" type="button" data-act="own">I drew my own cards</button></div></form>
+<div class="pair"><button class="btn" type="submit">Shuffle the deck</button><button class="btn quiet" type="button" data-act="own">I drew my own cards</button></div>
+<div class="pair" id="spreadlinks" style="gap:0 24px">${spreadLinks()}</div></form>
 <a class="day rule" href="#/card/${day}">${face(day, { alt: '' })}<span><span class="sub small">Card of the day</span><span class="serif">${byId.get(day).name}</span><span class="accent">${esc(side(day).short)}</span></span></a><a class="past" href="#/days">Add a note, or see past cards</a>${installed() ? '' : '<a class="past" href="#/install">Put Tsukiyami on your phone</a>'}</div>`;
 }
 
@@ -408,7 +408,7 @@ const act = {
     plan = null; location.hash = '#/';
   },
   moredays() { const next = store.loadDays()[dayCount]; dayCount += 60; days(); main.querySelector(`#day-${next.date} textarea`).focus(); },
-  friend() { $('friend').innerHTML = friendField(); $('who').focus(); },
+  friend() { $('friend').innerHTML = friendField(); $('spreadlinks').innerHTML = spreadLinks(); $('who').focus(); },
   own() { own = freshOwn(); location.hash = '#/enter'; },
   pick(v) { take([+v]); },
   auto() { const spots = [...main.querySelectorAll('.fan button')].map((_, i) => i); for (let i = spots.length - 1; i > 0; i--) { const j = randomBelow(i + 1); [spots[i], spots[j]] = [spots[j], spots[i]]; } take(spots); },
@@ -455,7 +455,7 @@ const act = {
       const blob = await drawReading({
         title: r.question || layoutOf(r).name, under: [r.who && `For ${r.who}`, dayAndMoon(r.date)].filter(Boolean).join(', '), angle: moonOn(r.date).angle,
         cards: all.map((c, i) => ({ src: `${LOOKS[look].dir}${all.length > 12 ? 'thumbs/' : ''}${c.id}.jpg`, name: byId.get(c.id).name, r: c.r, place: place(r, i)[0] })),
-        colors: Object.fromEntries(['bg', 'ink', 'sub', 'ac', 'panel', 'lit', 'dark'].map((k) => [k, color(k)])),
+        colors: Object.fromEntries(['bg', 'ink', 'sub', 'ac', 'panel', 'lit', 'dark', 'rim'].map((k) => [k, color(k)])),
       });
       const file = new File([blob], `tsukiyami-${r.date}.png`, { type: 'image/png' });
       let done = false;

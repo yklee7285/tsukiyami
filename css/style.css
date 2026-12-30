@@ -6,7 +6,7 @@
 .t0{--ac:#cbaaf6;--bg:#150b21;--panel:#291843;--ink:#f6f1f7;--sub:#c3b5d1;--line:#4b3568;--on:#150b21}
 .t1{--ac:#ffa59e;--bg:#1c090b;--panel:#3b1518;--ink:#f9f1f1;--sub:#d6b8b8;--line:#64302f;--on:#1c090b}
 .t2{--ac:#8e1f4b;--bg:#fedfdd;--panel:#fff4f2;--ink:#34101f;--sub:#70404f;--line:#cf8c9a;--on:#fff4f2}
-:root{--lit:#f6ecc9;--dark:var(--panel)}.t2{--lit:#fffaf0;--dark:#8e1f4b}
+:root{--lit:#f6ecc9;--dark:var(--panel);--rim:var(--line)}.t2{--lit:#fffaf0;--dark:#8e1f4b;--rim:#8e1f4b}
 .t2 .back{--panel:#8e1f4b;--ac:#fedfdd}
 
 *{box-sizing:border-box;min-width:0}
@@ -31,7 +31,8 @@ main:focus,h1:focus{outline:none}
 .skip:focus{top:12px}
 
 .top{display:flex;flex-wrap:wrap;gap:4px 32px;align-items:center;justify-content:space-between;padding:16px clamp(20px,4vw,56px)}
-.brand{font:400 22px Marcellus,Georgia,serif;text-decoration:none;padding:8px 0}
+.brand{display:flex;align-items:center;gap:.5em;font:400 22px Marcellus,Georgia,serif;text-decoration:none;padding:8px 0}
+.brand svg{height:1.45em;flex:none;color:var(--ac)}
 .nav{display:flex;gap:4px 28px}
 .nav a{padding:10px 0;text-decoration:none}
 .nav a[aria-current]{text-decoration:underline}
@@ -78,8 +79,9 @@ div.face,span.face{display:grid;place-items:center;text-align:center;border:1px 
 .ask{width:min(700px,100%);padding:0 20px 28px;display:flex;flex-direction:column;gap:20px;text-align:center;position:relative}
 .ask h1{font-size:clamp(34px,5.4vw,56px);line-height:1.08}
 .ask .in{min-height:52px;text-align:center}
+#friend:empty{display:none}
 .tonight{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}.tonight>span{display:flex;flex-direction:column}.tonight .serif{font-size:21px;line-height:1.25}
-.moon{width:44px;height:44px;flex:none}.moon circle{fill:var(--dark);stroke:var(--line);stroke-width:.05}.moon path{fill:var(--lit)}
+.moon{width:44px;height:44px;flex:none}.moon circle{fill:var(--dark);stroke:var(--rim);stroke-width:.06}.moon path{fill:var(--lit)}
 .spreads{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px}
 .spreads button{background:none;border:0;border-bottom:2px solid transparent;min-height:44px;padding:0 2px}
 .spreads [aria-pressed=true]{border-color:var(--ac)}
@@ -134,8 +136,8 @@ small,.small{font-size:15px;line-height:1.4}
 .mine{border-left:3px solid var(--ac);padding-left:16px;margin:6px 0}.mine h3{font:600 15px/1.4 Figtree,Arial,sans-serif}.mine p{white-space:pre-wrap;overflow-wrap:anywhere}
 .pick>span:last-child,.slots span,.places .small,.spreads button{overflow-wrap:anywhere}
 .plan{width:min(640px,100%);margin:0 auto}
-.plan fieldset{border:0;padding:0;margin:0;min-width:0}.plan ol{list-style:none;padding:0;display:grid;gap:10px}
-.plan li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center}.plan .link:disabled{visibility:hidden}
+.plan fieldset{border:0;padding:0;margin:0;min-width:0}.plan fieldset ol{list-style:none;padding:0;display:grid;gap:10px}
+.plan fieldset li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center}.plan .link:disabled{visibility:hidden}
 .plan #planmsg:empty,#savemsg:empty{display:none}
 .past+.past{margin-top:-24px}
 .steps{padding-left:22px;margin:10px 0;display:grid;gap:6px}#shared:empty{display:none}

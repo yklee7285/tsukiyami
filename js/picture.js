@@ -4,7 +4,7 @@ import { moonPath } from './moon.js';
 const W = 1080, EDGE = 64;
 const load = (src) => new Promise((done) => { const i = new Image(); i.onload = () => done(i); i.onerror = () => done(null); i.src = src; });
 
-// cards: [{ src, name, r, place }]. colors: { bg, ink, sub, ac, panel, lit, dark }. Returns a PNG blob.
+// cards: [{ src, name, r, place }]. colors: { bg, ink, sub, ac, panel, lit, dark, rim }. Returns a PNG blob.
 export async function drawReading({ title, under, angle, cards, colors }) {
   const n = cards.length, cols = n < 4 ? n : n === 4 ? 2 : n < 10 ? 3 : n < 13 ? 4 : n < 26 ? 5 : 8;
   const fonts = Promise.all(['400 50px Marcellus', '400 26px Figtree', '600 26px Figtree'].map((f) => document.fonts.load(f, title))).catch(() => {});
@@ -51,5 +51,6 @@ export async function drawReading({ title, under, angle, cards, colors }) {
   print(['Tsukiyami'], g.font, colors.ink, W / 2 + 22, H - 74, 0);
   g.translate(W / 2 - mark / 2 - 8, H - 58); g.scale(15, 15);
   g.fillStyle = colors.dark; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.fillStyle = colors.lit; g.fill(new Path2D(moonPath(angle)));
+  g.strokeStyle = colors.rim; g.lineWidth = 0.1; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.stroke();
   return new Promise((done, fail) => canvas.toBlob((b) => (b ? done(b) : fail(new Error('No picture'))), 'image/png'));
 }
