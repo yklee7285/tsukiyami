@@ -5,7 +5,7 @@
 
 .t0{--ac:#cbaaf6;--bg:#150b21;--panel:#291843;--ink:#f6f1f7;--sub:#c3b5d1;--line:#4b3568;--on:#150b21}
 .t1{--ac:#ffa59e;--bg:#1c090b;--panel:#3b1518;--ink:#f9f1f1;--sub:#d6b8b8;--line:#64302f;--on:#1c090b}
-.t2{--ac:#ffa3cf;--bg:#200a17;--panel:#42162f;--ink:#f9f1f5;--sub:#d8b7c8;--line:#6c3151;--on:#200a17}
+.t2{--ac:#fedfdd;--bg:#200a17;--panel:#42162f;--ink:#f9f1f5;--sub:#d8b7c8;--line:#6c3151;--on:#200a17}
 
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
