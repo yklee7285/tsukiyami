@@ -16,3 +16,8 @@ Card pictures are by Pamela Colman Smith, 1909, public domain. The fonts are Mar
 
 - A reading can hold up to 10 extra cards (`extras`), a friend's name (`who`) and a "how it turned out" note (`outcome`). Older saved readings and backups still open.
 - A share link (`#/shared/...`) holds the name, question, date and cards inside the address itself. Nothing is uploaded, and the notes are never included. Anyone who has the link can read what it holds.
+
+## Your own notes, spreads and days
+
+- Notes on a card (`tsukiyami-card-notes`), your own spreads (`tsukiyami-spreads`) and past cards of the day (`tsukiyami-days`) are kept in the browser and in the backup file. Older backups still work.
+- A reading keeps its own copy of a home-made spread (`layout`), so editing or deleting the spread doesn't change it. A share link includes that copy, and none of the notes.

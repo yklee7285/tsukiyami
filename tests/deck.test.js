@@ -36,9 +36,9 @@ const reading = (x = {}) => ({ id: 'a1', date: '2026-12-30', spread: 'three', qu
 test('a journal survives a backup and a restore', () => {
   assert.ok(store.putReading(reading()));
   const copy = store.exportJournal();
-  assert.deepEqual(store.importJournal(copy), { added: 0, skipped: 1, bad: 0, saved: true });
+  assert.deepEqual(store.importJournal(copy), { added: { readings: 0, spreads: 0, cardNotes: 0, days: 0 }, skipped: 1, bad: 0, saved: true });
   mem.clear();
-  assert.equal(store.importJournal(copy).added, 1);
+  assert.equal(store.importJournal(copy).added.readings, 1);
   assert.deepEqual(store.loadJournal(), [reading()]);
 });
 test('broken readings and files are refused', () => {
@@ -61,6 +61,45 @@ test('a share link keeps the reading and leaves private notes out', () => {
   assert.equal(back.notes + back.outcome, '');
   assert.ok(!Buffer.from(code, 'base64url').toString().includes('"N"'));
   for (const x of ['', 'zzz', code.slice(0, 20), '%%']) assert.equal(store.fromLink(x), null, x);
+});
+
+const moon = { id: 'my-1', name: 'New moon', positions: ['Let go', 'Welcome', 'Help'] };
+const mine = () => reading({ spread: 'mine', layout: { name: moon.name, positions: moon.positions } });
+test('a reading keeps its home-made spread after the spread is deleted, and in a share link', () => {
+  mem.clear();
+  store.putSpread(moon); store.putReading(mine());
+  store.putSpread({ ...moon, positions: ['Only one'] }); store.removeSpread(moon.id);
+  assert.deepEqual(store.loadSpreads(), []);
+  assert.deepEqual(store.loadJournal(), [mine()]);
+  mem.clear();
+  assert.deepEqual(store.fromLink(store.toLink(mine())).layout, mine().layout);
+});
+test('broken home-made spreads are refused', () => {
+  for (const layout of [undefined, {}, { name: ' ', positions: ['a', 'b', 'c'] }, { name: 'x', positions: ['a'] }, { name: 'x', positions: [{}, 1, 'c'] }]) assert.equal(store.cleanReading({ ...mine(), layout }), null);
+  assert.equal(store.cleanLayout({ name: 'x', positions: Array(13).fill('a') }), null);
+  assert.equal(store.cleanLayout({ name: 'x', positions: ['a', ' ', ''] }).positions.length, 1);
+});
+test('past cards of the day are kept, starting with the one from an earlier version', () => {
+  mem.clear();
+  mem.set('tsukiyami-day', JSON.stringify({ date: '2026-01-02', id: 'cups-08' }));
+  assert.equal(store.cardOfTheDay(() => 'major-17'), 'major-17');
+  assert.equal(store.cardOfTheDay(() => 'major-01'), 'major-17');
+  assert.ok(store.putDayNote('2026-01-02', 'calm'));
+  assert.deepEqual(store.loadDays(), [{ date: store.today(), id: 'major-17', note: '' }, { date: '2026-01-02', id: 'cups-08', note: 'calm' }]);
+});
+test('a backup holds spreads, card notes and days, and never replaces what is here', () => {
+  mem.clear();
+  store.putSpread(moon); store.putCardNote('cups-08', 'walk away'); store.putCardNote('nope', 'x'); store.cardOfTheDay(() => 'major-17'); store.putDayNote(store.today(), 'good');
+  const copy = store.exportJournal();
+  assert.ok(!store.toLink(reading()).includes(Buffer.from('walk').toString('base64url')));
+  mem.clear();
+  store.cardOfTheDay(() => 'major-17');
+  assert.deepEqual(store.importJournal(copy), { added: { readings: 0, spreads: 1, cardNotes: 1, days: 0 }, skipped: 1, bad: 0, saved: true });
+  assert.equal(store.loadDays()[0].note, 'good');
+  store.putCardNote('cups-08', 'mine'); store.importJournal(copy);
+  assert.deepEqual(store.loadCardNotes(), { 'cups-08': 'mine' });
+  store.putCardNote('cups-08', ' ');
+  assert.deepEqual(store.loadCardNotes(), {});
 });
 
 test('card data has the agreed shape', () => {
