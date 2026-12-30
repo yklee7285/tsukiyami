@@ -1,4 +1,4 @@
-import { DECK, SUITS, RANKS, SPREADS, byId, position, shuffle, randomBelow, summarise, readLine } from './deck.js';
+import { DECK, SUITS, RANKS, SPREADS, LOOKS, byId, position, shuffle, randomBelow, summarise, readLine } from './deck.js';
 import * as store from './store.js';
 
 const $ = (id) => document.getElementById(id), main = $('main');
@@ -11,11 +11,14 @@ let INFO = new Map(); // card id -> its meanings, once data/cards.json has loade
 const info = (id) => INFO.get(id) ?? {};
 const side = (id, r) => info(id)[r ? 'reversed' : 'upright'] ?? {};
 
+let look = store.loadLook(); // the deck whose pictures are shown
+document.documentElement.dataset.look = look;
+
 // A card picture, or a card with only its name on it when the picture isn't ready.
-function face(id, { r = false, cls = '', alt, big = false, lazy = false } = {}) {
-  const c = byId.get(id), label = alt ?? c.name + (r ? ', reversed' : ''), k = `face ${r ? 'rev ' : ''}${cls}`;
-  return info(id).image
-    ? `<img class="${k}" src="cards/${big ? '' : 'thumbs/'}${id}.jpg" alt="${esc(label)}" width="420" height="728"${lazy ? ' loading="lazy"' : ''}>`
+function face(id, { r = false, cls = '', alt, big = false, lazy = false, deck = look } = {}) {
+  const c = byId.get(id), label = alt ?? c.name + (r ? ', reversed' : ''), k = `face ${deck} ${r ? 'rev ' : ''}${cls}`;
+  return deck !== 'classic' || info(id).image
+    ? `<img class="${k}" src="${LOOKS[deck].dir}${big ? '' : 'thumbs/'}${id}.jpg" alt="${esc(label)}" width="420" height="728"${lazy ? ' loading="lazy"' : ''}>`
     : `<span class="${k}"${label ? ` role="img" aria-label="${esc(label)}"` : ' aria-hidden="true"'}>${esc(c.name)}</span>`;
 }
 
@@ -256,11 +259,12 @@ function card(id, r) {
   main.innerHTML = `<div class="pad stack"><div class="title"><div><p class="sub">${c.suit === 'Major' ? `Major Arcana, ${c.number}` : c.suit}</p><h1 tabindex="-1">${c.name}</h1></div>
 <div class="two" role="group" aria-label="Card direction"><button type="button" class="chip" id="up" data-act="side" data-v="" aria-pressed="${!r}">Upright</button><button type="button" class="chip" id="down" data-act="side" data-v="/reversed" aria-pressed="${r}">Reversed</button></div></div>
 <div class="wheel">${list('l', around.slice(0, half))}${face(id, { r, big: true })}${list('r', around.slice(half))}</div>
+<div class="chips looks" role="group" aria-label="Deck">${Object.entries(LOOKS).map(([k, x]) => `<button type="button" class="chip" id="look-${k}" data-act="look" data-v="${k}" aria-pressed="${k === look}">${x.name}</button>`).join('')}</div>
 ${d.advice ? `<p class="serif advice">${esc(d.advice)}</p>` : around.length ? '' : `<p class="serif advice">${esc(d.short ?? '')}</p>`}
 <div class="long"><section><label class="field" for="mynote" style="margin:0">What it means to you</label><textarea class="in" id="mynote" rows="3" maxlength="5000" data-card="${id}" placeholder="Write your own meaning. It shows whenever this card comes up in a reading.">${esc(store.cardNote(id))}</textarea><p class="small" id="savemsg" role="status"></p></section>
 ${part('What it means', p(d.core, 'lead') || '<p class="sub">The full meaning for this card is coming soon.</p>')}${notes.length ? `<div class="three">${notes.map(([t, x]) => `<div><h3>${t}</h3>${p(x)}</div>`).join('')}</div>` : ''}
-${part('Traditional and modern', p(all.traditional) + p(all.modern))}${part('Symbols in the picture', p(all.symbols))}
-${part('Sources', (sources.length ? `<ul class="sub">${sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul>` : '') + (all.image ? '<p class="sub">Picture by Pamela Colman Smith, 1909, public domain.</p>' : ''))}
+${part('Traditional and modern', p(all.traditional) + p(all.modern))}${part(look === 'classic' ? 'Symbols in the picture' : 'Symbols in the 1909 picture', p(all.symbols))}
+${part('Sources', (sources.length ? `<ul class="sub">${sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul>` : '') + (look !== 'classic' || all.image ? `<p class="sub">${LOOKS[look].credit}${LOOKS[look].source ? ` <a href="${LOOKS[look].source}" target="_blank" rel="noopener noreferrer">See the scans</a>` : ''}</p>` : ''))}
 <nav class="turn rule" aria-label="Nearby cards">${near(i - 1, 'Previous')}${near(i + 1, 'Next')}</nav></div></div>`;
 }
 
@@ -294,12 +298,11 @@ function listEntries(all = store.loadJournal()) {
 
 // ---- Decks ----
 function decks() {
-  const blank = '<div class="slot"></div>'.repeat(3);
-  main.innerHTML = `<div class="pad stack" style="gap:32px"><h1 tabindex="-1">Choose your deck</h1><div class="decks">
-<article><div class="trio">${['major-01', 'major-19', 'major-16'].map((id) => face(id)).join('')}</div><h2>Classic 1909</h2><p class="sub">Pamela Colman Smith’s pictures. The most widely used deck, and the one most meanings are written for.</p><p class="accent" style="font-weight:600">In use</p></article>
-<article><div class="trio" aria-hidden="true">${blank}</div><h2>Sola Busca, 1491</h2><p class="sub">A complete 78-card deck from Renaissance Italy.</p><p class="sub" style="font-weight:600">Coming later</p></article>
-<article><div class="trio" aria-hidden="true">${blank}</div><h2>Marseille</h2><p class="sub">The older French pattern with plain number cards.</p><p class="sub" style="font-weight:600">Coming later</p></article></div></div>`;
+  main.innerHTML = `<div class="pad stack" style="gap:32px"><h1 tabindex="-1">Choose your deck</h1><p class="sub" style="margin-top:-16px">This changes the pictures everywhere on the site. The meanings stay the same.</p><div class="decks">
+${Object.entries(LOOKS).map(([k, d]) => `<article><div class="trio">${d.show.map((id) => face(id, { deck: k })).join('')}</div><h2 id="deck-${k}">${d.name}</h2><p class="sub">${d.about}</p><button type="button" class="btn ${k === look ? '' : 'quiet'}" id="look-${k}" data-act="look" data-v="${k}" aria-pressed="${k === look}" aria-describedby="deck-${k}">${k === look ? 'In use' : 'Use this deck'}</button></article>`).join('')}</div><p class="small" id="savemsg" role="status"></p></div>`;
 }
+// Returns false when the choice can't be remembered. It still applies until the page is closed.
+function setLook(k) { look = k; document.documentElement.dataset.look = k; return store.saveLook(k); }
 function missing(text, href, label) { main.innerHTML = `<div class="pad stack" style="align-items:start"><h1 tabindex="-1">${text}</h1><a class="btn" href="${href}">${label}</a></div>`; }
 
 // ---- What each button does ----
@@ -362,6 +365,12 @@ const act = {
     store.removeReading(shown.id); shown = null; location.hash = '#/journal';
   },
   libsuit(v) { lib.suit = v; main.querySelectorAll('[data-act=libsuit]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); say(listCards() + ' cards'); },
+  look(v) {
+    const ok = setLook(v), at = scrollY;
+    route(); scrollTo(0, at); $('look-' + v).focus({ preventScroll: true });
+    if ($('savemsg')) $('savemsg').textContent = ok ? '' : NOSAVE;
+    say(`${LOOKS[v].name} is in use.`);
+  },
   side(v) { const id = location.hash.split('/')[2]; history.replaceState(null, '', `#/card/${id}${v}`); card(id, !!v); $(v ? 'down' : 'up').focus({ preventScroll: true }); },
   export() {
     const url = URL.createObjectURL(new Blob([store.exportJournal()], { type: 'application/json' })), a = document.createElement('a');
