@@ -11,3 +11,8 @@ Run it with `npm start`, then open http://localhost:8000. Test it with `npm test
 Journals are saved only in each visitor's browser. Nothing is sent anywhere, and none of it belongs in this repository.
 
 Card pictures are by Pamela Colman Smith, 1909, public domain. The fonts are Marcellus and Figtree, under the licences in `fonts/`.
+
+## Readings: extra cards, friends and sharing
+
+- A reading can hold up to 10 extra cards (`extras`), a friend's name (`who`) and a "how it turned out" note (`outcome`). Older saved readings and backups still open.
+- A share link (`#/shared/...`) holds the name, question, date and cards inside the address itself. Nothing is uploaded, and the notes are never included. Anyone who has the link can read what it holds.
