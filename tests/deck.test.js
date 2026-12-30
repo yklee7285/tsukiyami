@@ -32,7 +32,7 @@ test('the summary matches the cards', () => {
   assert.match(summarise([{ id: 'cups-01', r: true }, { id: 'cups-02', r: true }, { id: 'wands-03' }]), /No Major.*Cups lead.*Most cards are reversed/);
 });
 
-const reading = (x = {}) => ({ id: 'a1', date: '2026-12-30', spread: 'three', question: 'Q', notes: 'N', own: false, cards: [{ id: 'cups-08', r: true }, { id: 'major-09', r: false }, { id: 'major-17', r: false }], ...x });
+const reading = (x = {}) => ({ id: 'a1', date: '2026-12-30', spread: 'three', question: 'Q', who: 'Mei', notes: 'N', outcome: 'O', own: false, rev: true, extras: [{ id: 'swords-03', r: true }], cards: [{ id: 'cups-08', r: true }, { id: 'major-09', r: false }, { id: 'major-17', r: false }], ...x });
 test('a journal survives a backup and a restore', () => {
   assert.ok(store.putReading(reading()));
   const copy = store.exportJournal();
@@ -45,6 +45,22 @@ test('broken readings and files are refused', () => {
   for (const x of [null, {}, reading({ spread: 'toString' }), reading({ cards: [{ id: 'nope' }] }), reading({ spread: 'one' }), reading({ cards: Array(3).fill({ id: 'cups-08' }) })]) assert.equal(store.cleanReading(x), null);
   assert.equal(store.importJournal('not json'), null);
   assert.equal(store.importJournal('{"readings":[]}'), null);
+});
+
+test('readings from version 1 still open', () => {
+  const { who, outcome, rev, extras, ...old } = reading();
+  assert.deepEqual(store.cleanReading(old), reading({ who: '', outcome: '', extras: [] }));
+});
+test('repeated or unknown extra cards are dropped', () => {
+  assert.deepEqual(store.cleanReading(reading({ extras: [{ id: 'cups-08' }, { id: 'nope' }, null, { id: 'wands-01' }, { id: 'wands-01' }] })).extras, [{ id: 'wands-01', r: false }]);
+});
+test('a share link keeps the reading and leaves private notes out', () => {
+  const r = reading({ question: 'Où aller? 月 🌙', who: '美' }), code = store.toLink(r), back = store.fromLink(code);
+  assert.match(code, /^[\w-]+$/);
+  assert.deepEqual([back.question, back.who, back.cards, back.extras, back.date], [r.question, r.who, r.cards, r.extras, r.date]);
+  assert.equal(back.notes + back.outcome, '');
+  assert.ok(!Buffer.from(code, 'base64url').toString().includes('"N"'));
+  for (const x of ['', 'zzz', code.slice(0, 20), '%%']) assert.equal(store.fromLink(x), null, x);
 });
 
 test('card data has the agreed shape', () => {
