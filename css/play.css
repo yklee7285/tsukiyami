@@ -1,0 +1,25 @@
+/* The small playful touches. See js/play.js. */
+.rabbit{display:block;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rabbit .edge{fill:var(--rim);stroke:var(--rim);stroke-width:3;stroke-linejoin:round}
+.rabbit .fur{fill:var(--lit)}.rabbit .tint{fill:#e58fa3;opacity:.6}
+.rabbit .ink{fill:#3a1730}.rabbit .line{fill:none;stroke:#3a1730;stroke-width:2;stroke-linecap:round}
+.loaf{width:132px}
+
+/* The rabbit sits in the fan like a card does, one step further out from the middle */
+.burrow{position:absolute;left:50%;top:14px;--tall:96px;width:78px;height:var(--tall);margin:calc(var(--tall)*-.62) 0 0 -39px;transform-origin:50% calc(var(--pivot) + var(--tall)*.8);transform:rotate(calc(var(--f)*var(--span)))}
+.burrow .rabbit{width:100%;height:100%}
+
+.star{position:fixed;z-index:8;width:16px;height:16px;margin:-8px 0 0 -8px;pointer-events:none;background:var(--ac);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+
+.moonplay{padding:0;border:0;background:none;border-radius:50%;flex:none}.moonplay .moon{display:block}
+.wheel{perspective:900px}.wheel>.face[data-act]{cursor:pointer}
+
+@media(prefers-reduced-motion:no-preference){
+  .wheel>.face{transition:rotate .2s ease-out}
+  .moonplay:active{scale:.92}
+  .draw .fan button.back:focus-visible,.draw .fan button.back:active{translate:calc(sin(var(--f)*var(--span))*11px) calc(cos(var(--f)*var(--span))*-11px)}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+  .fan .back:not(:disabled):hover{translate:calc(sin(var(--f)*var(--span))*11px) calc(cos(var(--f)*var(--span))*-11px)}
+}
+@media(max-width:700px){.burrow{--tall:54px;width:45px;margin:calc(var(--tall)*-.74) 0 0 -22px;transform-origin:50% calc(var(--pivot) + var(--tall)*.74)}}
