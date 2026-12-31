@@ -36,3 +36,8 @@ The 1909 card pictures are by Pamela Colman Smith, public domain. The other two 
 - After changing `favicon.svg`, run `node scripts/make_icons.cjs` to remake the app icons.
 - `js/picture.js` draws a reading as a PNG in the browser. The notes are never in it.
 - Practice results (`tsukiyami-practice`) are kept in the browser and in the backup file.
+
+## Small touches
+
+- `js/play.js` and `css/play.css` hold the moon rabbit, the stars, the moon that plays its month and the way cards move. The site works the same without them.
+- They never block a tap or make a sound, and they stay still when the device asks for less motion.

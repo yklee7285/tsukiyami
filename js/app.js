@@ -1,6 +1,7 @@
 import { DECK, SUITS, RANKS, SPREADS, LOOKS, byId, position, shuffle, randomBelow, summarise, readLine } from './deck.js';
 import * as store from './store.js';
 import { moonOn, nextMoon, moonPath } from './moon.js';
+import * as play from './play.js';
 
 const $ = (id) => document.getElementById(id), main = $('main');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -47,7 +48,7 @@ const spreadLinks = () => (ask.who || $('who') ? '' : '<button type="button" cla
 
 function tonight() {
   const now = store.today(), m = moonOn(now), next = nextMoon(now);
-  return `<p class="tonight">${moonIcon(m)}<span><span class="serif">${moonName(m)} tonight</span><span class="sub small">${m.lit}% lit${next ? `. ${next.name} on ${new Date(next.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}` : ''}</span></span></p>`;
+  return `<p class="tonight">${play.calm() ? moonIcon(m) : `<button type="button" class="moonplay" data-act="moon" aria-label="Play the moon’s month">${moonIcon(m)}</button>`}<span><span class="serif">${moonName(m)} tonight</span><span class="sub small">${m.lit}% lit${next ? `. ${next.name} on ${new Date(next.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}` : ''}</span></span></p>`;
 }
 const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
@@ -64,11 +65,12 @@ function home() {
 <div class="pair"><button class="btn" type="submit">Shuffle the deck</button><button class="btn quiet" type="button" data-act="own">I drew my own cards</button></div>
 <div class="pair" id="spreadlinks" style="gap:0 24px">${spreadLinks()}</div></form>
 <a class="day rule" href="#/card/${day}">${face(day, { alt: '' })}<span><span class="sub small">Card of the day</span><span class="serif">${byId.get(day).name}</span><span class="accent">${esc(side(day).short)}</span></span></a><a class="past" href="#/days">Add a note, or see past cards</a>${installed() ? '' : '<a class="past" href="#/install">Put Tsukiyami on your phone</a>'}</div>`;
+  play.hideRabbit(main.querySelector('.fan'));
 }
 
 // ---- Read: draw ----
 let table = null;
-const deal = () => { table = { deck: shuffle(), picks: [], spread: spreadOf(ask.spread), q: ask.q.trim(), who: ask.who.trim(), rev: table?.rev ?? true, fresh: -1 }; };
+const deal = () => { table = { deck: shuffle(), picks: [], spread: spreadOf(ask.spread), q: ask.q.trim(), who: ask.who.trim(), rev: table?.rev ?? true, fresh: -1, dealt: true }; };
 const drawn = () => table.picks.map((i) => ({ id: table.deck[i].id, r: table.rev && table.deck[i].r }));
 
 function draw() {
@@ -84,7 +86,8 @@ function draw() {
 <div class="fan" role="group" aria-label="Face-down deck"${!left && P.length > 5 ? ' hidden' : ''}>${fan(size, (i, s) => `<button type="button" class="back ${table.picks.includes(i) ? 'gone' : ''}" style="${s}" data-act="pick" data-v="${i}" aria-label="Face-down card ${i + 1}"${left ? '' : ' disabled'}></button>`)}</div>
 <div class="controls"><button type="button" class="switch" id="rev" data-act="rev" aria-pressed="${table.rev}"><span>Reversed cards</span><b>${table.rev ? 'On' : 'Off'}</b></button>
 <div class="two">${left ? '<button type="button" class="btn" data-act="auto">Draw for me</button>' : '<button type="button" class="btn" id="go" data-act="read">Read the cards</button>'}<button type="button" class="btn quiet" id="again" data-act="again">Shuffle again</button></div></div></div>`;
-  table.fresh = -1;
+  if (table.dealt) play.shuffleFan(main.querySelector('.fan'));
+  table.fresh = -1; table.dealt = false;
   return status;
 }
 function take(list) {
@@ -277,6 +280,9 @@ ${part('What it means', p(d.core, 'lead') || '<p class="sub">The full meaning fo
 ${part('Traditional and modern', p(all.traditional) + p(all.modern))}${part(look === 'classic' ? 'Symbols in the picture' : 'Symbols in the 1909 picture', p(all.symbols))}
 ${part('Sources', (sources.length ? `<ul class="sub">${sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}</ul>` : '') + (look !== 'classic' || all.image ? `<p class="sub">${LOOKS[look].credit}${LOOKS[look].source ? ` <a href="${LOOKS[look].source}" target="_blank" rel="noopener noreferrer">See the scans</a>` : ''}</p>` : ''))}
 <nav class="turn rule" aria-label="Nearby cards">${near(i - 1, 'Previous')}${near(i + 1, 'Next')}</nav></div></div>`;
+  // Tapping the picture turns it, like the two buttons above it do.
+  const big = main.querySelector('.wheel>.face');
+  big.dataset.act = 'side'; big.dataset.v = r ? '' : '/reversed'; play.lean(big);
 }
 
 // ---- Journal ----
@@ -303,7 +309,7 @@ function listEntries(all = store.loadJournal()) {
   const q = jq.trim().toLowerCase();
   const hits = all.map((r, i) => [r, i]).filter(([r]) => [r.question, moonName(moonOn(r.date)), layoutOf(r).name, r.who, r.notes, r.outcome, ...everyCard(r).map((c) => byId.get(c.id).name)].join(' ').toLowerCase().includes(q))
     .sort((a, b) => b[0].date.localeCompare(a[0].date) || b[1] - a[1]).map((x) => x[0]);
-  $('entries').innerHTML = !all.length ? '<div class="empty rule"><p>Readings you save will appear here.</p><a class="btn" href="#/">Start a reading</a></div>'
+  $('entries').innerHTML = !all.length ? `<div class="empty rule">${play.sleepingRabbit()}<p>Readings you save will appear here.</p><a class="btn" href="#/">Start a reading</a></div>`
     : hits.length ? hits.map((r) => `<a class="entry" href="#/journal/${r.id}"><span class="faces">${r.cards.slice(0, 3).map((c) => face(c.id, { r: c.r })).join('')}</span><span class="words"><span class="sub small">${dayAndMoon(r.date)}${r.who ? `, for ${esc(r.who)}` : ''}${everyCard(r).length > 3 ? `, ${everyCard(r).length} cards` : ''}</span><span class="serif">${esc(r.question) || esc(layoutOf(r).name)}</span>${r.notes ? `<span class="clip">${esc(r.notes)}</span>` : ''}${r.outcome ? `<span class="clip sub">How it turned out: ${esc(r.outcome)}</span>` : ''}</span></a>`).join('') : '<p>No reading matches. Try a shorter word.</p>';
 }
 
@@ -314,7 +320,7 @@ ${Object.entries(LOOKS).map(([k, d]) => `<article><div class="trio">${d.show.map
 }
 // Returns false when the choice can't be remembered. It still applies until the page is closed.
 function setLook(k) { look = k; document.documentElement.dataset.look = k; return store.saveLook(k); }
-function missing(text, href, label) { main.innerHTML = `<div class="pad stack" style="align-items:start"><h1 tabindex="-1">${text}</h1><a class="btn" href="${href}">${label}</a></div>`; }
+function missing(text, href, label) { main.innerHTML = `<div class="pad stack" style="align-items:start">${play.sleepingRabbit()}<h1 tabindex="-1">${text}</h1><a class="btn" href="${href}">${label}</a></div>`; }
 
 function saveFile(file) {
   const url = URL.createObjectURL(file), a = document.createElement('a');
@@ -396,6 +402,7 @@ function install() {
 
 // ---- What each button does ----
 const act = {
+  moon(_, b) { play.playMoon(b.firstElementChild, moonOn(store.today()).angle); },
   spread(v) { ask.spread = v; main.querySelectorAll('[data-act=spread]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); $('spreadlinks').innerHTML = spreadLinks(); },
   newspread(v) { plan = blankPlan(v); location.hash = '#/spread'; },
   editspread() { plan = null; location.hash = '#/spread/' + ask.spread; },
@@ -428,7 +435,7 @@ const act = {
   save() {
     shown.notes = $('note').value;
     if (!store.putReading(shown)) { $('acts').insertAdjacentHTML('beforeend', `<p class="small">${NOSAVE}</p>`); return; }
-    savedNow = true; $('acts').innerHTML = readingActs(true); $('after').innerHTML = outcomeField(shown); $('see').focus({ preventScroll: true });
+    savedNow = true; $('acts').innerHTML = readingActs(true); $('after').innerHTML = outcomeField(shown); $('see').focus({ preventScroll: true }); play.stars($('see'));
   },
   more() { adding = true; addMsg = ''; $('add').innerHTML = addPanel(); $('extra').focus(); },
   nomore() { adding = false; $('add').innerHTML = addPanel(); $('more').focus(); },
@@ -480,7 +487,7 @@ const act = {
   stop() { prac.run = null; repractice(); },
   reveal() { prac.run.open = true; repractice('knew'); say(side(prac.run.left[0].id, prac.run.left[0].r).short); },
   knew(v) { answer(!!v); const c = prac.run.left.shift(); if (!v) prac.run.left.push(c); nextQuestion(); repractice(); },
-  choose(v) { const run = prac.run, right = v === run.left[0].id; run.picked = v; run.open = true; answer(right); repractice('next'); say(right ? 'Right.' : 'Not this one. It means: ' + side(run.left[0].id, run.left[0].r).short); },
+  choose(v) { const run = prac.run, right = v === run.left[0].id; run.picked = v; run.open = true; answer(right); repractice('next'); if (right) play.stars($('choice-' + v)); say(right ? 'Right.' : 'Not this one. It means: ' + side(run.left[0].id, run.left[0].r).short); },
   next() { prac.run.left.shift(); nextQuestion(); repractice(); },
   async getapp(_, b) { const q = askInstall; askInstall = null; b.hidden = true; await q?.prompt(); },
   libsuit(v) { lib.suit = v; main.querySelectorAll('[data-act=libsuit]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); say(listCards() + ' cards'); },
@@ -491,7 +498,7 @@ const act = {
     if ($('savemsg')) $('savemsg').textContent = ok ? '' : NOSAVE;
     say(`${LOOKS[v].name} is in use.`);
   },
-  side(v) { const id = location.hash.split('/')[2]; history.replaceState(null, '', `#/card/${id}${v}`); card(id, !!v); $(v ? 'down' : 'up').focus({ preventScroll: true }); },
+  side(v) { const id = location.hash.split('/')[2]; history.replaceState(null, '', `#/card/${id}${v}`); card(id, !!v); play.turnCard(main.querySelector('.wheel>.face'), !!v); $(v ? 'down' : 'up').focus({ preventScroll: true }); },
   export() { saveFile(new File([store.exportJournal()], `tsukiyami-journal-${store.today()}.json`, { type: 'application/json' })); },
   import() { $('file').click(); },
 };
