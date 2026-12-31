@@ -19,16 +19,44 @@ export const LOOKS = {
   marseille: { name: 'Marseille', dir: 'cards/marseille/', show: ['major-01', 'major-19', 'major-17'], about: 'The older French pattern, printed by Jean Dodal in Lyon in the early 1700s. Most number cards show only the suit’s symbols, with no scene.', credit: 'Picture by Jean Dodal, Lyon, early 1700s, public domain.', source: 'https://commons.wikimedia.org/wiki/Category:Tarot_de_Marseille_-_Jean_Dodal' },
 };
 
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
 // Each position is [name, what it stands for].
 export const SPREADS = {
   one: { name: 'One card', option: 'One card', positions: [['Your card', 'What to keep in mind']] },
   three: { name: 'Past, present, future', option: 'Past, present, future', positions: [['Past', 'What led here'], ['Present', 'What is happening now'], ['Future', 'Where this is heading if nothing changes']] },
   love: { name: 'Relationship', option: 'Relationship, 5 cards', positions: [['You', 'What you bring'], ['Them', 'What they seem to bring'], ['Between you', 'What holds you together'], ['The strain', 'What gets in the way'], ['Next', 'What would help from here']] },
   celtic: { name: 'Celtic Cross', option: 'Celtic Cross, 10 cards', positions: [['Present', 'The heart of the matter'], ['Challenge', 'What crosses you'], ['Foundation', 'What lies underneath'], ['Recent past', 'What is fading'], ['Aim', 'What you are reaching for'], ['Near future', 'What is approaching'], ['You', 'How you see yourself here'], ['Around you', 'Other people and surroundings'], ['Hopes and fears', 'What you want or dread'], ['Outcome', 'Where this tends to lead']] },
-  newmoon: { name: 'New moon', option: 'New moon, 4 cards', positions: [['Where you are', 'What this new start grows from'], ['Make room', 'What to clear out of the way'], ['Begin', 'What to start now'], ['Look after', 'What will help it grow']] },
-  fullmoon: { name: 'Full moon', option: 'Full moon, 4 cards', positions: [['In the light', 'What is clear now'], ['In the shadow', 'What you have not wanted to see'], ['Let go', 'What has run its course'], ['Keep', 'What is worth holding on to']] },
+  week: { name: 'Weekly check-in', option: 'Weekly check-in, 4 cards', more: true, positions: [['Last week', 'What to take from it'], ['This week', 'What it asks of you'], ['Watch for', 'What could trip you up'], ['Look after yourself', 'What will keep you steady']] },
+  choice: { name: 'Two options', option: 'Two options, 5 cards', more: true, positions: [['The choice', 'What this is really about'], ['First option', 'What it offers'], ['Where it leads', 'How the first option tends to go'], ['Second option', 'What it offers'], ['Where that leads', 'How the second option tends to go']] },
+  work: { name: 'Work', option: 'Work, 5 cards', more: true, positions: [['Where you are', 'Your work as it stands'], ['Your strength', 'What you do well here'], ['The obstacle', 'What is in the way'], ['Not yet seen', 'What you may be missing'], ['Next step', 'What to do now']] },
+  year: { name: 'Year ahead', option: 'Year ahead, 12 cards', more: true, positions: MONTHS.map((m) => [m, 'The card for ' + m]) },
+  newmoon: { name: 'New moon', option: 'New moon, 4 cards', more: true, positions: [['Where you are', 'What this new start grows from'], ['Make room', 'What to clear out of the way'], ['Begin', 'What to start now'], ['Look after', 'What will help it grow']] },
+  fullmoon: { name: 'Full moon', option: 'Full moon, 4 cards', more: true, positions: [['In the light', 'What is clear now'], ['In the shadow', 'What you have not wanted to see'], ['Let go', 'What has run its course'], ['Keep', 'What is worth holding on to']] },
   free: { name: 'No set spread', option: 'No set spread', positions: null },
 };
+// The year ahead starts this month, or in January when it is laid in December.
+export function yearAhead(date) {
+  let [year, month] = date.split('-').map(Number);
+  if (month === 12) { year++; month = 1; }
+  return { ...SPREADS.year, name: month === 1 ? `The year ahead, ${year}` : SPREADS.year.name, positions: MONTHS.map((_, i) => { const k = month - 1 + i, m = MONTHS[k % 12]; return [m, `The card for ${m} ${year + Math.floor(k / 12)}`]; }) };
+}
+
+// Birth and year cards, after Mary K. Greer: day + month + year, then add the digits until the number is 22 or less. 22 is the Fool.
+const addDigits = (n) => [...String(n)].reduce((a, b) => a + +b, 0);
+export function yearNumber(day, month, year) {
+  const steps = [day + month + year];
+  do steps.push(addDigits(steps.at(-1))); while (steps.at(-1) > 22);
+  return steps;
+}
+export const majorId = (n) => 'major-' + String(n % 22).padStart(2, '0');
+// The birth card, then the cards its number leads to: 18 the Moon, then 1 + 8 = 9 the Hermit.
+export function birthNumbers(day, month, year) {
+  const out = [yearNumber(day, month, year).at(-1)];
+  while (out.at(-1) > 9) out.push(addDigits(out.at(-1)));
+  return out;
+}
+
 export const position = (spread, i) => spread.positions?.[i] ?? ['Card ' + (i + 1), ''];
 
 // An unbiased random whole number from 0 to n - 1.

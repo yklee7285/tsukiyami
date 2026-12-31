@@ -36,3 +36,10 @@ The 1909 card pictures are by Pamela Colman Smith, public domain. The other two 
 - After changing `favicon.svg`, run `node scripts/make_icons.cjs` to remake the app icons.
 - `js/picture.js` draws a reading as a PNG in the browser. The notes are never in it.
 - Practice results (`tsukiyami-practice`) are kept in the browser and in the backup file.
+
+## New Year, looking back and pairs
+
+- `#/year` shows the birth card and year card. The sums are in `js/deck.js`; the birthday (`tsukiyami-birthday`) stays in the browser and isn't in the backup file.
+- The home page asks about one reading that is at least 14 days old and has no "how it turned out" note. "Not now" stops it for a week (`tsukiyami-quiet`). `#/months` sums up each month.
+- `js/pairs.js` holds the meanings for cards that appear together, in our own words, each with its source.
+- Spreads marked `more` in `js/deck.js` sit behind "More spreads" on the home page.

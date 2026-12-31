@@ -2,7 +2,8 @@ process.env.TZ = 'UTC';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
-import { DECK, byId, SPREADS, LOOKS, shuffle, readCard, readLine, summarise } from '../js/deck.js';
+import { DECK, byId, SPREADS, LOOKS, shuffle, readCard, readLine, summarise, yearAhead, yearNumber, birthNumbers, majorId } from '../js/deck.js';
+import { PAIRS, SOURCES, together } from '../js/pairs.js';
 import { moonOn, nextMoon, moonPath } from '../js/moon.js';
 
 const mem = new Map();
@@ -160,4 +161,40 @@ test('every file kept for offline use exists, and every script is in the list', 
   const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8'), files = sw.match(/const FILES = \[([\s\S]*?)\];/)[1].match(/'[^']+'/g).map((f) => f.slice(1, -1));
   for (const f of files) assert.ok(existsSync(new URL('../' + f, import.meta.url)), f);
   for (const f of readdirSync(new URL('../js', import.meta.url))) assert.ok(files.includes('js/' + f), f);
+});
+
+test('birth and year cards follow the published examples', () => {
+  assert.deepEqual(birthNumbers(7, 4, 1969), [18, 9]); // the Moon and the Hermit, from Biddy Tarot
+  assert.deepEqual(birthNumbers(1, 1, 1988).map(majorId), ['major-19', 'major-10', 'major-01']);
+  assert.deepEqual(yearNumber(3, 4, 1990), [1997, 26, 8]);
+  for (let y = 1900; y < 2100; y++) for (const [d, m] of [[1, 1], [31, 12], [15, 6]]) assert.ok(byId.has(majorId(yearNumber(d, m, y).at(-1))));
+  assert.equal(majorId(22), 'major-00');
+  assert.equal(majorId(21), 'major-21');
+});
+test('the year ahead starts in January when laid in December', () => {
+  const names = (d) => yearAhead(d).positions;
+  assert.deepEqual([names('2026-12-31')[0], names('2026-12-31')[11]], [['January', 'The card for January 2027'], ['December', 'The card for December 2027']]);
+  assert.deepEqual([names('2027-01-01')[0][1], names('2027-06-10')[0][1], names('2027-06-10')[11][1]], ['The card for January 2027', 'The card for June 2027', 'The card for May 2028']);
+});
+test('pairs are real cards, listed once, each with a source', () => {
+  assert.equal(new Set(PAIRS.map((p) => [p[0], p[1]].sort().join())).size, PAIRS.length);
+  for (const [a, b, text, from] of PAIRS) assert.ok(byId.has(a) && byId.has(b) && a !== b && text && SOURCES[from], a + b);
+});
+test('cards that belong together are found', () => {
+  const up = (...ids) => ids.map((id) => ({ id, r: false }));
+  assert.deepEqual(together(up('major-17', 'cups-05', 'major-19')).map((x) => x.title), ['The Star and The Sun']);
+  assert.match(together([{ id: 'major-06', r: true }, { id: 'major-15', r: true }])[0].text, /Both are reversed/);
+  assert.match(together(up('cups-14', 'wands-14'))[0].text, /two Kings mean “minor counsel”/);
+  assert.doesNotMatch(together([{ id: 'cups-10', r: true }, { id: 'wands-10' }])[0].text, /Waite/);
+  assert.deepEqual(together(up('cups-05', 'wands-04', 'major-05')), []);
+});
+test('the home page asks about older readings only, and not after "not now"', () => {
+  mem.clear();
+  const old = store.today(new Date(Date.now() - 20 * 864e5));
+  store.putReading(reading({ id: 'new', date: store.today(), outcome: '' })); store.putReading(reading({ id: 'told', date: old }));
+  assert.equal(store.lookBack(() => 0), null);
+  store.putReading(reading({ id: 'old', date: old, outcome: '' }));
+  assert.equal(store.lookBack(() => 0).id, 'old');
+  store.lookBackLater();
+  assert.equal(store.lookBack(() => 0), null);
 });
