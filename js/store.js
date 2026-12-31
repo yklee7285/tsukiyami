@@ -63,6 +63,19 @@ export const removeReading = (id) => saveJournal(loadJournal().filter((r) => r.i
 export const loadLook = () => { const k = get('tsukiyami-look', 'classic'); return typeof k === 'string' && Object.hasOwn(LOOKS, k) ? k : 'classic'; };
 export const saveLook = (k) => set('tsukiyami-look', k);
 
+// The birthday for the birth and year cards: YYYY-MM-DD. It isn't in the backup file or any link.
+export const loadBirthday = () => { const d = get('tsukiyami-birthday', null); return isDate(d) ? d : ''; };
+export const saveBirthday = (d) => set('tsukiyami-birthday', d);
+
+// The home page asks about one older reading that has no "how it turned out" yet, unless the person said "not now" this week.
+export function lookBack(pick) {
+  const quiet = get('tsukiyami-quiet', null), before = today(new Date(Date.now() - 14 * 864e5));
+  if (isDate(quiet) && quiet > today()) return null;
+  const list = loadJournal().filter((r) => r.date <= before && !r.outcome.trim());
+  return list.length ? list[pick(list.length)] : null;
+}
+export const lookBackLater = () => set('tsukiyami-quiet', today(new Date(Date.now() + 7 * 864e5)));
+
 // Spreads the person made: [{ id, name, positions: ['Past', ...] }]
 const cleanSpread = (x) => { const l = cleanLayout(x); return l && typeof x.id === 'string' && /^my-[\w-]{1,64}$/.test(x.id) ? { id: x.id, ...l } : null; };
 const list = (key, clean) => { const a = get(key, []); return Array.isArray(a) ? a.map(clean).filter(Boolean) : []; };

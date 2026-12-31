@@ -41,3 +41,10 @@ The 1909 card pictures are by Pamela Colman Smith, public domain. The other two 
 
 - `js/play.js` and `css/play.css` hold the moon rabbit, the stars, the moon that plays its month and the way cards move. The site works the same without them.
 - They never block a tap or make a sound, and they stay still when the device asks for less motion.
+
+## New Year, looking back and pairs
+
+- `#/year` shows the birth card and year card. The sums are in `js/deck.js`; the birthday (`tsukiyami-birthday`) stays in the browser and isn't in the backup file.
+- The home page asks about one reading that is at least 14 days old and has no "how it turned out" note. "Not now" stops it for a week (`tsukiyami-quiet`). `#/months` sums up each month.
+- `js/pairs.js` holds the meanings for cards that appear together, in our own words, each with its source.
+- Spreads marked `more` in `js/deck.js` sit behind "More spreads" on the home page.

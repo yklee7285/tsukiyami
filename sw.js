@@ -1,7 +1,7 @@
 // Lets the site open without a connection. Pages and code come from the network when it answers, so updates show at once.
 // Pictures are kept after their first use: raise the number in PICS when a picture file changes.
 const SHELL = 'tsukiyami-shell-1', PICS = 'tsukiyami-pics-1';
-const FILES = ['./', 'css/style.css', 'css/play.css', 'js/app.js', 'js/deck.js', 'js/store.js', 'js/moon.js', 'js/picture.js', 'js/play.js', 'data/cards.json', 'favicon.svg', 'manifest.webmanifest', 'icons/icon-192.png',
+const FILES = ['./', 'css/style.css', 'css/play.css', 'js/app.js', 'js/deck.js', 'js/store.js', 'js/moon.js', 'js/pairs.js', 'js/picture.js', 'js/play.js', 'data/cards.json', 'favicon.svg', 'manifest.webmanifest', 'icons/icon-192.png',
   'fonts/marcellus-latin-400-normal.woff2', 'fonts/marcellus-latin-ext-400-normal.woff2', 'fonts/figtree-latin-wght-normal.woff2', 'fonts/figtree-latin-ext-wght-normal.woff2'];
 
 self.addEventListener('install', (e) => {

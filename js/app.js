@@ -1,4 +1,5 @@
-import { DECK, SUITS, RANKS, SPREADS, LOOKS, byId, position, shuffle, randomBelow, summarise, readLine } from './deck.js';
+import { DECK, SUITS, RANKS, SPREADS, LOOKS, byId, position, shuffle, randomBelow, summarise, readLine, yearAhead, yearNumber, birthNumbers, majorId } from './deck.js';
+import { together, pairOf, SOURCES } from './pairs.js';
 import * as store from './store.js';
 import { moonOn, nextMoon, moonPath } from './moon.js';
 import * as play from './play.js';
@@ -33,8 +34,8 @@ const NOSAVE = 'This browser won’t let the site save. A private window can cau
 // ---- Spreads: the built-in ones and the person's own ----
 const homeMade = (x, key) => ({ key, name: x.name, option: x.name, positions: x.positions.map((p) => [p, '']), mine: true });
 const allSpreads = () => [...Object.entries(SPREADS).map(([key, s]) => ({ key, ...s })), ...store.loadSpreads().map((s) => homeMade(s, s.id))];
-const spreadOf = (key) => allSpreads().find((s) => s.key === key) ?? { key: 'three', ...SPREADS.three };
-const layoutOf = (r) => (r.layout ? homeMade(r.layout) : SPREADS[r.spread]);
+const spreadOf = (key, date = store.today()) => key === 'year' ? { key, ...yearAhead(date) } : allSpreads().find((s) => s.key === key) ?? { key: 'three', ...SPREADS.three };
+const layoutOf = (r) => (r.layout ? homeMade(r.layout) : r.spread === 'year' ? yearAhead(r.date) : SPREADS[r.spread]);
 const forReading = (s) => (s.mine ? { spread: 'mine', layout: { name: s.name, positions: s.positions.map((p) => p[0]) } } : { spread: s.key });
 
 // ---- Read: home ----
@@ -46,6 +47,23 @@ const friendField = () => `<label class="field" for="who">Who is it for?</label>
 
 const spreadLinks = () => (ask.who || $('who') ? '' : '<button type="button" class="link" data-act="friend">Reading for a friend?</button>') + (spreadOf(ask.spread).mine ? '<button type="button" class="link" data-act="editspread">Edit this spread</button>' : '') + '<button type="button" class="link" data-act="newspread">Make your own spread</button>';
 
+// The less common spreads wait behind "More spreads", except on the night of their moon.
+let allShown = false;
+const spreadButtons = () => {
+  const moon = moonOn(store.today()).name, list = allSpreads().filter((s) => s.positions);
+  const show = list.filter((s) => allShown || !s.more || s.key === ask.spread || s.name === moon);
+  return show.map((s) => `<button type="button" id="spread-${s.key}" data-act="spread" data-v="${s.key}" aria-pressed="${s.key === ask.spread}">${esc(s.name)}</button>`).join('') + (show.length < list.length ? '<button type="button" class="accent" data-act="allspreads">More spreads</button>' : '');
+};
+// In December the new year is the one that matters.
+const comingYear = () => { const [y, m] = store.today().split('-').map(Number); return m === 12 ? y + 1 : y; };
+let asked; // the older reading asked about, the same one until the page is closed
+function pastReading() {
+  if (asked === undefined || (asked && !store.lookBack(() => 0))) asked = store.lookBack(randomBelow)?.id ?? null;
+  let r = asked && store.findReading(asked);
+  if (r?.outcome.trim() || (asked && !r)) { r = store.lookBack(randomBelow); asked = r?.id ?? null; }
+  return r ? `<section class="back-then rule"><p class="sub small">From your journal, ${showDate(r.date)}</p><h2>${esc(r.question) || esc(layoutOf(r).name)}</h2><p>How did it turn out?</p><div class="pair"><a class="btn quiet" href="#/journal/${r.id}/outcome">Write it down</a><button type="button" class="link" data-act="later">Not now</button></div></section>` : '';
+}
+
 function tonight() {
   const now = store.today(), m = moonOn(now), next = nextMoon(now);
   return `<p class="tonight">${play.calm() ? moonIcon(m) : `<button type="button" class="moonplay" data-act="moon" aria-label="Play the moon’s month">${moonIcon(m)}</button>`}<span><span class="serif">${moonName(m)} tonight</span><span class="sub small">${m.lit}% lit${next ? `. ${next.name} on ${new Date(next.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}` : ''}</span></span></p>`;
@@ -55,16 +73,18 @@ const installed = () => matchMedia('(display-mode: standalone)').matches || navi
 function home() {
   ask.spread = spreadOf(ask.spread).key;
   const known = DECK.filter((c) => side(c.id).short), pool = known.length ? known : DECK;
+  const festive = ['12', '01'].includes(store.today().slice(5, 7)); // the New Year block shows in December and January
   const day = store.cardOfTheDay(() => pool[randomBelow(pool.length)].id);
   main.innerHTML = `<div class="home stack" style="gap:0">
 <div class="fan" aria-hidden="true">${fan(FAN, (i, s) => `<div class="back" style="${s}"></div>`)}</div>
 <form class="ask" id="ask">${tonight()}<h1 tabindex="-1">Ask, then choose your cards</h1>
 <div><label class="field" for="q">Your question (optional)</label><input class="in round" id="q" maxlength="300" autocomplete="off" placeholder="What needs my attention?" value="${esc(ask.q)}"></div>
 <div id="friend">${ask.who ? friendField() : ''}</div>
-<div class="spreads" role="group" aria-label="Spread">${allSpreads().filter((s) => s.positions).map((s) => `<button type="button" data-act="spread" data-v="${s.key}" aria-pressed="${s.key === ask.spread}">${esc(s.name)}</button>`).join('')}</div>
+<div class="spreads" role="group" aria-label="Spread">${spreadButtons()}</div>
 <div class="pair"><button class="btn" type="submit">Shuffle the deck</button><button class="btn quiet" type="button" data-act="own">I drew my own cards</button></div>
 <div class="pair" id="spreadlinks" style="gap:0 24px">${spreadLinks()}</div></form>
-<a class="day rule" href="#/card/${day}">${face(day, { alt: '' })}<span><span class="sub small">Card of the day</span><span class="serif">${byId.get(day).name}</span><span class="accent">${esc(side(day).short)}</span></span></a><a class="past" href="#/days">Add a note, or see past cards</a>${installed() ? '' : '<a class="past" href="#/install">Put Tsukiyami on your phone</a>'}</div>`;
+${festive ? `<a class="day rule" href="#/year">${face('major-10', { alt: '' })}<span><span class="serif">Your ${comingYear()}</span><span class="accent">Your birth card, your card for the year, and a card for each month</span></span></a>` : ''}<div id="past">${pastReading()}</div>
+<a class="day rule" href="#/card/${day}">${face(day, { alt: '' })}<span><span class="sub small">Card of the day</span><span class="serif">${byId.get(day).name}</span><span class="accent">${esc(side(day).short)}</span></span></a><a class="past" href="#/days">Add a note, or see past cards</a>${festive ? '' : '<a class="past" href="#/year">Your birth card and year card</a>'}${installed() ? '' : '<a class="past" href="#/install">Put Tsukiyami on your phone</a>'}</div>`;
   play.hideRabbit(main.querySelector('.fan'));
 }
 
@@ -73,11 +93,20 @@ let table = null;
 const deal = () => { table = { deck: shuffle(), picks: [], spread: spreadOf(ask.spread), q: ask.q.trim(), who: ask.who.trim(), rev: table?.rev ?? true, fresh: -1, dealt: true }; };
 const drawn = () => table.picks.map((i) => ({ id: table.deck[i].id, r: table.rev && table.deck[i].r }));
 
+// The draw in progress outlasts a reload of the tab. It is forgotten when the tab closes.
+const keepTable = () => { try { sessionStorage.setItem('tsukiyami-draw', JSON.stringify(table)); } catch {} };
+function keptTable() {
+  try {
+    const t = JSON.parse(sessionStorage.getItem('tsukiyami-draw')), n = t.spread.positions.length;
+    return t.deck.length === 78 && t.deck.every((c) => byId.has(c.id)) && t.picks.length <= n ? t : null;
+  } catch { return null; }
+}
 function draw() {
+  table ??= keptTable();
   if (!table) deal();
   const P = table.spread.positions, n = table.picks.length, left = P.length - n, size = P.length > 5 ? 17 : FAN;
   const status = !left ? (P.length === 1 ? 'Your card is ready' : 'Your cards are ready')
-    : P.length === 1 ? 'Pick your card' : `${left === 1 ? 'Last one' : n ? 'Next' : 'Pick a card'}: ${table.spread.mine ? P[n][0] : lower(P[n][0])}`;
+    : P.length === 1 ? 'Pick your card' : `${left === 1 ? 'Last one' : n ? 'Next' : 'Pick a card'}: ${table.spread.mine || table.spread.key === 'year' ? P[n][0] : lower(P[n][0])}`;
   main.innerHTML = `<div class="draw stack"><h1 tabindex="-1">${esc(status)}</h1>
 <div class="slots ${P.length > 5 ? 'many' : P.length === 1 ? 'one' : ''}">${P.map(([name], i) => {
     const c = drawn()[i];
@@ -87,7 +116,7 @@ function draw() {
 <div class="controls"><button type="button" class="switch" id="rev" data-act="rev" aria-pressed="${table.rev}"><span>Reversed cards</span><b>${table.rev ? 'On' : 'Off'}</b></button>
 <div class="two">${left ? '<button type="button" class="btn" data-act="auto">Draw for me</button>' : '<button type="button" class="btn" id="go" data-act="read">Read the cards</button>'}<button type="button" class="btn quiet" id="again" data-act="again">Shuffle again</button></div></div></div>`;
   if (table.dealt) play.shuffleFan(main.querySelector('.fan'));
-  table.fresh = -1; table.dealt = false;
+  table.fresh = -1; table.dealt = false; keepTable();
   return status;
 }
 function take(list) {
@@ -148,7 +177,7 @@ function enter() {
 <button class="btn"${ready ? '' : ' disabled'}>Read these cards</button></form></div>`;
 }
 function changeSpread(key) {
-  const keep = ownFilled(); own.spread = spreadOf(key);
+  const keep = ownFilled(); own.spread = spreadOf(key, own.date);
   const max = ownMax(), over = keep.length - max;
   own.cards = keep.slice(0, max); own.at = Math.min(own.cards.length, max - 1);
   own.msg = over > 0 ? `This spread is smaller, so the last ${over === 1 ? 'card was' : over + ' cards were'} taken out.` : HELP;
@@ -216,7 +245,13 @@ ${link ? '' : `<div class="add" id="add">${addPanel()}</div>`}
 <div class="cols"><section class="mean" id="mean">${meaning(r)}</section>
 ${link ? '' : `<div class="stack"><div><label class="field" for="note">Your notes</label><textarea class="in" id="note" rows="6" maxlength="20000" placeholder="What does this bring up for you?">${esc(r.notes)}</textarea></div><div id="after">${inJournal ? outcomeField(r) : ''}</div></div>`}</div>
 <div class="foot rule"><div><h2>All together</h2><p>${summarise(everyCard(r))}</p></div><div class="pair" id="acts">${readingActs(inJournal, link)}</div></div>
-<p class="small sub" id="shared" style="width:min(1000px,100%)">${link ? '' : 'A shared link or picture shows the name, question and cards. Your notes stay private.'}</p></div>`;
+${pairsPart(r)}<p class="small sub" id="shared" style="width:min(1000px,100%)">${link ? '' : 'A shared link or picture shows the name, question and cards. Your notes stay private.'}</p></div>`;
+}
+function pairsPart(r) {
+  const list = together(everyCard(r)); if (!list.length) return '';
+  const from = [...new Set(list.flatMap((x) => x.from))];
+  return `<section class="pairs rule"><h2>Cards read together</h2><ul>${list.map((x) => `<li><h3>${x.title}</h3><p>${x.text}</p></li>`).join('')}</ul><p class="small sub">Based on ${from.map((k) => `<a href="${SOURCES[k][1]}" target="_blank" rel="noopener noreferrer">${SOURCES[k][0]}</a>`).join('; ')}.</p></section>
+`;
 }
 const outcomeField = (r) => `<label class="field" for="outcome">How it turned out</label><textarea class="in" id="outcome" rows="4" maxlength="20000" placeholder="Come back later and write what happened.">${esc(r.outcome)}</textarea>`;
 const addPanel = () => shown.extras.length >= store.MAX_EXTRAS ? ''
@@ -287,19 +322,33 @@ ${part('Sources', (sources.length ? `<ul class="sub">${sources.map((s) => `<li><
 
 // ---- Journal ----
 let jq = '';
-const journalTabs = (days) => `<nav class="spreads tabs" aria-label="Journal"><a href="#/journal"${days ? '' : ' aria-current="page"'}>Readings</a><a href="#/days"${days ? ' aria-current="page"' : ''}>Cards of the day</a></nav>`;
+const journalTabs = (now) => `<nav class="spreads tabs" aria-label="Journal">${[['journal', 'Readings'], ['months', 'Months'], ['days', 'Cards of the day']].map(([k, t]) => `<a href="#/${k}"${k === now ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
 let dayCount = 30;
 function days() {
   const all = store.loadDays();
-  main.innerHTML = `<div class="pad stack days">${journalTabs(true)}<h1 tabindex="-1">Cards of the day</h1><p class="small" id="savemsg" role="status"></p>
+  main.innerHTML = `<div class="pad stack days">${journalTabs('days')}<h1 tabindex="-1">Cards of the day</h1><p class="small" id="savemsg" role="status"></p>
 ${all.length ? all.slice(0, dayCount).map((d) => `<article class="rule" id="day-${d.date}"><a href="#/card/${d.id}" tabindex="-1" aria-hidden="true">${face(d.id, { alt: '', lazy: true })}</a><div><p class="sub small">${d.date === store.today() ? 'Today' : showDate(d.date)}</p><h2><a href="#/card/${d.id}">${byId.get(d.id).name}</a></h2><p class="accent">${esc(side(d.id).short)}</p><textarea class="in" rows="2" maxlength="2000" data-day="${d.date}" aria-label="Note for ${showDate(d.date)}" placeholder="A short note about the day">${esc(d.note)}</textarea></div></article>`).join('') : '<p>The card of the day on the home page will be kept here.</p><a class="btn" href="#/" style="align-self:start">See today’s card</a>'}
 ${all.length > dayCount ? '<button type="button" class="btn quiet" style="align-self:start" data-act="moredays">Show older cards</button>' : ''}</div>`;
+}
+function months(key) {
+  const all = store.loadJournal(), keys = [...new Set(all.map((r) => r.date.slice(0, 7)))].sort(), now = keys.includes(key) ? key : keys.at(-1);
+  const title = (k) => new Date(k + '-01T12:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  if (!now) { main.innerHTML = `<div class="pad stack days">${journalTabs('months')}<h1 tabindex="-1">Your months</h1><p>Save a reading and its month will be summed up here.</p><a class="btn" href="#/" style="align-self:start">Start a reading</a></div>`; return; }
+  const list = all.filter((r) => r.date.startsWith(now)), cards = list.flatMap(everyCard), seen = new Map(), i = keys.indexOf(now), many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  cards.forEach((c) => seen.set(c.id, (seen.get(c.id) ?? 0) + 1));
+  const often = [...seen].filter((x) => x[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 5), open = list.filter((r) => !r.outcome.trim()).length;
+  const suits = ['Major', ...SUITS].map((s) => [s === 'Major' ? 'Major Arcana' : s, cards.filter((c) => byId.get(c.id).suit === s).length]).sort((a, b) => b[1] - a[1]);
+  main.innerHTML = `<div class="pad stack days">${journalTabs('months')}<h1 tabindex="-1">${title(now)}</h1><p>${many(list.length, 'reading')} with ${many(cards.length, 'card')}. ${summarise(cards)}</p>
+<section class="rule stack" style="gap:14px"><h2>Your most common cards</h2>${often.length ? often.map(([id, n]) => `<a class="often" href="#/card/${id}">${face(id, { alt: '' })}<span><span class="serif">${byId.get(id).name}</span><br><span class="sub">${n} times. ${esc(side(id).short)}</span></span></a>`).join('') : '<p class="sub">No card came up more than once.</p>'}</section>
+<section class="rule"><h2>Suits</h2><dl class="tally">${suits.map(([s, n]) => `<div><dt>${s}</dt><dd>${n}</dd></div>`).join('')}<div><dt>Reversed</dt><dd>${cards.filter((c) => c.r).length}</dd></div></dl></section>
+${open ? `<p class="sub">${many(open, 'reading')} from this month ${open === 1 ? 'has' : 'have'} no note yet about how it turned out. <a href="#/journal">See your readings</a></p>` : ''}
+<nav class="turn rule" aria-label="Other months">${i > 0 ? `<a href="#/months/${keys[i - 1]}">${title(keys[i - 1])}</a>` : '<span></span>'}${i < keys.length - 1 ? `<a href="#/months/${keys[i + 1]}">${title(keys[i + 1])}</a>` : ''}</nav></div>`;
 }
 function journal() {
   const all = store.loadJournal(), n = all.length, seen = new Map();
   all.forEach((r) => everyCard(r).forEach((c) => seen.set(c.id, (seen.get(c.id) ?? 0) + 1)));
   const often = [...seen].filter((x) => x[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 5);
-  main.innerHTML = `<div class="pad journal"><section>${journalTabs()}<div class="head"><h1 tabindex="-1">Your readings</h1>${n ? `<div class="search"><label class="field" for="js">Search questions, notes or moon</label><input class="in round" id="js" type="search" autocomplete="off" value="${esc(jq)}"></div>` : ''}</div><div id="entries"></div></section>
+  main.innerHTML = `<div class="pad journal"><section>${journalTabs('journal')}<div class="head"><h1 tabindex="-1">Your readings</h1>${n ? `<div class="search"><label class="field" for="js">Search questions, notes or moon</label><input class="in round" id="js" type="search" autocomplete="off" value="${esc(jq)}"></div>` : ''}</div><div id="entries"></div></section>
 <aside>${often.length ? `<h2>Cards that keep appearing</h2>${often.map(([id, k]) => `<a class="often" href="#/card/${id}">${face(id, { alt: '' })}<span><span class="serif">${byId.get(id).name}</span><br><span class="sub">In ${k} of your ${n} readings</span></span></a>`).join('')}` : ''}
 <div class="stack ${often.length ? 'rule' : ''}" style="gap:12px"><h2>Backup</h2><p class="sub">Your readings, notes and spreads stay in this browser. Clearing the browser’s data deletes it, so save a copy now and then, or use one to move to another device.</p>
 <div class="pair" style="justify-content:start"><button type="button" class="btn quiet" data-act="export">Save a copy</button><button type="button" class="btn quiet" data-act="import">Add from a copy</button><input type="file" id="file" accept=".json,application/json" hidden></div><p class="small" id="backup"></p></div></aside></div>`;
@@ -325,6 +374,27 @@ function missing(text, href, label) { main.innerHTML = `<div class="pad stack" s
 function saveFile(file) {
   const url = URL.createObjectURL(file), a = document.createElement('a');
   a.href = url; a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+// ---- Birth card and year card ----
+let yearShown = 0;
+function yearPage() {
+  yearShown ||= comingYear();
+  const born = store.loadBirthday(), now = +store.today().slice(0, 4);
+  const shell = (body) => `<div class="pad stack days yours"><h1 tabindex="-1">Your ${yearShown}</h1>${body}
+<section class="rule stack" style="gap:14px"><h2>A card for each month</h2><p>Lay 12 cards, one for each month of the year ahead.</p><div class="pair" style="justify-content:start"><button type="button" class="btn" data-act="drawyear">Shuffle the deck</button><button type="button" class="btn quiet" data-act="ownyear">I drew my own cards</button></div></section></div>`;
+  if (!born) {
+    main.innerHTML = shell(`<form class="stack" id="bornform"><p>Your birthday gives you two cards: a birth card for life, and a card for each year.</p><div><label class="field" for="born">Your birthday</label><input class="in" id="born" type="date" required min="1900-01-01" max="${store.today()}" autocomplete="bday" style="max-width:260px"></div><p class="small sub">It stays in this browser.</p><p class="small" id="savemsg" role="status"></p><button class="btn" style="align-self:start">Show my cards</button></form>`);
+    return;
+  }
+  const [y, m, d] = born.split('-').map(Number), ids = birthNumbers(d, m, y).map(majorId), yearId = majorId(yearNumber(d, m, yearShown).at(-1));
+  const sum = (year) => { const s = yearNumber(d, m, year); return `${d} + ${m} + ${year} = ${s[0]}${s.slice(1).map((n, i) => `, then ${[...String(s[i])].join(' + ')} = ${n}`).join('')}${s.at(-1) === 22 ? ', which is the Fool' : ''}`; };
+  const block = (id, text, more = '') => `<article><a href="#/card/${id}" tabindex="-1" aria-hidden="true">${face(id, { alt: '', big: true })}</a><div><h3 class="serif"><a href="#/card/${id}">${byId.get(id).name}</a></h3><p class="accent">${esc(side(id).short)}</p>${text ? `<p>${esc(text)}</p>` : ''}${more}</div></article>`;
+  const both = ids.length > 1 ? pairOf(ids[0], ids[1]) : null;
+  main.innerHTML = shell(`<section class="rule stack" style="gap:14px"><h2 id="yearcard">Your card for ${yearShown}</h2><div class="chips" role="group" aria-label="Year">${[now - 1, now, now + 1].map((k) => `<button type="button" class="chip" id="yr-${k}" data-act="yr" data-v="${k}" aria-pressed="${k === yearShown}">${k}</button>`).join('')}</div>${block(yearId, side(yearId).core, side(yearId).advice ? `<p class="sub">${esc(side(yearId).advice)}</p>` : '')}</section>
+<section class="rule stack" style="gap:14px"><h2>Your birth card${ids.length > 1 ? 's' : ''}</h2>${block(ids[0], side(ids[0]).self || side(ids[0]).core)}${ids.length > 1 ? `<p>${ids.length > 2 ? 'Its number leads to two more cards.' : 'Its number leads to a second card.'}${both ? ` Together: ${lower(both[2])}` : ''}</p>${ids.slice(1).map((id) => block(id, '')).join('')}` : ''}</section>
+<details class="rule"><summary>How this is worked out</summary><p>Birth card: ${sum(y)}.</p><p>Card for ${yearShown}: ${sum(yearShown)}.</p><p class="sub">The number is the card’s number in the Major Arcana, and 22 is the Fool. This is Mary K. Greer’s method, as described by <a href="https://biddytarot.com/?p=854" target="_blank" rel="noopener noreferrer">Biddy Tarot</a> and <a href="https://angelorum.co/topics/divination/how-to-calculate-your-tarot-year-card-2" target="_blank" rel="noopener noreferrer">Angelorum</a>. Some readers add the numbers another way and get a different card.</p></details>
+<p class="small sub">Birthday: ${showDate(born)}. It stays in this browser. <button type="button" class="link" data-act="forgetborn">Change it</button></p>`);
 }
 
 // ---- Practice: flashcards and quiz ----
@@ -490,6 +560,12 @@ const act = {
   choose(v) { const run = prac.run, right = v === run.left[0].id; run.picked = v; run.open = true; answer(right); repractice('next'); if (right) play.stars($('choice-' + v)); say(right ? 'Right.' : 'Not this one. It means: ' + side(run.left[0].id, run.left[0].r).short); },
   next() { prac.run.left.shift(); nextQuestion(); repractice(); },
   async getapp(_, b) { const q = askInstall; askInstall = null; b.hidden = true; await q?.prompt(); },
+  allspreads() { const n = main.querySelectorAll('[data-act=spread]').length; allShown = true; main.querySelector('.ask .spreads').innerHTML = spreadButtons(); main.querySelectorAll('[data-act=spread]')[Math.min(n, 4)].focus(); },
+  later() { store.lookBackLater(); asked = null; $('past').innerHTML = ''; $('q').focus({ preventScroll: true }); say('You won’t be asked for a week.'); },
+  yr(v) { yearShown = +v; yearPage(); $('yr-' + v).focus({ preventScroll: true }); },
+  forgetborn() { store.saveBirthday(null); yearPage(); $('born').focus(); },
+  drawyear() { ask.spread = 'year'; deal(); location.hash = '#/draw'; },
+  ownyear() { ask.spread = 'year'; own = freshOwn(); location.hash = '#/enter'; },
   libsuit(v) { lib.suit = v; main.querySelectorAll('[data-act=libsuit]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); say(listCards() + ' cards'); },
   look(v) {
     const ok = setLook(v), at = scrollY;
@@ -498,7 +574,7 @@ const act = {
     if ($('savemsg')) $('savemsg').textContent = ok ? '' : NOSAVE;
     say(`${LOOKS[v].name} is in use.`);
   },
-  side(v) { const id = location.hash.split('/')[2]; history.replaceState(null, '', `#/card/${id}${v}`); card(id, !!v); play.turnCard(main.querySelector('.wheel>.face'), !!v); $(v ? 'down' : 'up').focus({ preventScroll: true }); },
+  side(v) { const id = location.hash.split('/')[2]; history.replaceState(history.state, '', `#/card/${id}${v}`); card(id, !!v); play.turnCard(main.querySelector('.wheel>.face'), !!v); $(v ? 'down' : 'up').focus({ preventScroll: true }); },
   export() { saveFile(new File([store.exportJournal()], `tsukiyami-journal-${store.today()}.json`, { type: 'application/json' })); },
   import() { $('file').click(); },
 };
@@ -507,6 +583,7 @@ main.addEventListener('submit', (e) => {
   e.preventDefault();
   if (e.target.id === 'ask') { deal(); location.hash = '#/draw'; }
   if (e.target.id === 'planform') savePlan();
+  if (e.target.id === 'bornform') { if (store.saveBirthday($('born').value)) { yearPage(); main.querySelector('h1').focus(); scrollTo(0, 0); } else $('savemsg').textContent = NOSAVE; }
   if (e.target.id === 'typeform') {
     const { cards, unknown } = readLine($('typ').value);
     const notes = [...placeCards(cards), ...unknown.map((x) => `I couldn’t match “${x}”. Try “8 cups” or “hermit”.`)];
@@ -540,6 +617,7 @@ main.addEventListener('change', async (e) => {
     changeSpread(e.target.value);
     refresh('spr');
   }
+  if (e.target.id === 'ed' && own.spread.key === 'year') { own.spread = spreadOf('year', own.date); refresh('ed'); }
   if (e.target.id === 'file' && e.target.files[0]) {
     const r = store.importJournal(await e.target.files[0].text());
     journal();
@@ -569,20 +647,34 @@ function shared(code = '') {
   if (opened.r) reading(null, opened.r); else missing('This link is incomplete, so the reading can’t be shown.', '#/', 'Go home');
 }
 let first = true;
-function route() {
+// Going back or forward returns to the same spot on the page. Each step in the history gets a number to remember its spot by.
+history.scrollRestoration = 'manual';
+const spots = new Map();
+let step = null;
+function route(spot = 0) {
   const [page = '', a, b] = location.hash.replace(/^#\/?/, '').split('/');
-  const go = { '': home, draw, enter, reading: () => reading(), learn, card: () => card(a, b === 'reversed'), journal: () => (a ? reading(a) : journal()), shared: () => shared(a), spread: () => spread(a), days, practice, install, decks };
+  const go = { '': home, draw, enter, reading: () => reading(), learn, card: () => card(a, b === 'reversed'), journal: () => (a ? reading(a) : journal()), shared: () => shared(a), spread: () => spread(a), days, months: () => months(a), year: yearPage, practice, install, decks };
   (Object.hasOwn(go, page) ? go[page] : () => missing('There is no page at this address.', '#/', 'Go home'))();
-  const tab = { learn: 'learn', card: 'learn', practice: 'learn', journal: 'journal', days: 'journal', decks: 'decks' }[page] ?? 'read';
+  const tab = { learn: 'learn', card: 'learn', practice: 'learn', journal: 'journal', days: 'journal', months: 'journal', decks: 'decks' }[page] ?? 'read';
   document.querySelectorAll('[data-nav]').forEach((x) => (x.dataset.nav === tab ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')));
   const h = main.querySelector('h1');
   document.title = page ? `${h.textContent}, Tsukiyami` : 'Tsukiyami';
-  if (!first) { scrollTo(0, 0); h.focus({ preventScroll: true }); }
+  if (!first) { scrollTo(0, spot); h.focus({ preventScroll: true }); }
   first = false;
+  if (page === 'journal' && b === 'outcome' && $('outcome')) { $('outcome').scrollIntoView({ block: 'center' }); $('outcome').focus({ preventScroll: true }); }
 }
-addEventListener('hashchange', route);
+function arrive() {
+  spots.set(step, scrollY); // still the page being left
+  const known = history.state?.step;
+  step = known ?? store.newId();
+  if (!known) history.replaceState({ step }, '');
+  route(spots.get(step) ?? 0);
+}
+addEventListener('hashchange', arrive);
 if (installed()) keepOffline();
 paintTheme();
+step = history.state?.step ?? store.newId();
+history.replaceState({ step }, '');
 try {
   const res = await fetch('data/cards.json', { cache: 'no-cache' });
   if (!res.ok) throw new Error(res.status);
